@@ -174,6 +174,10 @@
                     </h2>
                     <span id="paidHintText" class="text-[11px] font-medium text-zinc-400 hidden">Marca pagado en tu móvil</span>
                 </div>
+                <div id="perHeadSummary" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/70 text-xs">
+                    <span class="font-semibold text-emerald-950">Juntos sale <strong id="summaryTotalText" class="font-black tabular-nums">0,00 €</strong></span>
+                    <span id="perHeadText" class="font-extrabold text-emerald-800 tabular-nums">≈ 0,00 € / cabeza</span>
+                </div>
                 <div id="breakdownList" class="space-y-2.5"></div>
             </div>
 
@@ -890,6 +894,17 @@
                 const { grandTotal, tipTotal, finalShares, inviteNotes, dishMap } = compute();
                 document.getElementById('grandTotalText').textContent = money(grandTotal);
                 document.getElementById('tipTotalText').textContent = money(tipTotal);
+                const summaryTotalEl = document.getElementById('summaryTotalText');
+                if (summaryTotalEl) summaryTotalEl.textContent = money(grandTotal);
+                const perHeadEl = document.getElementById('perHeadText');
+                if (perHeadEl) {
+                    const totalWeight = state.people.reduce((acc, p) => {
+                        const kidsW = (p.children || []).reduce((s, c) => s + (Number.isFinite(Number(c.weight)) ? Number(c.weight) : 0.5), 0);
+                        return acc + 1 + kidsW;
+                    }, 0);
+                    const approx = totalWeight > 0 ? grandTotal / totalWeight : 0;
+                    perHeadEl.textContent = `≈ ${money(approx)} / cabeza`;
+                }
 
                 const nameById = Object.fromEntries(state.people.map(p => [p.id, p.name]));
 
@@ -1038,12 +1053,40 @@
 
             document.getElementById('btnShareWa').addEventListener('click', async () => {
                 const { grandTotal, tipTotal, finalShares, inviteNotes, dishMap } = compute();
-                let shareUrl = await createShortShareUrl(state);
-                if (!shareUrl) shareUrl = await getShareUrl();
+                const btn = document.getElementById('btnShareWa');
+                if (btn) { btn.disabled = true; btn.classList.add('opacity-70'); }
+
+                let shareUrl = '';
+                try {
+                    const shortPromise = createShortShareUrl(state);
+                    const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(''), 2200));
+                    shareUrl = await Promise.race([shortPromise, timeoutPromise]);
+                } catch (_) {
+                    shareUrl = '';
+                }
+                if (!shareUrl) {
+                    shareUrl = await getShareUrl();
+                }
+
                 const finalMsg = buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, shareUrl);
                 copyText(finalMsg);
-                window.open(`https://wa.me/?text=${encodeURIComponent(finalMsg)}`, '_blank', 'noopener,noreferrer');
-                showToast(shareUrl.includes('?s=') ? 'Enlace corto listo para WhatsApp' : 'Resumen listo para WhatsApp');
+                const waHref = `https://wa.me/?text=${encodeURIComponent(finalMsg)}`;
+
+                // En móvil es más fiable navegar directo si window.open es bloqueado tras await
+                const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
+                if (!opened) {
+                    window.location.href = waHref;
+                }
+
+                if (btn) { btn.disabled = false; btn.classList.remove('opacity-70'); }
+
+                if (shareUrl.includes('?s=')) {
+                    showToast('Enlace corto listo para WhatsApp');
+                } else if (shareUrl.includes('?c=')) {
+                    showToast('Enlace directo listo para WhatsApp');
+                } else {
+                    showToast('Resumen copiado para WhatsApp');
+                }
             });
 
             document.getElementById('btnReset').addEventListener('click', () => {
