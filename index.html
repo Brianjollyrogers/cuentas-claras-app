@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#059669"><meta name="description" content="Reparte la cuenta del restaurante de forma clara y sencilla.">
+<title>Cuentas Claras</title>
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-512.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{background:#fafafa;color:#18181b;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.num{font-variant-numeric:tabular-nums}input,select,button{font:inherit}input[type=text],input[type=number],select{width:100%;border:1px solid #d4d4d8;border-radius:12px;padding:11px 12px;background:white;min-width:0}input:focus,select:focus{outline:2px solid #059669;outline-offset:1px}.btn{border-radius:12px;padding:10px 13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-green{background:#059669;color:white}.btn-soft{background:#ecfdf5;color:#047857}.btn-muted{background:#f4f4f5;color:#3f3f46}.btn-danger{background:#fff1f2;color:#be123c}.card{background:white;border:1px solid #e4e4e7;border-radius:18px;padding:16px;box-shadow:0 1px 2px #00000008}.field-label{font-size:12px;font-weight:700;color:#52525b;display:block;margin-bottom:6px}.tab{padding:11px 14px;border-radius:12px;font-weight:700;color:#71717a}.tab.active{background:#059669;color:white}.toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translateX(-50%);background:#18181b;color:white;padding:11px 16px;border-radius:14px;box-shadow:0 8px 30px #0003;max-width:90vw}.modal{position:fixed;inset:0;background:#0009;z-index:70;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal-panel{background:white;border-radius:22px 22px 16px 16px;width:min(100%,520px);max-height:92dvh;overflow:auto;padding:18px}.readonly input,.readonly select,.readonly button.edit-control{pointer-events:none;opacity:.72}.readonly .edit-only{display:none!important}details summary{cursor:pointer;font-weight:700;color:#3f3f46}button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-zinc-200">
+ <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+  <div><div class="font-black tracking-tight text-xl">Cuentas <span class="text-emerald-600">Claras</span></div><div class="text-[11px] text-zinc-500">Repartir bien. Sin líos.</div></div>
+  <div class="flex gap-2"><button id="whatsappBtn" class="btn btn-soft text-sm"><i class="fa-brands fa-whatsapp"></i><span class="hidden sm:inline">WhatsApp</span></button><button id="newBtn" class="btn btn-green text-sm"><i class="fa-regular fa-file-lines"></i><i class="fa-solid fa-plus text-xs"></i><span class="hidden sm:inline">Cuenta nueva</span></button></div>
+ </div>
+</header>
+<main id="app" class="max-w-3xl mx-auto px-4 pt-4 pb-24">
+ <div id="sharedBanner" class="hidden mb-4 rounded-2xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-950"></div>
+ <nav class="grid grid-cols-2 gap-2 bg-zinc-100 p-1 rounded-2xl mb-4"><button class="tab active" data-tab="bill">1. Cuenta</button><button class="tab" data-tab="people" id="peopleTab">2. Personas (0)</button></nav>
+ <section id="billPanel" class="space-y-4">
+  <div class="card border-emerald-200">
+   <div class="flex items-center justify-between mb-3"><h2 class="font-extrabold text-lg"><i class="fa-solid fa-receipt text-emerald-600 mr-2"></i>La cuenta del camarero</h2><span class="text-[10px] uppercase tracking-wider font-bold text-emerald-700 bg-emerald-50 rounded-full px-2 py-1">Principal</span></div>
+   <div class="grid grid-cols-2 gap-3">
+    <label><span class="field-label">Total del ticket (€)</span><input id="ticket" type="text" inputmode="decimal" placeholder="0,00"></label>
+    <label><span class="field-label">Propina (%)</span><input id="tipPct" type="text" inputmode="decimal" value="0"></label>
+   </div>
+   <label class="block mt-3"><span class="field-label">Restaurante o sitio (opcional)</span><input id="place" type="text" placeholder="Nombre del restaurante"></label>
+   <label class="flex items-center gap-2 mt-3 text-sm font-semibold"><input id="roundUp" type="checkbox" class="accent-emerald-600 w-4 h-4"> Redondear al alza <span class="font-normal text-zinc-500">(la diferencia se suma a la propina)</span></label>
+   <div class="border-t border-zinc-100 mt-4 pt-3">
+    <label class="flex items-center gap-2 font-bold text-sm"><input id="singlePayer" type="checkbox" class="accent-emerald-600 w-4 h-4"> Único pagador de la cuenta</label>
+    <div id="payerFields" class="hidden mt-3"><label><span class="field-label">Quién pagó y datos de cobro (Bizum / ingreso)</span><textarea id="payerInfo" rows="2" class="w-full border border-zinc-300 rounded-xl p-3 text-sm" placeholder="Nombre, teléfono Bizum o IBAN..."></textarea></label><p class="text-xs text-zinc-500 mt-1">Al activarlo aparecerá el control de pago en cada persona.</p></div>
+   </div>
+   <div class="grid grid-cols-2 gap-3 mt-4"><div class="rounded-2xl bg-zinc-50 p-3"><div class="text-xs text-zinc-500 font-semibold">Total a repartir</div><div id="grandTotal" class="text-2xl font-black num mt-1">0,00 €</div></div><div class="rounded-2xl bg-emerald-50 p-3"><div class="text-xs text-emerald-800 font-semibold">Propina total</div><div id="tipTotal" class="text-2xl font-black text-emerald-700 num mt-1">0,00 €</div></div></div>
+  </div>
+  <div class="card">
+   <div class="flex justify-between items-center gap-2"><h2 class="font-extrabold">Por platos / extras</h2><button id="addExtra" class="btn btn-soft text-sm edit-only"><i class="fa-solid fa-plus"></i>Añadir extra</button></div>
+   <p class="text-xs text-zinc-500 mt-1">Los extras se descuentan del bote común y se reparten solo entre quienes los comparten.</p>
+   <div id="extrasList" class="mt-3 space-y-2"></div>
+  </div>
+  <div class="card">
+   <h2 class="font-extrabold mb-2">Foto del ticket</h2>
+   <div class="flex gap-2 flex-wrap edit-only"><label class="btn btn-muted text-sm cursor-pointer"><i class="fa-solid fa-camera"></i>Hacer foto<input id="camera" type="file" accept="image/*" capture="environment" class="hidden"></label><label class="btn btn-muted text-sm cursor-pointer"><i class="fa-regular fa-images"></i>Galería<input id="gallery" type="file" accept="image/*" class="hidden"></label></div>
+   <div id="photoArea" class="hidden mt-3"><img id="ticketPhoto" class="w-full max-h-64 object-contain rounded-xl bg-zinc-100"><div class="flex gap-2 mt-2"><button id="viewPhoto" class="btn btn-soft text-sm">Ver grande</button><button id="removePhoto" class="btn btn-danger text-sm edit-only">Quitar foto</button></div></div>
+  </div>
+  <div class="card">
+   <h2 class="font-extrabold text-lg mb-3"><i class="fa-solid fa-hand-holding-dollar text-emerald-600 mr-2"></i>Toca pagar</h2><div id="breakdown" class="space-y-2"></div>
+  </div>
+  <details class="card"><summary>Guía rápida de uso</summary><div class="text-sm text-zinc-600 mt-3 space-y-2"><p><b>Cuenta:</b> introduce el total del ticket y el porcentaje de propina. El redondeo añade la diferencia hasta el siguiente euro a la propina.</p><p><b>Extras:</b> añade platos o consumiciones y selecciona quién los comparte. Puedes editarlos o eliminarlos.</p><p><b>Personas:</b> crea comensales, añade hijos con su propio tramo y configura invitaciones.</p><p><b>Foto:</b> haz una foto o elige una imagen de la galería. Se comprime en el dispositivo.</p><p><b>WhatsApp:</b> comparte un enlace de solo lectura. Si no hay conexión, se genera un enlace autocontenido.</p></div></details>
+ </section>
+ <section id="peoplePanel" class="hidden space-y-4">
+  <div class="card"><div class="flex justify-between items-center"><h2 class="font-extrabold text-lg">Personas</h2><button id="addPerson" class="btn btn-green text-sm edit-only"><i class="fa-solid fa-user-plus"></i>Añadir</button></div><div id="peopleList" class="mt-3 space-y-3"></div></div>
+  <details class="card"><summary>¿Cómo funcionan los hijos y las invitaciones?</summary><p class="text-sm text-zinc-600 mt-3">Cada hijo tiene un peso independiente: adulto (1), mitad (0,5) o gratis (0). Una invitación asigna a una persona el coste de otra, con la opción de incluir también a sus hijos. El reparto se calcula automáticamente.</p></details>
+ </section>
+ <footer class="text-center text-xs text-zinc-400 mt-8">App creada por Rubén Blasco</footer>
+</main>
+<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), euro=n=>(Number(n)||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'}), uid=()=>Math.random().toString(36).slice(2,10);
+const parse=v=>{if(typeof v==='number')return v;let s=String(v??'').trim().replace(/\s/g,'');if(!s)return 0;if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');let n=Number(s);return Number.isFinite(n)?Math.max(0,n):0};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({ticket:'',tipPct:'0',place:'',roundUp:false,singlePayer:false,payerInfo:'',people:[],extras:[],photo:'',paid:{},invites:[]});
+let state=blank(),readOnly=false,tab='bill',editingExtra=null,toastTimer;
+function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function save(){if(!readOnly)localStorage.setItem('cuentas-claras-v1',JSON.stringify(state))}
+function load(){try{const x=JSON.parse(localStorage.getItem('cuentas-claras-v1'));if(x&&Array.isArray(x.people))state={...blank(),...x}}catch{}}
+function person(name=''){return{id:uid(),name,children:[]}}
+function weight(p){return 1+p.children.reduce((s,c)=>s+Number(c.weight),0)}
+function allUnits(){return state.people.reduce((s,p)=>s+weight(p),0)}
+function calculate(){
+ const ticket=parse(state.ticket),pct=parse(state.tipPct),baseTip=ticket*pct/100;let tip=baseTip;
+ if(state.roundUp)tip=Math.ceil(ticket+baseTip)-ticket;
+ const total=ticket+tip,extras=state.extras.reduce((s,e)=>s+parse(e.price),0),common=Math.max(0,total-extras);
+ const unitCount=allUnits();let results=state.people.map(p=>({p,amount:unitCount?common*weight(p)/unitCount:0,detail:[]}));
+ state.extras.forEach(e=>{let ids=e.people||[];let selected=results.filter(r=>ids.includes(r.p.id));let units=selected.reduce((s,r)=>s+weight(r.p),0);if(units)selected.forEach(r=>{let v=parse(e.price)*weight(r.p)/units;r.amount+=v;r.detail.push(`${e.name}: ${euro(v)}`)})});
+ // Invitations transfer the selected guest's share to the inviter, optionally including children.
+ state.invites.forEach(iv=>{let guest=results.find(r=>r.p.id===iv.guest),host=results.find(r=>r.p.id===iv.host);if(guest&&host){let amount=guest.amount;if(!iv.children){let childUnits=guest.p.children.reduce((s,c)=>s+Number(c.weight),0);amount=unitCount?common/unitCount:0;amount*=1;}host.amount+=amount;guest.amount-=amount;host.detail.push(`Invita a ${guest.p.name}`);guest.detail.push(`Invitado por ${host.p.name}`)}});
+ return{tip,total,results};
+}
+function setTab(t){tab=t;$('billPanel').classList.toggle('hidden',t!=='bill');$('peoplePanel').classList.toggle('hidden',t!=='people');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
+function render(){
+ document.body.classList.toggle('readonly',readOnly);
+ ['ticket','tipPct','place','roundUp','singlePayer','payerInfo'].forEach(id=>{let el=$(id);if(id==='roundUp'||id==='singlePayer')el.checked=!!state[id];else el.value=state[id]??'';el.disabled=readOnly});
+ $('payerFields').classList.toggle('hidden',!state.singlePayer);$('peopleTab').textContent=`2. Personas (${state.people.length})`;
+ const c=calculate();$('grandTotal').textContent=euro(c.total);$('tipTotal').textContent=euro(c.tip);
+ $('extrasList').innerHTML=state.extras.length?state.extras.map(e=>`<div class="flex items-center justify-between gap-2 bg-zinc-50 rounded-xl p-3"><div class="min-w-0"><div class="font-bold text-sm">${esc(e.name)}</div><div class="text-xs text-zinc-500">${(e.people||[]).map(id=>esc(state.people.find(p=>p.id===id)?.name||'')).filter(Boolean).join(', ')||'Sin personas seleccionadas'}</div></div><div class="flex items-center gap-2"><b class="num text-sm">${euro(parse(e.price))}</b><button class="edit-only btn btn-muted !p-2" data-edit-extra="${e.id}" aria-label="Editar"><i class="fa-solid fa-pen"></i></button><button class="edit-only btn btn-danger !p-2" data-del-extra="${e.id}" aria-label="Borrar"><i class="fa-solid fa-trash"></i></button></div></div>`).join(''):'<p class="text-sm text-zinc-400 py-3 text-center">Todavía no hay extras.</p>';
+ $('breakdown').innerHTML=c.results.length?c.results.map(r=>`<div class="rounded-xl border border-zinc-200 p-3"><div class="flex justify-between gap-3"><div class="min-w-0"><div class="font-bold">${esc(r.p.name||'Sin nombre')}</div><div class="text-xs text-zinc-500">${r.p.children.length?`${r.p.children.length} hijo/a(s) · `:''}${r.detail.join(' · ')||'Parte proporcional del ticket'} </div></div><div class="text-right shrink-0"><div class="font-black num">${euro(r.amount)}</div>${state.singlePayer?`<button data-paid="${r.p.id}" class="mt-1 text-xs font-bold rounded-lg px-2 py-1 ${state.paid[r.p.id]?'bg-emerald-100 text-emerald-800':'bg-zinc-100 text-zinc-600'}">${state.paid[r.p.id]?'✓ Pagado':'Marcar pagado'}</button>`:''}</div></div></div>`).join(''):'<p class="text-sm text-zinc-400 text-center py-4">Añade personas para ver el desglose.</p>';
+ $('peopleList').innerHTML=state.people.length?state.people.map(p=>`<div class="border border-zinc-200 rounded-2xl p-3"><div class="flex gap-2 items-center"><input data-person-name="${p.id}" type="text" value="${esc(p.name)}" placeholder="Nombre de la persona" ${readOnly?'disabled':''}><button class="edit-only btn btn-danger !p-2" data-del-person="${p.id}" aria-label="Eliminar persona"><i class="fa-solid fa-trash"></i></button></div><div class="mt-2 space-y-2">${p.children.map(ch=>`<div class="flex gap-2 items-center pl-3"><input data-child-name="${p.id}:${ch.id}" value="${esc(ch.name)}" placeholder="Nombre o edad" class="!py-2 text-sm"><select data-child-weight="${p.id}:${ch.id}" class="!py-2 text-sm w-32"><option value="1" ${ch.weight===1?'selected':''}>1x adulto</option><option value="0.5" ${ch.weight===0.5?'selected':''}>0,5x mitad</option><option value="0" ${ch.weight===0?'selected':''}>0x gratis</option></select><button class="edit-only text-rose-600 px-2" data-del-child="${p.id}:${ch.id}"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}</div><div class="flex gap-2 mt-3 edit-only"><button class="btn btn-soft text-xs" data-add-child="${p.id}">+ Hijo/a</button><button class="btn btn-muted text-xs" data-invite="${p.id}"><i class="fa-solid fa-gift"></i>Invitar a alguien</button></div></div>`).join(''):'<p class="text-sm text-zinc-400 text-center py-5">Añade a quienes se sientan a la mesa.</p>';
+ $('sharedBanner').classList.toggle('hidden',!readOnly);
+ $('sharedBanner').innerHTML=readOnly?'<b><i class="fa-solid fa-eye mr-1"></i> Vista de solo lectura compartida</b><div class="mt-1">Esta cuenta no modifica los datos guardados en tu dispositivo.</div><button id="createMine" class="underline font-bold mt-2">Crear mi cuenta</button>':'';
+ $('photoArea').classList.toggle('hidden',!state.photo);if(state.photo)$('ticketPhoto').src=state.photo;
+ document.querySelectorAll('.edit-only').forEach(el=>el.classList.toggle('hidden',readOnly));
+}
+function modal(html){$('modalRoot').innerHTML=`<div class="modal" id="modal"><div class="modal-panel">${html}</div></div>`;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()})}
+function closeModal(){$('modalRoot').innerHTML=''}
+function extraForm(e){editingExtra=e?.id||null;modal(`<div class="flex justify-between items-center mb-4"><h3 class="font-extrabold text-lg">${e?'Editar extra':'Añadir extra'}</h3><button id="closeModal" class="text-zinc-500"><i class="fa-solid fa-xmark"></i></button></div><label class="field-label">Nombre</label><input id="exName" type="text" value="${esc(e?.name||'')}" placeholder="Ej. Vino"><label class="field-label mt-3">Precio (€)</label><input id="exPrice" type="text" inputmode="decimal" value="${e?.price??''}" placeholder="0,00"><div class="field-label mt-4">¿Quién lo comparte?</div><div class="space-y-2 max-h-48 overflow-auto">${state.people.map(p=>`<label class="flex items-center gap-2 text-sm"><input type="checkbox" class="exPerson accent-emerald-600" value="${p.id}" ${(e?.people||[]).includes(p.id)?'checked':''}>${esc(p.name||'Sin nombre')}</label>`).join('')||'<p class="text-xs text-zinc-500">Primero añade personas.</p>'}</div><div class="flex gap-2 mt-5"><button id="saveExtra" class="btn btn-green flex-1">Guardar extra</button><button id="cancelExtra" class="btn btn-muted">Cancelar</button></div>`);$('closeModal').onclick=closeModal;$('cancelExtra').onclick=closeModal;$('saveExtra').onclick=()=>{let name=$('exName').value.trim(),price=parse($('exPrice').value),people=[...document.querySelectorAll('.exPerson:checked')].map(x=>x.value);if(!name||!price||!people.length){notify('Indica nombre, precio y al menos una persona.');return}if(editingExtra){let x=state.extras.find(x=>x.id===editingExtra);Object.assign(x,{name,price,people})}else state.extras.push({id:uid(),name,price,people});save();closeModal();render()} }
+function inviteForm(hostId){let opts=state.people.filter(p=>p.id!==hostId);modal(`<h3 class="font-extrabold text-lg mb-3">Invitar a alguien</h3><p class="text-sm text-zinc-600 mb-3">La persona que invita asumirá el importe de la persona seleccionada.</p><label class="field-label">¿A quién invita?</label><select id="guestSelect">${opts.map(p=>`<option value="${p.id}">${esc(p.name||'Sin nombre')}</option>`).join('')}</select><label class="flex gap-2 items-center text-sm mt-4"><input id="includeKids" type="checkbox" checked class="accent-emerald-600"> Incluir también a sus hijos/as</label><div class="flex gap-2 mt-5"><button id="saveInvite" class="btn btn-green flex-1" ${opts.length?'':'disabled'}>Guardar invitación</button><button id="cancelInvite" class="btn btn-muted">Cancelar</button></div><div id="inviteExisting" class="mt-3"></div>`);$('cancelInvite').onclick=closeModal;$('saveInvite').onclick=()=>{let guest=$('guestSelect').value;if(!guest)return;state.invites=state.invites.filter(i=>i.guest!==guest);state.invites.push({host:hostId,guest,children:$('includeKids').checked});save();closeModal();render()};}
+function addChild(pid){let p=state.people.find(x=>x.id===pid);p.children.push({id:uid(),name:'',weight:0.5});save();render()}
+function summary(){let c=calculate();let lines=[`CUENTAS CLARAS${state.place?' · '+state.place:''}`,`Total ticket: ${euro(parse(state.ticket))}`,`Propina: ${euro(c.tip)}`,`TOTAL: ${euro(c.total)}`,'','DESGLOSE',...c.results.map(r=>`${r.p.name||'Sin nombre'}: ${euro(r.amount)}${state.singlePayer?(state.paid[r.p.id]?' · PAGADO':' · pendiente'):''}`)];if(state.singlePayer&&state.payerInfo)lines.push('','Datos de cobro: '+state.payerInfo);return lines.join('\n')}
+async function share(){
+ const payload={...state};let link=location.origin+location.pathname,shareUrl='';
+ try{let res=await fetch('/.netlify/functions/share',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!res.ok)throw Error();let j=await res.json();shareUrl=link+'?s='+encodeURIComponent(j.id)+'&view=1'}catch{try{let raw=JSON.stringify(payload),bytes=new TextEncoder().encode(raw);let stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));let compressed=new Uint8Array(await new Response(stream).arrayBuffer());let bin='';compressed.forEach(b=>bin+=String.fromCharCode(b));shareUrl=link+'?c='+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'&view=1'}catch{let b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));shareUrl=link+'?c='+b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'&view=1'}}
+ let text=summary()+'\n\nVer cuenta: '+shareUrl;try{await navigator.clipboard.writeText(text);notify('Resumen y enlace copiados.')}catch{notify('Abriendo WhatsApp para compartir.')}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+}
+async function loadShared(){
+ const q=new URLSearchParams(location.search);if(q.get('view')!=='1')return false;
+ try{let data;if(q.has('s')){let r=await fetch('/.netlify/functions/share?id='+encodeURIComponent(q.get('s')));if(!r.ok)throw Error('Enlace no disponible');data=await r.json()}else if(q.has('c')){let b=q.get('c').replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);let bytes=Uint8Array.from(atob(b),x=>x.charCodeAt(0));try{let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=JSON.parse(await new Response(stream).text())}catch{data=JSON.parse(decodeURIComponent(escape(atob(b))))}}else return false;
+ if(data&&Array.isArray(data.people)){state={...blank(),...data};readOnly=true;return true}
+ }catch(e){notify('No se pudo cargar la cuenta compartida.')}return false
+}
+async function photo(file){if(!file)return;try{let bmp=await createImageBitmap(file),scale=Math.min(1,1800/Math.max(bmp.width,bmp.height)),canvas=document.createElement('canvas');canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);let ctx=canvas.getContext('2d');ctx.drawImage(bmp,0,0,canvas.width,canvas.height);state.photo=canvas.toDataURL('image/jpeg',.78);save();render();notify('Foto optimizada en el dispositivo.')}catch{notify('No se pudo procesar la imagen.')}}
+$('ticket').oninput=e=>{state.ticket=e.target.value;save();renderTotalsOnly()};$('tipPct').oninput=e=>{state.tipPct=e.target.value;save();renderTotalsOnly()};$('place').oninput=e=>{state.place=e.target.value;save()};$('roundUp').onchange=e=>{state.roundUp=e.target.checked;save();render()};$('singlePayer').onchange=e=>{state.singlePayer=e.target.checked;save();render()};$('payerInfo').oninput=e=>{state.payerInfo=e.target.value;save()};
+function renderTotalsOnly(){let c=calculate();$('grandTotal').textContent=euro(c.total);$('tipTotal').textContent=euro(c.tip);$('breakdown').innerHTML=c.results.map(r=>`<div class="rounded-xl border p-3 flex justify-between"><b>${esc(r.p.name||'Sin nombre')}</b><b class="num">${euro(r.amount)}</b></div>`).join('')||'<p class="text-sm text-zinc-400 text-center">Añade personas para ver el desglose.</p>'}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab)setTab(b.dataset.tab);
+ if(b.id==='newBtn'){if(readOnly){notify('Estás viendo una cuenta compartida. Pulsa Crear mi cuenta.');return}state=blank();save();render();setTab('bill');notify('Cuenta nueva creada.')}
+ if(b.id==='whatsappBtn'){share()}
+ if(b.id==='addExtra')extraForm();
+ if(b.dataset.editExtra)extraForm(state.extras.find(x=>x.id===b.dataset.editExtra));
+ if(b.dataset.delExtra){state.extras=state.extras.filter(x=>x.id!==b.dataset.delExtra);save();render()}
+ if(b.id==='addPerson'){state.people.push(person());save();render()}
+ if(b.dataset.delPerson){state.people=state.people.filter(p=>p.id!==b.dataset.delPerson);state.extras.forEach(x=>x.people=x.people.filter(id=>id!==b.dataset.delPerson));state.invites=state.invites.filter(i=>i.host!==b.dataset.delPerson&&i.guest!==b.dataset.delPerson);save();render()}
+ if(b.dataset.addChild)addChild(b.dataset.addChild);
+ if(b.dataset.delChild){let [pid,cid]=b.dataset.delChild.split(':');let p=state.people.find(x=>x.id===pid);p.children=p.children.filter(x=>x.id!==cid);save();render()}
+ if(b.dataset.invite)inviteForm(b.dataset.invite);
+ if(b.dataset.paid){state.paid[b.dataset.paid]=!state.paid[b.dataset.paid];save();render()}
+ if(b.id==='viewPhoto'&&state.photo)modal(`<button id="closeModal" class="float-right text-xl"><i class="fa-solid fa-xmark"></i></button><img src="${state.photo}" class="w-full max-h-[80dvh] object-contain rounded-xl">`),$('closeModal').onclick=closeModal;
+ if(b.id==='removePhoto'){state.photo='';save();render()}
+ if(b.id==='createMine'){history.replaceState({},'',location.pathname);state=blank();readOnly=false;save();render();notify('Ya puedes crear tu cuenta.')}
+});
+document.addEventListener('input',e=>{if(e.target.dataset.personName){let p=state.people.find(x=>x.id===e.target.dataset.personName);if(p){p.name=e.target.value;save();$('peopleTab').textContent=`2. Personas (${state.people.length})`}}if(e.target.dataset.childName){let [pid,cid]=e.target.dataset.childName.split(':');let ch=state.people.find(p=>p.id===pid)?.children.find(c=>c.id===cid);if(ch){ch.name=e.target.value;save()}}});
+document.addEventListener('change',e=>{if(e.target.dataset.childWeight){let [pid,cid]=e.target.dataset.childWeight.split(':');let ch=state.people.find(p=>p.id===pid)?.children.find(c=>c.id===cid);if(ch){ch.weight=Number(e.target.value);save();render()}}});
+$('camera').onchange=e=>photo(e.target.files[0]);$('gallery').onchange=e=>photo(e.target.files[0]);
+(async()=>{load();let shared=await loadShared();if(!shared&&!localStorage.getItem('cuentas-claras-v1'))save();render();if(shared)notify('Cuenta compartida cargada en modo lectura.');if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});})();
+})();
+</script>
+</body></html>
