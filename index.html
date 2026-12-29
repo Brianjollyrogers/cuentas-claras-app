@@ -45,8 +45,8 @@
     </style>
 </head>
 <body class="text-zinc-900 min-h-screen flex flex-col">
-    <!-- Cabecera moderna y compacta -->
-    <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-zinc-200/70">
+    <!-- Cabecera fija -->
+    <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-zinc-200/70">
         <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
@@ -69,7 +69,7 @@
         </div>
     </header>
 
-    <!-- Banner limpio de solo lectura (fotografía del reparto) -->
+    <!-- Banner limpio de solo lectura -->
     <div id="readOnlyBanner" class="hidden bg-emerald-950 text-emerald-50">
         <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-center gap-2 text-xs font-bold">
             <i class="fa-solid fa-camera text-emerald-400"></i>
@@ -77,7 +77,7 @@
         </div>
     </div>
 
-    <!-- Pantalla de carga para enlaces compartidos (?s=...) -->
+    <!-- Pantalla de carga para enlaces compartidos -->
     <div id="loadingOverlay" class="hidden fixed inset-0 z-40 bg-[#f4f7f5]/95 backdrop-blur-sm flex items-center justify-center p-6">
         <div class="surface-card px-8 py-7 text-center space-y-3 max-w-xs w-full">
             <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto animate-pulse">
@@ -94,7 +94,7 @@
     </div>
 
     <main class="max-w-xl w-full mx-auto px-4 py-4 space-y-4 flex-1">
-        <!-- Selector tipo píldora de 2 pestañas -->
+        <!-- Selector de 2 pestañas -->
         <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-zinc-200/75 gap-1.5">
             <button type="button" id="tabAccount" class="py-2.5 rounded-xl text-xs font-extrabold tab-active transition flex items-center justify-center gap-1.5">
                 <i class="fa-solid fa-receipt text-[11px]"></i>
@@ -108,17 +108,13 @@
 
         <!-- PESTAÑA 1: CUENTA -->
         <section id="viewAccount" class="space-y-4">
-            <!-- Tarjeta principal tipo ticket / hero -->
+            <!-- Tarjeta principal: propina en € arriba y % debajo -->
             <div class="hero-card p-5 text-white space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider text-emerald-50">
                         <i class="fa-solid fa-file-invoice-dollar"></i>
                         La cuenta
                     </span>
-                    <div class="text-right">
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-100/80">Total a repartir</p>
-                        <p id="grandTotalText" class="text-2xl font-black tabular-nums leading-none mt-0.5">0,00 €</p>
-                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -127,24 +123,27 @@
                         <input id="totalInput" type="text" inputmode="decimal" placeholder="0,00" class="w-full bg-white text-zinc-900 rounded-2xl px-4 py-3 text-2xl font-black tabular-nums outline-none shadow-inner focus:ring-4 focus:ring-white/30">
                     </div>
                     <div>
-                        <label for="tipInput" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-100 mb-1.5">Propina (%)</label>
-                        <input id="tipInput" type="text" inputmode="decimal" placeholder="0" class="w-full bg-white/95 text-zinc-900 rounded-2xl px-3.5 py-3 text-2xl font-black tabular-nums outline-none shadow-inner focus:ring-4 focus:ring-white/30">
+                        <label for="tipInput" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-100 mb-1.5">Propina (€)</label>
+                        <input id="tipInput" type="text" inputmode="decimal" placeholder="0,00" class="w-full bg-white/95 text-zinc-900 rounded-2xl px-3.5 py-3 text-2xl font-black tabular-nums outline-none shadow-inner focus:ring-4 focus:ring-white/30">
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/15 text-xs">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-emerald-100/85 font-semibold">Equivale a %:</span>
+                        <input id="tipPctInput" type="text" inputmode="decimal" placeholder="0" class="w-14 bg-white/95 text-zinc-900 rounded-lg px-2 py-1 text-xs font-extrabold tabular-nums outline-none">
+                        <button type="button" data-tip-preset="5" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white">5%</button>
+                        <button type="button" data-tip-preset="10" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white">10%</button>
+                        <button type="button" data-tip-preset="15" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white">15%</button>
+                    </div>
                     <label class="inline-flex items-center gap-2 font-semibold text-emerald-50 cursor-pointer">
                         <input id="roundUpTip" type="checkbox" class="w-4 h-4 rounded accent-amber-400">
                         <span>Redondear al alza</span>
                     </label>
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/20">
-                        <span class="text-emerald-100/85 font-semibold">Propina:</span>
-                        <span id="tipTotalText" class="font-extrabold text-white tabular-nums">0,00 €</span>
-                    </div>
                 </div>
             </div>
 
-            <!-- Detalles del sitio y único pagador -->
+            <!-- Sitio y único pagador -->
             <div class="surface-card p-4 space-y-3.5">
                 <div>
                     <label for="restaurantInput" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">
@@ -165,7 +164,7 @@
                 </div>
             </div>
 
-            <!-- Desglose protagonista: Toca pagar -->
+            <!-- Franja suave antes de Toca pagar -->
             <div class="surface-card p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
@@ -181,7 +180,7 @@
                 <div id="breakdownList" class="space-y-2.5"></div>
             </div>
 
-            <!-- Por platos / extras (editables) -->
+            <!-- Extras / platos editables -->
             <div class="surface-card p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
@@ -246,19 +245,6 @@
                 </div>
                 <p id="ticketShareHint" class="text-[11px] text-zinc-400">Se guarda en tu móvil comprimida en alta nitidez.</p>
             </div>
-
-            <!-- Guía rápida plegable -->
-            <details class="surface-card p-4">
-                <summary class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 cursor-pointer select-none">
-                    Cómo funciona Cuentas Claras
-                </summary>
-                <div class="mt-3 space-y-2 text-xs text-zinc-600 leading-relaxed">
-                    <p><strong class="text-zinc-900">A medias:</strong> introduce el total del ticket (con coma o punto). Todo lo que no sea un extra se divide entre los comensales respetando <strong>Hijos/as</strong> e <strong>Invitaciones</strong>.</p>
-                    <p><strong class="text-zinc-900">Extras / platos:</strong> añade vino, chuletón, cafés... y elige si lo comparten uno, varios o todos. Puedes editarlos con el lápiz.</p>
-                    <p><strong class="text-zinc-900">Hijos/as e Invitar:</strong> en <strong>2. Personas</strong> añade cada hijo/a con su tramo (<code>1x</code>, <code>0,5x</code> o <code>0x</code>) y usa <strong>Invitar</strong> para cubrir a otra persona.</p>
-                    <p><strong class="text-zinc-900">WhatsApp:</strong> genera un enlace corto y abre WhatsApp con el desglose y los datos de pago.</p>
-                </div>
-            </details>
         </section>
 
         <!-- PESTAÑA 2: PERSONAS -->
@@ -275,7 +261,7 @@
         </section>
     </main>
 
-    <!-- Modal para invitar -->
+    <!-- Modal Invitar -->
     <div id="inviteModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] p-4 flex items-center justify-center">
         <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
             <div class="flex items-center justify-between">
@@ -291,7 +277,7 @@
         </div>
     </div>
 
-    <!-- Visor de ticket a pantalla completa -->
+    <!-- Visor de ticket -->
     <div id="photoModal" class="fixed inset-0 z-50 hidden bg-black/90 p-4 flex flex-col items-center justify-center gap-3">
         <button type="button" id="btnClosePhotoModal" class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-extrabold shadow-lg">
             <i class="fa-solid fa-xmark mr-1.5"></i>Cerrar ticket
@@ -336,6 +322,7 @@
                 'bg-teal-100 text-teal-800',
                 'bg-orange-100 text-orange-800'
             ];
+
             function avatarHtml(name, sizeClass = 'w-10 h-10 text-xs') {
                 const clean = String(name || '?').trim();
                 const parts = clean.split(/\s+/).filter(Boolean);
@@ -417,6 +404,7 @@
             const defaultState = () => ({
                 restaurant: '',
                 total: '',
+                tipAmount: '',
                 tipPct: '',
                 roundUpTip: false,
                 hasSinglePayer: false,
@@ -429,44 +417,6 @@
                 ],
                 dishes: []
             });
-
-            function compressReceiptImage(img) {
-                const tries = [
-                    { maxDim: 960, quality: 0.62 },
-                    { maxDim: 780, quality: 0.54 },
-                    { maxDim: 640, quality: 0.46 }
-                ];
-                for (const cfg of tries) {
-                    const scale = Math.min(1, cfg.maxDim / Math.max(img.width, img.height));
-                    const canvas = document.createElement('canvas');
-                    canvas.width = Math.max(1, Math.round(img.width * scale));
-                    canvas.height = Math.max(1, Math.round(img.height * scale));
-                    const ctx = canvas.getContext('2d');
-                    if (!ctx) continue;
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-                    const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                    const d = frame.data;
-                    const contrast = 1.18;
-                    for (let i = 0; i < d.length; i += 4) {
-                        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-                        const adj = Math.min(255, Math.max(0, (lum - 128) * contrast + 128));
-                        d[i] = adj; d[i + 1] = adj; d[i + 2] = adj;
-                    }
-                    ctx.putImageData(frame, 0, 0);
-
-                    const dataUrl = canvas.toDataURL('image/jpeg', cfg.quality);
-                    if (dataUrl.length <= 42000) return { dataUrl, fitsInUrl: true };
-                }
-                const scale = Math.min(1, 1100 / Math.max(img.width, img.height));
-                const canvas = document.createElement('canvas');
-                canvas.width = Math.max(1, Math.round(img.width * scale));
-                canvas.height = Math.max(1, Math.round(img.height * scale));
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return { dataUrl: '', fitsInUrl: false };
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                return { dataUrl: canvas.toDataURL('image/jpeg', 0.68), fitsInUrl: false };
-            }
 
             function compactPayload(st) {
                 const people = Array.isArray(st.people) ? st.people : [];
@@ -499,6 +449,7 @@
                 return {
                     r: String(st.restaurant || '').trim(),
                     t: String(st.total ?? '').trim(),
+                    tip: String(st.tipAmount ?? '').trim(),
                     p: String(st.tipPct ?? '').trim(),
                     f: flags,
                     pay: String(st.paymentInfo || '').trim(),
@@ -548,6 +499,7 @@
                 return {
                     restaurant: String(data.r || ''),
                     total: String(data.t ?? ''),
+                    tipAmount: String(data.tip ?? ''),
                     tipPct: String(data.p ?? ''),
                     roundUpTip: Boolean(flags & 1),
                     hasSinglePayer: Boolean(flags & 2) || Boolean(paymentInfo),
@@ -573,38 +525,6 @@
                 return bytes;
             }
 
-            async function compressBytes(bytes) {
-                if (typeof CompressionStream === 'undefined') return null;
-                const cs = new CompressionStream('deflate-raw');
-                const writer = cs.writable.getWriter();
-                writer.write(bytes);
-                writer.close();
-                return new Uint8Array(await new Response(cs.readable).arrayBuffer());
-            }
-
-            async function decompressBytes(bytes) {
-                if (typeof DecompressionStream === 'undefined') return null;
-                const ds = new DecompressionStream('deflate-raw');
-                const writer = ds.writable.getWriter();
-                writer.write(bytes);
-                writer.close();
-                return new Uint8Array(await new Response(ds.readable).arrayBuffer());
-            }
-
-            async function encodeStateForUrlAsync(st) {
-                try {
-                    const rawBytes = new TextEncoder().encode(JSON.stringify(compactPayload(st)));
-                    const fallback = `j${bytesToB64Url(rawBytes)}`;
-                    const compressed = await compressBytes(rawBytes);
-                    if (compressed && compressed.byteLength > 0 && compressed.byteLength < rawBytes.byteLength) {
-                        return `z${bytesToB64Url(compressed)}`;
-                    }
-                    return fallback;
-                } catch (_) {
-                    return encodeStateForUrl(st);
-                }
-            }
-
             function encodeStateForUrl(st) {
                 try {
                     return `j${bytesToB64Url(new TextEncoder().encode(JSON.stringify(compactPayload(st))))}`;
@@ -616,13 +536,7 @@
             function extractShareParam() {
                 try {
                     const params = new URLSearchParams(window.location.search);
-                    let raw = params.get('c');
-                    if (!raw && window.location.hash) {
-                        const hashStr = window.location.hash.replace(/^#/, '');
-                        const hashParams = new URLSearchParams(hashStr.startsWith('?') ? hashStr.slice(1) : hashStr);
-                        raw = hashParams.get('c');
-                    }
-                    return raw ? String(raw) : '';
+                    return String(params.get('c') || '');
                 } catch (_) {
                     return '';
                 }
@@ -640,27 +554,11 @@
 
             function decodeStateFromUrl() {
                 const raw = extractShareParam();
-                if (!raw || raw.startsWith('z')) return null;
+                if (!raw) return null;
                 try {
                     const payload = raw.startsWith('j') ? raw.slice(1) : raw;
                     const json = new TextDecoder().decode(b64UrlToBytes(payload));
                     return expandPayload(JSON.parse(json));
-                } catch (_) {
-                    return null;
-                }
-            }
-
-            async function decodeStateFromUrlAsync() {
-                const raw = extractShareParam();
-                if (!raw) return null;
-                try {
-                    if (raw.startsWith('z')) {
-                        const bytes = await decompressBytes(b64UrlToBytes(raw.slice(1)));
-                        if (!bytes) return null;
-                        return expandPayload(JSON.parse(new TextDecoder().decode(bytes)));
-                    }
-                    const payload = raw.startsWith('j') ? raw.slice(1) : raw;
-                    return expandPayload(JSON.parse(new TextDecoder().decode(b64UrlToBytes(payload))));
                 } catch (_) {
                     return null;
                 }
@@ -706,6 +604,7 @@
                     return {
                         restaurant: String(data.restaurant || ''),
                         total: String(data.total ?? ''),
+                        tipAmount: String(data.tipAmount ?? ''),
                         tipPct: String(data.tipPct ?? ''),
                         roundUpTip: Boolean(data.roundUpTip),
                         hasSinglePayer: Boolean(data.hasSinglePayer || paymentInfo),
@@ -740,20 +639,6 @@
                 return isLocalPreview ? SHARE_FALLBACK_URL : `${window.location.origin}${window.location.pathname}`;
             };
 
-            const getShareUrl = async () => {
-                try {
-                    const encoded = (await encodeStateForUrlAsync(state)) || encodeStateForUrl(state);
-                    const u = new URL(getBaseAppUrl());
-                    if (encoded) u.searchParams.set('c', encoded);
-                    u.searchParams.set('view', '1');
-                    u.searchParams.set('v', String(Date.now()).slice(-6));
-                    cachedShareUrl = u.toString();
-                    return cachedShareUrl;
-                } catch (_) {
-                    return cachedShareUrl || SHARE_FALLBACK_URL;
-                }
-            };
-
             function buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, shareUrl) {
                 const restaurantName = String(state.restaurant || '').trim();
                 const payerText = String(state.paymentInfo || '').trim();
@@ -781,8 +666,10 @@
 
             function compute() {
                 const baseTotal = Math.max(0, parseNum(state.total));
+                const manualTip = Math.max(0, parseNum(state.tipAmount));
                 const tipPct = Math.max(0, parseNum(state.tipPct));
-                const beforeRound = baseTotal + baseTotal * (tipPct / 100);
+                const baseTip = manualTip > 0 ? manualTip : (baseTotal * (tipPct / 100));
+                const beforeRound = baseTotal + baseTip;
                 const grandTotal = state.roundUpTip && beforeRound > 0 ? Math.ceil(beforeRound) : beforeRound;
                 const tipTotal = Math.max(0, grandTotal - baseTotal);
 
@@ -840,7 +727,7 @@
                     inviteNotes[host.id] = labels;
                 });
 
-                return { grandTotal, tipTotal, finalShares, inviteNotes, dishMap, msg: buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, cachedShareUrl) };
+                return { grandTotal, tipTotal, finalShares, inviteNotes, dishMap, totalWeight };
             }
 
             function syncInputsFromState() {
@@ -849,7 +736,9 @@
                 const totalEl = document.getElementById('totalInput');
                 if (totalEl && document.activeElement !== totalEl) totalEl.value = state.total;
                 const tipEl = document.getElementById('tipInput');
-                if (tipEl && document.activeElement !== tipEl) tipEl.value = state.tipPct;
+                if (tipEl && document.activeElement !== tipEl) tipEl.value = state.tipAmount || '';
+                const tipPctEl = document.getElementById('tipPctInput');
+                if (tipPctEl && document.activeElement !== tipPctEl) tipPctEl.value = state.tipPct || '';
                 const roundEl = document.getElementById('roundUpTip');
                 if (roundEl) roundEl.checked = Boolean(state.roundUpTip);
 
@@ -873,7 +762,7 @@
                 document.getElementById('ticketPhotoInput')?.closest('label')?.classList.add('hidden');
                 document.getElementById('ticketGalleryInput')?.closest('label')?.classList.add('hidden');
 
-                ['restaurantInput', 'totalInput', 'tipInput', 'roundUpTip', 'singlePayerCheck', 'paymentInput'].forEach(id => {
+                ['restaurantInput', 'totalInput', 'tipInput', 'tipPctInput', 'roundUpTip', 'singlePayerCheck', 'paymentInput'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) { el.disabled = true; el.classList.add('opacity-85', 'cursor-not-allowed'); }
                 });
@@ -891,17 +780,11 @@
                 document.getElementById('btnRemovePhoto').classList.toggle('hidden', !hasPhoto || isReadOnly);
                 if (hasPhoto) document.getElementById('ticketPreviewImg').src = state.ticketPhoto;
 
-                const { grandTotal, tipTotal, finalShares, inviteNotes, dishMap } = compute();
-                document.getElementById('grandTotalText').textContent = money(grandTotal);
-                document.getElementById('tipTotalText').textContent = money(tipTotal);
+                const { grandTotal, finalShares, inviteNotes, dishMap, totalWeight } = compute();
                 const summaryTotalEl = document.getElementById('summaryTotalText');
                 if (summaryTotalEl) summaryTotalEl.textContent = money(grandTotal);
                 const perHeadEl = document.getElementById('perHeadText');
                 if (perHeadEl) {
-                    const totalWeight = state.people.reduce((acc, p) => {
-                        const kidsW = (p.children || []).reduce((s, c) => s + (Number.isFinite(Number(c.weight)) ? Number(c.weight) : 0.5), 0);
-                        return acc + 1 + kidsW;
-                    }, 0);
                     const approx = totalWeight > 0 ? grandTotal / totalWeight : 0;
                     perHeadEl.textContent = `≈ ${money(approx)} / cabeza`;
                 }
@@ -1013,7 +896,7 @@
                                                 <option value="0" ${Number(c.weight) === 0 ? 'selected' : ''}>0x gratis</option>
                                             </select>
                                             ${!isReadOnly ? `
-                                                <button type="button" data-del-child="${esc(p.id)}:${esc(c.id)}" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0" aria-label="Quitar hijo">
+                                                <button type="button" data-del-child="${esc(p.id)}:${esc(c.id)}" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center" aria-label="Quitar hijo/a">
                                                     <i class="fa-solid fa-xmark text-xs"></i>
                                                 </button>
                                             ` : ''}
@@ -1026,10 +909,11 @@
                 }).join('');
             }
 
-            // Eventos UI
+            // Pestañas
             document.getElementById('tabAccount').addEventListener('click', () => { activeTab = 'account'; render(); });
             document.getElementById('tabPeople').addEventListener('click', () => { activeTab = 'people'; render(); });
 
+            // Pagado
             document.getElementById('breakdownList').addEventListener('click', (e) => {
                 if (isReadOnly) return;
                 const btn = e.target.closest('[data-toggle-paid]');
@@ -1040,9 +924,39 @@
                 render(); saveLocalState();
             });
 
+            // Inputs principales (propina en € arriba y % sincronizado)
             document.getElementById('restaurantInput').addEventListener('input', (e) => { state.restaurant = e.target.value; saveLocalState(); });
-            document.getElementById('totalInput').addEventListener('input', (e) => { state.total = e.target.value; render(); saveLocalState(); });
-            document.getElementById('tipInput').addEventListener('input', (e) => { state.tipPct = e.target.value; render(); saveLocalState(); });
+            document.getElementById('totalInput').addEventListener('input', (e) => {
+                state.total = e.target.value;
+                const base = Math.max(0, parseNum(state.total));
+                const pct = Math.max(0, parseNum(state.tipPct));
+                if (pct > 0 && base > 0) state.tipAmount = (base * pct / 100).toFixed(2).replace('.', ',');
+                syncInputsFromState(); render(); saveLocalState();
+            });
+            document.getElementById('tipInput').addEventListener('input', (e) => {
+                state.tipAmount = e.target.value;
+                const base = Math.max(0, parseNum(state.total));
+                const amt = Math.max(0, parseNum(state.tipAmount));
+                state.tipPct = base > 0 ? ((amt / base) * 100).toFixed(1).replace('.', ',') : '';
+                syncInputsFromState(); render(); saveLocalState();
+            });
+            document.getElementById('tipPctInput').addEventListener('input', (e) => {
+                state.tipPct = e.target.value;
+                const base = Math.max(0, parseNum(state.total));
+                const pct = Math.max(0, parseNum(state.tipPct));
+                state.tipAmount = base > 0 ? (base * pct / 100).toFixed(2).replace('.', ',') : '';
+                syncInputsFromState(); render(); saveLocalState();
+            });
+            document.querySelectorAll('[data-tip-preset]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (isReadOnly) return;
+                    const pct = Number(btn.dataset.tipPreset) || 0;
+                    state.tipPct = String(pct);
+                    const base = Math.max(0, parseNum(state.total));
+                    state.tipAmount = base > 0 ? (base * pct / 100).toFixed(2).replace('.', ',') : '';
+                    syncInputsFromState(); render(); saveLocalState();
+                });
+            });
             document.getElementById('roundUpTip').addEventListener('change', (e) => { state.roundUpTip = e.target.checked; render(); saveLocalState(); });
             document.getElementById('singlePayerCheck').addEventListener('change', (e) => {
                 state.hasSinglePayer = e.target.checked;
@@ -1051,6 +965,7 @@
             });
             document.getElementById('paymentInput').addEventListener('input', (e) => { state.paymentInfo = e.target.value; render(); saveLocalState(); });
 
+            // Compartir WhatsApp con enlace corto + fallback directo
             document.getElementById('btnShareWa').addEventListener('click', async () => {
                 const { grandTotal, tipTotal, finalShares, inviteNotes, dishMap } = compute();
                 const btn = document.getElementById('btnShareWa');
@@ -1059,42 +974,54 @@
                 let shareUrl = '';
                 try {
                     const shortPromise = createShortShareUrl(state);
-                    const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(''), 2200));
+                    const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(''), 2000));
                     shareUrl = await Promise.race([shortPromise, timeoutPromise]);
                 } catch (_) {
                     shareUrl = '';
                 }
+
                 if (!shareUrl) {
-                    shareUrl = await getShareUrl();
+                    const encoded = encodeStateForUrl(state);
+                    const u = new URL(getBaseAppUrl());
+                    if (encoded) u.searchParams.set('c', encoded);
+                    u.searchParams.set('view', '1');
+                    shareUrl = u.toString();
                 }
 
+                cachedShareUrl = shareUrl;
                 const finalMsg = buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, shareUrl);
                 copyText(finalMsg);
                 const waHref = `https://wa.me/?text=${encodeURIComponent(finalMsg)}`;
 
-                // En móvil es más fiable navegar directo si window.open es bloqueado tras await
                 const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
                 if (!opened) {
                     window.location.href = waHref;
                 }
 
                 if (btn) { btn.disabled = false; btn.classList.remove('opacity-70'); }
-
-                if (shareUrl.includes('?s=')) {
-                    showToast('Enlace corto listo para WhatsApp');
-                } else if (shareUrl.includes('?c=')) {
-                    showToast('Enlace directo listo para WhatsApp');
-                } else {
-                    showToast('Resumen copiado para WhatsApp');
-                }
+                showToast(shareUrl.includes('?s=') ? 'Enlace corto listo para WhatsApp' : 'Resumen listo para WhatsApp');
             });
 
+            // Cuenta nueva
             document.getElementById('btnReset').addEventListener('click', () => {
                 state = defaultState();
                 syncInputsFromState(); render(); saveLocalState();
                 if (window.location.search) { try { window.history.replaceState({}, '', getBaseAppUrl()); } catch (_) {} }
                 showToast('Cuenta nueva lista');
             });
+
+            // Foto del ticket
+            function compressReceiptImage(img) {
+                const maxDim = 960;
+                const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(img.width * scale));
+                canvas.height = Math.max(1, Math.round(img.height * scale));
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                return canvas.toDataURL('image/jpeg', 0.65);
+            }
 
             function handleTicketFile(e) {
                 const file = e.target.files && e.target.files[0];
@@ -1103,7 +1030,7 @@
                 reader.onload = () => {
                     const img = new Image();
                     img.onload = () => {
-                        const { dataUrl } = compressReceiptImage(img);
+                        const dataUrl = compressReceiptImage(img);
                         if (!dataUrl || dataUrl.length > 850000) return showToast('La foto es muy grande, prueba con otra');
                         state.ticketPhoto = dataUrl;
                         render(); saveLocalState();
@@ -1129,6 +1056,7 @@
             document.getElementById('btnClosePhotoModal').addEventListener('click', () => photoModal.classList.add('hidden'));
             photoModal.addEventListener('click', (e) => { if (e.target === photoModal) photoModal.classList.add('hidden'); });
 
+            // Extras editables
             const dishForm = document.getElementById('dishForm');
             const btnSaveDish = document.getElementById('btnSaveDish');
             function resetDishForm() {
@@ -1206,6 +1134,7 @@
                 render(); saveLocalState();
             });
 
+            // Personas e hijos/as
             document.getElementById('addPersonForm').addEventListener('submit', (e) => {
                 e.preventDefault();
                 if (isReadOnly) return;
@@ -1267,6 +1196,7 @@
                 saveLocalState();
             });
 
+            // Modal Invitar
             const inviteModal = document.getElementById('inviteModal');
             let tempCovers = new Set();
             let tempCoverKids = {};
@@ -1316,7 +1246,7 @@
                 inviteModal.classList.add('hidden');
             });
 
-            // Arranque seguro (sin flashes a 0,00 € en enlaces compartidos)
+            // Arranque seguro
             const loadingOverlay = document.getElementById('loadingOverlay');
             const setLoading = (show) => loadingOverlay?.classList.toggle('hidden', !show);
 
@@ -1331,21 +1261,6 @@
                         isReadOnly = true;
                         state = defaultState();
                         showToast('No se encontró esa cuenta compartida');
-                    }
-                    syncInputsFromState(); applyReadOnlyMode(); render();
-                }).finally(() => setLoading(false));
-            } else if (rawShareParam) {
-                setLoading(true);
-                decodeStateFromUrlAsync().then((decoded) => {
-                    if (decoded) {
-                        state = decoded;
-                        isReadOnly = urlParams.get('view') === '1';
-                        if (!isReadOnly) saveLocalState();
-                        getShareUrl();
-                    } else if (urlParams.get('view') === '1') {
-                        isReadOnly = true;
-                        state = defaultState();
-                        showToast('No se pudo leer el enlace; revisa si se cortó al enviar');
                     }
                     syncInputsFromState(); applyReadOnlyMode(); render();
                 }).finally(() => setLoading(false));

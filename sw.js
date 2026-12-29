@@ -1,4 +1,4 @@
-const CACHE = 'cuentas-claras-v11';
+const CACHE = 'cuentas-claras-v12';
 const CORE = ['/', '/index.html', '/manifest.json', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
