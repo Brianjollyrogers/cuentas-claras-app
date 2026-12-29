@@ -1,4 +1,4 @@
-const CACHE='cuentas-claras-v3';
+const CACHE='cuentas-claras-v4';
 const CORE=['/','/index.html','/manifest.json','/icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(CORE)}catch{}await self.skipWaiting()})())});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key!==CACHE)await caches.delete(key);await self.clients.claim()})())});

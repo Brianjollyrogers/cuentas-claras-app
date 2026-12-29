@@ -9,10 +9,106 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{background:#fafafa;color:#18181b;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.num{font-variant-numeric:tabular-nums}input,select,button{font:inherit}input[type=text],input[type=number],select{width:100%;border:1px solid #d4d4d8;border-radius:12px;padding:11px 12px;background:white;min-width:0}input:focus,select:focus{outline:2px solid #059669;outline-offset:1px}.btn{border-radius:12px;padding:10px 13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-green{background:#059669;color:white}.btn-soft{background:#ecfdf5;color:#047857}.btn-muted{background:#f4f4f5;color:#3f3f46}.btn-danger{background:#fff1f2;color:#be123c}.card{background:white;border:1px solid #e4e4e7;border-radius:18px;padding:16px;box-shadow:0 1px 2px #00000008}.field-label{font-size:12px;font-weight:700;color:#52525b;display:block;margin-bottom:6px}.tab{padding:11px 14px;border-radius:12px;font-weight:700;color:#71717a}.tab.active{background:#059669;color:white}.toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translateX(-50%);background:#18181b;color:white;padding:11px 16px;border-radius:14px;box-shadow:0 8px 30px #0003;max-width:90vw}.modal{position:fixed;inset:0;background:#0009;z-index:70;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal-panel{background:white;border-radius:22px 22px 16px 16px;width:min(100%,520px);max-height:92dvh;overflow:auto;padding:18px}.readonly input,.readonly select,.readonly button.edit-control{pointer-events:none;opacity:.72}.readonly .edit-only{display:none!important}details summary{cursor:pointer;font-weight:700;color:#3f3f46}button:disabled{opacity:.5}
+.num{font-variant-numeric:tabular-nums}input,select,button{font:inherit}input[type=text],input[type=number],select{width:100%;border:1px solid #d4d4d8;border-radius:12px;padding:11px 12px;background:white;min-width:0}input:focus,select:focus{outline:2px solid #059669;outline-offset:1px}.btn{border-radius:12px;padding:10px 13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-green{background:#059669;color:white}.btn-soft{background:#ecfdf5;color:#047857}.btn-muted{background:#f4f4f5;color:#3f3f46}.btn-danger{background:#fff1f2;color:#be123c}.card{background:white;border:1px solid #e4e4e7;border-radius:18px;padding:16px;box-shadow:0 1px 2px #00000008}.field-label{font-size:12px;font-weight:700;color:#52525b;display:block;margin-bottom:6px}.tab{padding:11px 14px;border-radius:12px;font-weight:700;color:#71717a}.tab.active{background:#059669;color:white}.toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translateX(-50%);background:#18181b;color:white;padding:11px 16px;border-radius:14px;box-shadow:0 8px 30px #0003;max-width:90vw}.modal{position:fixed;inset:0;background:#0009;z-index:70;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal-panel{background:white;border-radius:22px 22px 16px 16px;width:min(100%,520px);max-height:92dvh;overflow:auto;padding:18px}.readonly input,.readonly select,.readonly textarea{pointer-events:none;opacity:.82}.readonly .edit-only{display:none!important}.readonly .edit-only{display:none!important}details summary{cursor:pointer;font-weight:700;color:#3f3f46}button:disabled{opacity:.5}
+
+/* Cuentas Claras · rediseño visual */
+:root{color-scheme:light;--navy:#142b45;--navy2:#203e5d;--mint:#e8f5ef;--green:#14845b;--ink:#172536;--muted:#718096;--line:#e2e8f0}
+body{background:linear-gradient(180deg,#edf2f7 0,#f7f9fc 300px,#f5f7fa 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header.sticky{background:rgba(20,43,69,.97)!important;border:0!important;color:#fff;box-shadow:0 8px 26px #142b4526}
+header .text-zinc-500{color:#c3d0de!important}
+header .text-emerald-600{color:#80dfb5!important}
+header .btn-green{background:#1b9a6b;color:white;box-shadow:0 5px 14px #0b765333}
+header .btn-soft{background:#e5f5ee;color:#126344}
+main{padding-top:22px!important}
+nav.grid{background:#e3eaf1!important;border:1px solid #d5dee8;padding:5px!important;border-radius:17px!important}
+.tab{border-radius:13px;color:#526477;transition:.18s}
+.tab.active{background:var(--navy)!important;color:white;box-shadow:0 4px 12px #142b4530}
+.card{background:#fff;border:1px solid #e1e8ef;border-radius:22px;padding:19px;box-shadow:0 7px 22px #19334d0b,0 1px 3px #19334d08}
+#billPanel>.card:first-child{background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);border:1px solid #cbd9e7;box-shadow:0 12px 30px #142b4510}
+#billPanel>.card:first-child h2{color:var(--navy);font-size:19px}
+#ticket{font-size:30px!important;font-weight:850!important;letter-spacing:-1.2px;padding:15px 13px!important;border:2px solid #c8d8e6!important;background:#f8fbff!important;color:#142b45}
+#ticket:focus{border-color:#16845c!important;outline:3px solid #16845c22!important}
+#tipPct{font-size:22px!important;font-weight:800!important;padding:15px 12px!important;background:#f8fbff!important}
+.field-label{color:#526477;font-size:12px;letter-spacing:.025em;text-transform:uppercase}
+input[type=text],input[type=number],select{border-color:#d6e0e9;border-radius:13px;padding:12px 13px;color:#172536}
+input:focus,select:focus{outline:3px solid #16845c24!important;border-color:#16845c!important}
+#grandTotal,#tipTotal{font-size:29px!important;letter-spacing:-1px}
+#grandTotal{color:var(--navy)}
+#billPanel>.card:first-child .grid.grid-cols-2>div{border:1px solid #dce7f0;background:#f1f5f9}
+#billPanel>.card:first-child .grid.grid-cols-2>div:last-child{background:#e8f5ef;border-color:#cce9db}
+#photoArea{background:#f3f7fb;border:1px dashed #b9c9d8;border-radius:18px;padding:12px}
+#photoArea img{max-height:360px!important;background:#e8edf3}
+#camera+input,#gallery+input{display:none}
+label:has(#camera),label:has(#gallery){min-height:54px;padding:14px 18px;font-size:14px;border:1px solid #dce4ec}
+#billPanel>.card:has(#camera){background:linear-gradient(135deg,#fff,#f3f7fb)}
+#billPanel>.card:has(#camera) h2{font-size:18px;color:var(--navy)}
+.btn{border-radius:13px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn-green{background:var(--navy);color:white;box-shadow:0 5px 13px #142b4524}
+.btn-green:hover{background:#203e5d}
+.btn-soft{background:#e7f5ee;color:#126344}
+.btn-muted{background:#edf2f7;color:#40546a}
+.btn-danger{background:#fff0f0;color:#b83245}
+#extrasList>div{background:#f6f9fc!important;border:1px solid #e3eaf1}
+#breakdown>div{border:1px solid #dfe7ef!important;border-radius:17px;background:linear-gradient(110deg,#fff,#f8fafc);padding:15px}
+#breakdown>div .font-black{font-size:22px;color:var(--navy)}
+#peopleList>div{border:1px solid #dfe7ef;background:linear-gradient(140deg,#fff,#f8fafc);box-shadow:0 4px 14px #19334d08}
+#peopleList>div>div:first-child input{font-weight:750;font-size:16px;background:#f8fafc}
+#peopleList .btn-soft{background:#e7f5ee}
+details.card{background:#fdfefe}
+.modal{align-items:center;background:#101d2dcc;backdrop-filter:blur(5px)}
+.modal-panel{border-radius:24px;width:min(100%,540px);box-shadow:0 24px 70px #0004}
+.toast{background:var(--navy);border:1px solid #ffffff22}
+@media(min-width:640px){.card{padding:22px}#ticket{font-size:34px!important}}
+
+
+/* SISTEMA VISUAL PRO: jerarquía, contraste, zonas táctiles y tarjetas */
+:root{--ink:#172b43;--navy:#122b46;--navy2:#1d4163;--green:#13865d;--mint:#e8f6ef;--paper:#f4f7fb;--line:#dce5ee;--muted:#718096;--gold:#e5a83b}
+html{scroll-behavior:smooth} body{background:radial-gradient(ellipse at 50% -10%,#e0eaf4 0,#f4f7fb 52%,#eef3f8 100%);color:var(--ink)}
+header.sticky{background:linear-gradient(110deg,#102943f5,#1e4263f5)!important;box-shadow:0 10px 28px #10294330!important}
+header .font-black{font-size:21px;letter-spacing:-.7px} header .text-emerald-600{color:#8ce0b8!important}
+main{max-width:760px!important;padding-top:24px!important}
+nav.grid{padding:5px!important;background:#e4ebf2!important;border:1px solid #d5e0ea!important;border-radius:18px!important;box-shadow:inset 0 1px 2px #122b4608}
+.tab{min-height:48px;font-size:14px;border-radius:14px!important;color:#607286!important;transition:.18s}
+.tab.active{background:linear-gradient(135deg,#142f4b,#244d70)!important;color:white!important;box-shadow:0 5px 14px #142f4b30!important}
+.card{padding:21px!important;border:1px solid #dfe7ef!important;border-radius:23px!important;background:linear-gradient(150deg,#fff,#fbfdff)!important;box-shadow:0 10px 26px #1836510b,0 2px 5px #18365107!important}
+#billPanel>.card:first-child{background:linear-gradient(145deg,#fff 0%,#f2f7fc 100%)!important;border:1px solid #cbd9e7!important;box-shadow:0 16px 36px #142b4515!important}
+#billPanel>.card:first-child h2{font-size:20px!important;color:var(--navy)!important;letter-spacing:-.35px}
+.field-label{color:#607286!important;font-size:11px!important;letter-spacing:.07em;text-transform:uppercase;font-weight:800!important}
+input[type=text],input[type=number],select,textarea{border:1.5px solid #d7e1eb!important;border-radius:15px!important;background:#fff!important;color:#172b43!important;min-height:48px;box-shadow:0 1px 2px #10294308}
+input:focus,select:focus,textarea:focus{outline:3px solid #16865d20!important;border-color:#16865d!important}
+#ticket{font-size:clamp(30px,7vw,40px)!important;font-weight:900!important;letter-spacing:-1.6px!important;padding:17px 15px!important;background:#f7fbff!important;border:2px solid #c8d8e6!important;color:#142f4b!important;min-height:72px}
+#tipPct{font-size:25px!important;font-weight:850!important;padding:15px!important;background:#f7fbff!important;min-height:72px}
+#place{min-height:50px}
+#grandTotal,#tipTotal{font-size:clamp(25px,5vw,33px)!important;letter-spacing:-1px!important;font-weight:900!important}
+#billPanel>.card:first-child .grid.grid-cols-2>div{border:1px solid #dce6ef!important;background:#edf3f8!important;border-radius:18px!important;padding:15px!important}
+#billPanel>.card:first-child .grid.grid-cols-2>div:last-child{background:linear-gradient(145deg,#e7f7ef,#f1fbf5)!important;border-color:#cce9d9!important}
+#photoArea{background:#f1f6fb!important;border:2px dashed #b9cad9!important;border-radius:20px!important;padding:14px!important;min-height:100px}
+#photoArea img{max-height:430px!important;border-radius:15px!important}
+#billPanel>.card:has(#camera){background:linear-gradient(145deg,#fff,#f2f7fc)!important}
+label:has(#camera),label:has(#gallery){min-height:58px!important;padding:15px 19px!important;border-radius:15px!important;background:#e9eff5!important;color:#24425e!important;font-weight:800!important}
+.btn{min-height:44px;border-radius:14px!important;padding:11px 15px!important;font-weight:800!important;transition:transform .15s,box-shadow .15s,background .15s!important}
+.btn:active{transform:scale(.98)} .btn-green{background:linear-gradient(135deg,#153652,#285477)!important;box-shadow:0 6px 15px #1536522c!important}.btn-soft{background:#e5f5ec!important;color:#126346!important}.btn-muted{background:#edf2f7!important;color:#40566d!important}
+#breakdown{gap:12px!important}#breakdown>div{padding:17px!important;border:1px solid #dce5ee!important;border-radius:19px!important;background:linear-gradient(120deg,#fff,#f7fafd)!important;box-shadow:0 5px 15px #18365108}
+#breakdown>div .font-bold{font-size:16px;color:#213b56}#breakdown>div .font-black{font-size:clamp(23px,5vw,28px)!important;color:#142f4b!important;letter-spacing:-.7px}
+#breakdown [data-paid]{min-height:36px;border-radius:11px!important;padding:7px 12px!important}
+#peopleList>div{padding:16px!important;border:1px solid #dce5ee!important;border-radius:19px!important;background:linear-gradient(145deg,#fff,#f7fafd)!important;box-shadow:0 7px 18px #1836510b!important}
+#peopleList input[data-person-name]{font-size:17px!important;font-weight:800!important;background:#f6f9fc!important}
+#extrasList>div{border:1px solid #dce5ee!important;border-radius:16px!important;background:#f6f9fc!important;padding:14px!important}
+.modal{align-items:flex-end!important;padding:12px!important;background:#0d2036c9!important;backdrop-filter:blur(7px)}.modal-panel{border-radius:26px!important;width:min(100%,560px)!important;box-shadow:0 25px 80px #06172955!important;padding:22px!important}
+.toast{background:#142f4b!important;border:1px solid #ffffff24!important;padding:13px 18px!important}
+details.card{background:#fbfdff!important}details summary{color:#28445f!important;padding:3px 0}
+.choice-grid{display:flex;flex-wrap:wrap;gap:9px}.choice-chip{display:inline-flex;align-items:center;gap:8px;min-height:45px;padding:10px 14px;border:1.5px solid #d7e1eb;border-radius:14px;background:#fff;color:#40566d;font-weight:750;font-size:14px;transition:.16s;box-shadow:0 2px 5px #18365108}.choice-chip:before{content:'+';display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#edf2f7;color:#607286;font-weight:900}.choice-chip.selected{background:#e5f5ec;border-color:#69bd91;color:#116344;box-shadow:0 4px 12px #16865d18}.choice-chip.selected:before{content:'✓';background:#16865d;color:#fff}.choice-chip:focus-visible{outline:3px solid #16865d30;outline-offset:2px}
+.selection-summary{background:#f0f5f9;border:1px solid #dce5ee;border-radius:14px;padding:11px 13px;color:#4c6278;font-size:13px}
+#sharedBanner{background:#edf6ff!important;border-color:#c8dced!important;color:#24445f!important;border-radius:18px!important;padding:16px!important}
+#sharedBanner button{display:inline-flex;align-items:center;margin-top:12px;background:#142f4b;color:#fff;padding:10px 14px;border-radius:12px;font-weight:800}
+@media(min-width:640px){.card{padding:24px!important}#ticket{font-size:38px!important}}
+
+body.booting #app,body.booting header{visibility:hidden}
 </style>
 </head>
-<body>
+<body class="booting">
+<div id="bootScreen" class="fixed inset-0 z-[100] grid place-items-center bg-slate-50 p-6"><div class="text-center"><div class="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-slate-900 text-white text-2xl shadow-xl"><i class="fa-solid fa-receipt"></i></div><div class="text-xl font-black text-slate-900">Cuentas Claras</div><div id="bootMessage" class="mt-2 text-sm text-slate-500">Preparando tu cuenta…</div><div class="mx-auto mt-5 h-1.5 w-36 overflow-hidden rounded-full bg-slate-200"><div class="h-full w-1/2 animate-pulse rounded-full bg-emerald-600"></div></div></div></div>
 <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-zinc-200">
  <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
   <div><div class="font-black tracking-tight text-xl">Cuentas <span class="text-emerald-600">Claras</span></div><div class="text-[11px] text-zinc-500">Repartir bien. Sin líos.</div></div>
@@ -89,8 +185,8 @@ function render(){
  $('payerFields').classList.toggle('hidden',!state.singlePayer);$('peopleTab').textContent=`2. Personas (${state.people.length})`;
  const c=calculate();$('grandTotal').textContent=euro(c.total);$('tipTotal').textContent=euro(c.tip);
  $('extrasList').innerHTML=state.extras.length?state.extras.map(e=>`<div class="flex items-center justify-between gap-2 bg-zinc-50 rounded-xl p-3"><div class="min-w-0"><div class="font-bold text-sm">${esc(e.name)}</div><div class="text-xs text-zinc-500">${(e.people||[]).map(id=>esc(state.people.find(p=>p.id===id)?.name||'')).filter(Boolean).join(', ')||'Sin personas seleccionadas'}</div></div><div class="flex items-center gap-2"><b class="num text-sm">${euro(parse(e.price))}</b><button class="edit-only btn btn-muted !p-2" data-edit-extra="${e.id}" aria-label="Editar"><i class="fa-solid fa-pen"></i></button><button class="edit-only btn btn-danger !p-2" data-del-extra="${e.id}" aria-label="Borrar"><i class="fa-solid fa-trash"></i></button></div></div>`).join(''):'<p class="text-sm text-zinc-400 py-3 text-center">Todavía no hay extras.</p>';
- $('breakdown').innerHTML=c.results.length?c.results.map(r=>`<div class="rounded-xl border border-zinc-200 p-3"><div class="flex justify-between gap-3"><div class="min-w-0"><div class="font-bold">${esc(r.p.name||'Sin nombre')}</div><div class="text-xs text-zinc-500">${r.p.children.length?`${r.p.children.length} hijo/a(s) · `:''}${r.detail.join(' · ')||'Parte proporcional del ticket'} </div></div><div class="text-right shrink-0"><div class="font-black num">${euro(r.amount)}</div>${state.singlePayer?`<button data-paid="${r.p.id}" class="mt-1 text-xs font-bold rounded-lg px-2 py-1 ${state.paid[r.p.id]?'bg-emerald-100 text-emerald-800':'bg-zinc-100 text-zinc-600'}">${state.paid[r.p.id]?'✓ Pagado':'Marcar pagado'}</button>`:''}</div></div></div>`).join(''):'<p class="text-sm text-zinc-400 text-center py-4">Añade personas para ver el desglose.</p>';
- $('peopleList').innerHTML=state.people.length?state.people.map(p=>`<div class="border border-zinc-200 rounded-2xl p-3"><div class="flex gap-2 items-center"><input data-person-name="${p.id}" type="text" value="${esc(p.name)}" placeholder="Nombre de la persona" ${readOnly?'disabled':''}><button class="edit-only btn btn-danger !p-2" data-del-person="${p.id}" aria-label="Eliminar persona"><i class="fa-solid fa-trash"></i></button></div><div class="mt-2 space-y-2">${p.children.map(ch=>`<div class="flex gap-2 items-center pl-3"><input data-child-name="${p.id}:${ch.id}" value="${esc(ch.name)}" placeholder="Nombre o edad" class="!py-2 text-sm"><select data-child-weight="${p.id}:${ch.id}" class="!py-2 text-sm w-32"><option value="1" ${ch.weight===1?'selected':''}>1x adulto</option><option value="0.5" ${ch.weight===0.5?'selected':''}>0,5x mitad</option><option value="0" ${ch.weight===0?'selected':''}>0x gratis</option></select><button class="edit-only text-rose-600 px-2" data-del-child="${p.id}:${ch.id}"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}</div><div class="flex gap-2 mt-3 edit-only"><button class="btn btn-soft text-xs" data-add-child="${p.id}">+ Hijo/a</button><button class="btn btn-muted text-xs" data-invite="${p.id}"><i class="fa-solid fa-gift"></i>Invitar a alguien</button></div></div>`).join(''):'<p class="text-sm text-zinc-400 text-center py-5">Añade a quienes se sientan a la mesa.</p>';
+ $('breakdown').innerHTML=c.results.length?c.results.map(r=>`<div class="rounded-xl border border-zinc-200 p-3"><div class="flex justify-between gap-3"><div class="min-w-0"><div class="font-bold">${esc(r.p.name||'Sin nombre')}</div><div class="text-xs text-zinc-500">${r.p.children.length?`${r.p.children.length} hijo/a(s) · `:''}${r.detail.join(' · ')||'Parte proporcional del ticket'} </div></div><div class="text-right shrink-0"><div class="font-black num">${euro(r.amount)}</div>${state.singlePayer?`<button data-paid="${r.p.id}" class="edit-only mt-1 text-xs font-bold rounded-lg px-2 py-1 ${state.paid[r.p.id]?'bg-emerald-100 text-emerald-800':'bg-zinc-100 text-zinc-600'}">${state.paid[r.p.id]?'✓ Pagado':'Marcar pagado'}</button>`:''}</div></div></div>`).join(''):'<p class="text-sm text-zinc-400 text-center py-4">Añade personas para ver el desglose.</p>';
+ $('peopleList').innerHTML=state.people.length?state.people.map(p=>`<div class="border border-zinc-200 rounded-2xl p-3"><div class="flex gap-2 items-center"><input data-person-name="${p.id}" type="text" value="${esc(p.name)}" placeholder="Nombre de la persona" ${readOnly?'disabled':''}><button class="edit-only btn btn-danger !p-2" data-del-person="${p.id}" aria-label="Eliminar persona"><i class="fa-solid fa-trash"></i></button></div><div class="mt-2 space-y-2">${p.children.map(ch=>`<div class="flex gap-2 items-center pl-3"><input data-child-name="${p.id}:${ch.id}" value="${esc(ch.name)}" placeholder="Nombre o edad" class="!py-2 text-sm" ${readOnly?'disabled':''}><select data-child-weight="${p.id}:${ch.id}" class="!py-2 text-sm w-32" ${readOnly?'disabled':''}><option value="1" ${ch.weight===1?'selected':''}>1x adulto</option><option value="0.5" ${ch.weight===0.5?'selected':''}>0,5x mitad</option><option value="0" ${ch.weight===0?'selected':''}>0x gratis</option></select><button class="edit-only text-rose-600 px-2" data-del-child="${p.id}:${ch.id}"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}</div><div class="flex gap-2 mt-3 edit-only"><button class="btn btn-soft text-xs" data-add-child="${p.id}">+ Hijo/a</button><button class="btn btn-muted text-xs" data-invite="${p.id}"><i class="fa-solid fa-gift"></i>Invitar a alguien</button></div></div>`).join(''):'<p class="text-sm text-zinc-400 text-center py-5">Añade a quienes se sientan a la mesa.</p>';
  $('sharedBanner').classList.toggle('hidden',!readOnly);
  $('sharedBanner').innerHTML=readOnly?'<b><i class="fa-solid fa-eye mr-1"></i> Vista de solo lectura compartida</b><div class="mt-1">Esta cuenta no modifica los datos guardados en tu dispositivo.</div><button id="createMine" class="underline font-bold mt-2">Crear mi cuenta</button>':'';
  $('photoArea').classList.toggle('hidden',!state.photo);if(state.photo)$('ticketPhoto').src=state.photo;
@@ -98,8 +194,21 @@ function render(){
 }
 function modal(html){$('modalRoot').innerHTML=`<div class="modal" id="modal"><div class="modal-panel">${html}</div></div>`;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()})}
 function closeModal(){$('modalRoot').innerHTML=''}
-function extraForm(e){editingExtra=e?.id||null;modal(`<div class="flex justify-between items-center mb-4"><h3 class="font-extrabold text-lg">${e?'Editar extra':'Añadir extra'}</h3><button id="closeModal" class="text-zinc-500"><i class="fa-solid fa-xmark"></i></button></div><label class="field-label">Nombre</label><input id="exName" type="text" value="${esc(e?.name||'')}" placeholder="Ej. Vino"><label class="field-label mt-3">Precio (€)</label><input id="exPrice" type="text" inputmode="decimal" value="${e?.price??''}" placeholder="0,00"><div class="field-label mt-4">¿Quién lo comparte?</div><div class="space-y-2 max-h-48 overflow-auto">${state.people.map(p=>`<label class="flex items-center gap-2 text-sm"><input type="checkbox" class="exPerson accent-emerald-600" value="${p.id}" ${(e?.people||[]).includes(p.id)?'checked':''}>${esc(p.name||'Sin nombre')}</label>`).join('')||'<p class="text-xs text-zinc-500">Primero añade personas.</p>'}</div><div class="flex gap-2 mt-5"><button id="saveExtra" class="btn btn-green flex-1">Guardar extra</button><button id="cancelExtra" class="btn btn-muted">Cancelar</button></div>`);$('closeModal').onclick=closeModal;$('cancelExtra').onclick=closeModal;$('saveExtra').onclick=()=>{let name=$('exName').value.trim(),price=parse($('exPrice').value),people=[...document.querySelectorAll('.exPerson:checked')].map(x=>x.value);if(!name||!price||!people.length){notify('Indica nombre, precio y al menos una persona.');return}if(editingExtra){let x=state.extras.find(x=>x.id===editingExtra);Object.assign(x,{name,price,people})}else state.extras.push({id:uid(),name,price,people});save();closeModal();render()} }
-function inviteForm(hostId){let opts=state.people.filter(p=>p.id!==hostId);modal(`<h3 class="font-extrabold text-lg mb-3">Invitar a alguien</h3><p class="text-sm text-zinc-600 mb-3">La persona que invita asumirá el importe de la persona seleccionada.</p><label class="field-label">¿A quién invita?</label><select id="guestSelect">${opts.map(p=>`<option value="${p.id}">${esc(p.name||'Sin nombre')}</option>`).join('')}</select><label class="flex gap-2 items-center text-sm mt-4"><input id="includeKids" type="checkbox" checked class="accent-emerald-600"> Incluir también a sus hijos/as</label><div class="flex gap-2 mt-5"><button id="saveInvite" class="btn btn-green flex-1" ${opts.length?'':'disabled'}>Guardar invitación</button><button id="cancelInvite" class="btn btn-muted">Cancelar</button></div><div id="inviteExisting" class="mt-3"></div>`);$('cancelInvite').onclick=closeModal;$('saveInvite').onclick=()=>{let guest=$('guestSelect').value;if(!guest)return;state.invites=state.invites.filter(i=>i.guest!==guest);state.invites.push({host:hostId,guest,children:$('includeKids').checked});save();closeModal();render()};}
+function extraForm(e){
+ editingExtra=e?.id||null;const selected=new Set(e?.people||[]);
+ modal(`<div class="flex justify-between items-center mb-4"><div><div class="text-xs uppercase tracking-widest font-black text-emerald-700">Consumos</div><h3 class="font-black text-xl text-slate-900">${e?'Editar extra':'Añadir extra'}</h3></div><button id="closeModal" class="text-slate-500 text-xl" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div><label class="field-label">Nombre del plato o extra</label><input id="exName" type="text" value="${esc(e?.name||'')}" placeholder="Ej. Botella de vino"><label class="field-label mt-4">Precio (€)</label><input id="exPrice" type="text" inputmode="decimal" value="${e?.price??''}" placeholder="0,00"><div class="field-label mt-5">Toca los nombres de quienes lo comparten</div><div id="extraChoices" class="choice-grid mt-2">${state.people.map(p=>`<button type="button" class="choice-chip ${selected.has(p.id)?'selected':''}" data-choice="${p.id}" aria-pressed="${selected.has(p.id)}">${esc(p.name||'Sin nombre')}</button>`).join('')||'<p class="text-sm text-slate-500">Primero añade personas.</p>'}</div><div id="extraSelection" class="selection-summary mt-3">${selected.size?selected.size+' persona(s) seleccionada(s)':'Nadie seleccionado todavía'}</div><div class="flex gap-2 mt-5"><button id="saveExtra" class="btn btn-green flex-1">Guardar extra</button><button id="cancelExtra" class="btn btn-muted">Cancelar</button></div>`);
+ $('closeModal').onclick=closeModal;$('cancelExtra').onclick=closeModal;
+ document.querySelectorAll('#extraChoices [data-choice]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.choice;if(selected.has(id))selected.delete(id);else selected.add(id);btn.classList.toggle('selected',selected.has(id));btn.setAttribute('aria-pressed',String(selected.has(id)));$('extraSelection').textContent=selected.size?selected.size+' persona(s) seleccionada(s)':'Nadie seleccionado todavía'});
+ $('saveExtra').onclick=()=>{let name=$('exName').value.trim(),price=parse($('exPrice').value),people=[...selected];if(!name||!price||!people.length){notify('Indica nombre, precio y toca al menos un nombre.');return}if(editingExtra){let x=state.extras.find(x=>x.id===editingExtra);Object.assign(x,{name,price,people})}else state.extras.push({id:uid(),name,price,people});save();closeModal();render()};
+}
+function inviteForm(hostId){
+ const opts=state.people.filter(p=>p.id!==hostId),already=state.invites.filter(i=>i.host===hostId).map(i=>i.guest),taken=state.invites.filter(i=>i.host!==hostId).map(i=>i.guest),available=opts.filter(p=>!taken.includes(p.id)||already.includes(p.id));
+ const selected=new Set(already),host=state.people.find(p=>p.id===hostId);
+ modal(`<div class="flex justify-between items-center mb-2"><div><div class="text-xs uppercase tracking-widest font-black text-emerald-700">Invitaciones</div><h3 class="font-black text-xl text-slate-900">¿A quién invita ${esc(host?.name||'esta persona')}?</h3></div><button id="closeInvite" class="text-slate-500 text-xl" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div><p class="text-sm text-slate-600 mb-4">Toca uno o varios nombres. Todos los seleccionados pasarán a cargo de esta persona.</p><div class="choice-grid" id="inviteChoices">${available.map(p=>`<button type="button" class="choice-chip ${selected.has(p.id)?'selected':''}" data-choice="${p.id}" aria-pressed="${selected.has(p.id)}">${esc(p.name||'Sin nombre')}${p.children.length?` · ${p.children.length} hijo(s)`:''}</button>`).join('')||'<p class="text-sm text-slate-500">No hay otras personas disponibles.</p>'}</div><div id="inviteSelection" class="selection-summary mt-3">${selected.size?selected.size+' persona(s) seleccionada(s)':'Toca los nombres para seleccionar invitados'}</div><label class="flex gap-3 items-center rounded-2xl bg-emerald-50 border border-emerald-100 p-4 mt-4 text-sm"><input id="includeKids" type="checkbox" checked class="w-5 h-5 accent-emerald-600"> <span><b>Incluir también a sus hijos/as</b><span class="block text-xs text-slate-500 mt-1">Desactívalo si solo quieres asumir la parte del adulto.</span></span></label><div class="flex gap-2 mt-5"><button id="saveInvite" class="btn btn-green flex-1">Guardar selección</button><button id="cancelInvite" class="btn btn-muted">Cancelar</button></div>`);
+ $('closeInvite').onclick=closeModal;$('cancelInvite').onclick=closeModal;
+ document.querySelectorAll('#inviteChoices [data-choice]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.choice;if(selected.has(id))selected.delete(id);else selected.add(id);btn.classList.toggle('selected',selected.has(id));btn.setAttribute('aria-pressed',String(selected.has(id)));$('inviteSelection').textContent=selected.size?selected.size+' persona(s) seleccionada(s)':'Toca los nombres para seleccionar invitados'});
+ $('saveInvite').onclick=()=>{const guests=[...selected];state.invites=state.invites.filter(i=>i.host!==hostId);guests.forEach(guest=>state.invites.push({host:hostId,guest,children:$('includeKids').checked}));save();closeModal();render();notify(guests.length?`${guests.length} invitación(es) guardada(s).`:'Invitaciones eliminadas.')};
+}
 function addChild(pid){let p=state.people.find(x=>x.id===pid);p.children.push({id:uid(),name:'',weight:0.5});save();render()}
 function summary(){let c=calculate();let lines=[`CUENTAS CLARAS${state.place?' · '+state.place:''}`,`Total ticket: ${euro(parse(state.ticket))}`,`Propina: ${euro(c.tip)}`,`TOTAL: ${euro(c.total)}`,'','DESGLOSE',...c.results.map(r=>`${r.p.name||'Sin nombre'}: ${euro(r.amount)}${state.singlePayer?(state.paid[r.p.id]?' · PAGADO':' · pendiente'):''}`)];if(state.singlePayer&&state.payerInfo)lines.push('','Datos de cobro: '+state.payerInfo);return lines.join('\n')}
 async function share(){
@@ -109,14 +218,25 @@ async function share(){
 }
 async function loadShared(){
  const q=new URLSearchParams(location.search);if(q.get('view')!=='1')return false;
- try{let data;if(q.has('s')){let r=await fetch('/.netlify/functions/share?id='+encodeURIComponent(q.get('s')));if(!r.ok)throw Error('Enlace no disponible');data=await r.json()}else if(q.has('c')){let b=q.get('c').replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);let bytes=Uint8Array.from(atob(b),x=>x.charCodeAt(0));try{let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=JSON.parse(await new Response(stream).text())}catch{data=JSON.parse(decodeURIComponent(escape(atob(b))))}}else return false;
- if(data&&Array.isArray(data.people)){state={...blank(),...data};readOnly=true;return true}
- }catch(e){notify('No se pudo cargar la cuenta compartida.')}return false
+ try{
+  let data;
+  if(q.has('s')){
+   const id=q.get('s');let response=null,lastError=null;
+   for(let attempt=0;attempt<3;attempt++){
+    try{response=await fetch('/.netlify/functions/share?id='+encodeURIComponent(id)+'&_='+Date.now()+'-'+attempt,{cache:'no-store',headers:{'Cache-Control':'no-cache'}});if(response.ok)break;throw new Error('HTTP '+response.status)}catch(err){lastError=err;if(attempt<2)await new Promise(r=>setTimeout(r,700*(attempt+1)))}
+   }
+   if(!response||!response.ok)throw lastError||new Error('Enlace no disponible');data=await response.json();
+  }else if(q.has('c')){
+   let b=q.get('c').replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);let bytes=Uint8Array.from(atob(b),x=>x.charCodeAt(0));try{let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=JSON.parse(await new Response(stream).text())}catch{data=JSON.parse(decodeURIComponent(escape(atob(b))))}
+  }else throw new Error('Enlace incompleto');
+  if(!data||!Array.isArray(data.people))throw new Error('Datos compartidos no válidos');state={...blank(),...data,paid:{...(data.paid||{})}};readOnly=true;return true;
+ }catch(e){console.warn('No se pudo cargar el enlace compartido:',e);return 'error'}
 }
 async function photo(file){if(!file)return;try{let bmp=await createImageBitmap(file),scale=Math.min(1,1800/Math.max(bmp.width,bmp.height)),canvas=document.createElement('canvas');canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);let ctx=canvas.getContext('2d');ctx.drawImage(bmp,0,0,canvas.width,canvas.height);state.photo=canvas.toDataURL('image/jpeg',.78);save();render();notify('Foto optimizada en el dispositivo.')}catch{notify('No se pudo procesar la imagen.')}}
 $('ticket').oninput=e=>{state.ticket=e.target.value;save();renderTotalsOnly()};$('tipPct').oninput=e=>{state.tipPct=e.target.value;save();renderTotalsOnly()};$('place').oninput=e=>{state.place=e.target.value;save()};$('roundUp').onchange=e=>{state.roundUp=e.target.checked;save();render()};$('singlePayer').onchange=e=>{state.singlePayer=e.target.checked;save();render()};$('payerInfo').oninput=e=>{state.payerInfo=e.target.value;save()};
 function renderTotalsOnly(){let c=calculate();$('grandTotal').textContent=euro(c.total);$('tipTotal').textContent=euro(c.tip);$('breakdown').innerHTML=c.results.map(r=>`<div class="rounded-xl border p-3 flex justify-between"><b>${esc(r.p.name||'Sin nombre')}</b><b class="num">${euro(r.amount)}</b></div>`).join('')||'<p class="text-sm text-zinc-400 text-center">Añade personas para ver el desglose.</p>'}
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;
+ if(readOnly && !b.dataset.tab && !['createMine','viewPhoto','retryShared'].includes(b.id))return;
  if(b.dataset.tab)setTab(b.dataset.tab);
  if(b.id==='newBtn'){if(readOnly){notify('Estás viendo una cuenta compartida. Pulsa Crear mi cuenta.');return}state=blank();save();render();setTab('bill');notify('Cuenta nueva creada.')}
  if(b.id==='whatsappBtn'){share()}
@@ -132,11 +252,22 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
  if(b.id==='viewPhoto'&&state.photo)modal(`<button id="closeModal" class="float-right text-xl"><i class="fa-solid fa-xmark"></i></button><img src="${state.photo}" class="w-full max-h-[80dvh] object-contain rounded-xl">`),$('closeModal').onclick=closeModal;
  if(b.id==='removePhoto'){state.photo='';save();render()}
  if(b.id==='createMine'){history.replaceState({},'',location.pathname);state=blank();readOnly=false;save();render();notify('Ya puedes crear tu cuenta.')}
+ if(b.id==='retryShared'){b.disabled=true;b.textContent='Cargando…';loadShared().then(ok=>{if(ok===true){render();notify('Cuenta compartida cargada.')}else{b.disabled=false;b.textContent='Reintentar carga';notify('Todavía no se ha podido recuperar el enlace.')}})}
 });
 document.addEventListener('input',e=>{if(e.target.dataset.personName){let p=state.people.find(x=>x.id===e.target.dataset.personName);if(p){p.name=e.target.value;save();$('peopleTab').textContent=`2. Personas (${state.people.length})`}}if(e.target.dataset.childName){let [pid,cid]=e.target.dataset.childName.split(':');let ch=state.people.find(p=>p.id===pid)?.children.find(c=>c.id===cid);if(ch){ch.name=e.target.value;save()}}});
 document.addEventListener('change',e=>{if(e.target.dataset.childWeight){let [pid,cid]=e.target.dataset.childWeight.split(':');let ch=state.people.find(p=>p.id===pid)?.children.find(c=>c.id===cid);if(ch){ch.weight=Number(e.target.value);save();render()}}});
 $('camera').onchange=e=>photo(e.target.files[0]);$('gallery').onchange=e=>photo(e.target.files[0]);
-(async()=>{load();let shared=await loadShared();if(!shared&&!localStorage.getItem('cuentas-claras-v1'))save();render();if(shared)notify('Cuenta compartida cargada en modo lectura.');if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});})();
+(async()=>{
+ const isShared=new URLSearchParams(location.search).get('view')==='1';
+ if(isShared){
+  $('bootMessage').textContent='Cargando la cuenta compartida…';
+  const shared=await loadShared();
+  if(shared===true){render();notify('Cuenta compartida cargada en modo lectura.');}
+  else{state=blank();readOnly=true;render();$('sharedBanner').classList.remove('hidden');$('sharedBanner').innerHTML='<b><i class="fa-solid fa-triangle-exclamation mr-1"></i>No se ha podido cargar la cuenta todavía</b><div class="mt-1">No mostraremos una cuenta vacía. Comprueba tu conexión y vuelve a intentarlo.</div><button id="retryShared">Reintentar carga</button>';}
+ }else{load();if(!localStorage.getItem('cuentas-claras-v1'))save();render();}
+ document.body.classList.remove('booting');$('bootScreen')?.remove();
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+})();
 })();
 </script>
 </body></html>
