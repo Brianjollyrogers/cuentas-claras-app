@@ -1,273 +1,1322 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#059669"><meta name="description" content="Reparte la cuenta del restaurante de forma clara y sencilla.">
-<title>Cuentas Claras</title>
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-512.png">
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<style>
-:root{color-scheme:light}*{box-sizing:border-box}body{background:#fafafa;color:#18181b;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.num{font-variant-numeric:tabular-nums}input,select,button{font:inherit}input[type=text],input[type=number],select{width:100%;border:1px solid #d4d4d8;border-radius:12px;padding:11px 12px;background:white;min-width:0}input:focus,select:focus{outline:2px solid #059669;outline-offset:1px}.btn{border-radius:12px;padding:10px 13px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-green{background:#059669;color:white}.btn-soft{background:#ecfdf5;color:#047857}.btn-muted{background:#f4f4f5;color:#3f3f46}.btn-danger{background:#fff1f2;color:#be123c}.card{background:white;border:1px solid #e4e4e7;border-radius:18px;padding:16px;box-shadow:0 1px 2px #00000008}.field-label{font-size:12px;font-weight:700;color:#52525b;display:block;margin-bottom:6px}.tab{padding:11px 14px;border-radius:12px;font-weight:700;color:#71717a}.tab.active{background:#059669;color:white}.toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translateX(-50%);background:#18181b;color:white;padding:11px 16px;border-radius:14px;box-shadow:0 8px 30px #0003;max-width:90vw}.modal{position:fixed;inset:0;background:#0009;z-index:70;display:flex;align-items:flex-end;justify-content:center;padding:12px}.modal-panel{background:white;border-radius:22px 22px 16px 16px;width:min(100%,520px);max-height:92dvh;overflow:auto;padding:18px}.readonly input,.readonly select,.readonly textarea{pointer-events:none;opacity:.82}.readonly .edit-only{display:none!important}.readonly .edit-only{display:none!important}details summary{cursor:pointer;font-weight:700;color:#3f3f46}button:disabled{opacity:.5}
-
-/* Cuentas Claras · rediseño visual */
-:root{color-scheme:light;--navy:#142b45;--navy2:#203e5d;--mint:#e8f5ef;--green:#14845b;--ink:#172536;--muted:#718096;--line:#e2e8f0}
-body{background:linear-gradient(180deg,#edf2f7 0,#f7f9fc 300px,#f5f7fa 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header.sticky{background:rgba(20,43,69,.97)!important;border:0!important;color:#fff;box-shadow:0 8px 26px #142b4526}
-header .text-zinc-500{color:#c3d0de!important}
-header .text-emerald-600{color:#80dfb5!important}
-header .btn-green{background:#1b9a6b;color:white;box-shadow:0 5px 14px #0b765333}
-header .btn-soft{background:#e5f5ee;color:#126344}
-main{padding-top:22px!important}
-nav.grid{background:#e3eaf1!important;border:1px solid #d5dee8;padding:5px!important;border-radius:17px!important}
-.tab{border-radius:13px;color:#526477;transition:.18s}
-.tab.active{background:var(--navy)!important;color:white;box-shadow:0 4px 12px #142b4530}
-.card{background:#fff;border:1px solid #e1e8ef;border-radius:22px;padding:19px;box-shadow:0 7px 22px #19334d0b,0 1px 3px #19334d08}
-#billPanel>.card:first-child{background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);border:1px solid #cbd9e7;box-shadow:0 12px 30px #142b4510}
-#billPanel>.card:first-child h2{color:var(--navy);font-size:19px}
-#ticket{font-size:30px!important;font-weight:850!important;letter-spacing:-1.2px;padding:15px 13px!important;border:2px solid #c8d8e6!important;background:#f8fbff!important;color:#142b45}
-#ticket:focus{border-color:#16845c!important;outline:3px solid #16845c22!important}
-#tipPct{font-size:22px!important;font-weight:800!important;padding:15px 12px!important;background:#f8fbff!important}
-.field-label{color:#526477;font-size:12px;letter-spacing:.025em;text-transform:uppercase}
-input[type=text],input[type=number],select{border-color:#d6e0e9;border-radius:13px;padding:12px 13px;color:#172536}
-input:focus,select:focus{outline:3px solid #16845c24!important;border-color:#16845c!important}
-#grandTotal,#tipTotal{font-size:29px!important;letter-spacing:-1px}
-#grandTotal{color:var(--navy)}
-#billPanel>.card:first-child .grid.grid-cols-2>div{border:1px solid #dce7f0;background:#f1f5f9}
-#billPanel>.card:first-child .grid.grid-cols-2>div:last-child{background:#e8f5ef;border-color:#cce9db}
-#photoArea{background:#f3f7fb;border:1px dashed #b9c9d8;border-radius:18px;padding:12px}
-#photoArea img{max-height:360px!important;background:#e8edf3}
-#camera+input,#gallery+input{display:none}
-label:has(#camera),label:has(#gallery){min-height:54px;padding:14px 18px;font-size:14px;border:1px solid #dce4ec}
-#billPanel>.card:has(#camera){background:linear-gradient(135deg,#fff,#f3f7fb)}
-#billPanel>.card:has(#camera) h2{font-size:18px;color:var(--navy)}
-.btn{border-radius:13px;transition:transform .15s,box-shadow .15s}
-.btn:active{transform:translateY(1px)}
-.btn-green{background:var(--navy);color:white;box-shadow:0 5px 13px #142b4524}
-.btn-green:hover{background:#203e5d}
-.btn-soft{background:#e7f5ee;color:#126344}
-.btn-muted{background:#edf2f7;color:#40546a}
-.btn-danger{background:#fff0f0;color:#b83245}
-#extrasList>div{background:#f6f9fc!important;border:1px solid #e3eaf1}
-#breakdown>div{border:1px solid #dfe7ef!important;border-radius:17px;background:linear-gradient(110deg,#fff,#f8fafc);padding:15px}
-#breakdown>div .font-black{font-size:22px;color:var(--navy)}
-#peopleList>div{border:1px solid #dfe7ef;background:linear-gradient(140deg,#fff,#f8fafc);box-shadow:0 4px 14px #19334d08}
-#peopleList>div>div:first-child input{font-weight:750;font-size:16px;background:#f8fafc}
-#peopleList .btn-soft{background:#e7f5ee}
-details.card{background:#fdfefe}
-.modal{align-items:center;background:#101d2dcc;backdrop-filter:blur(5px)}
-.modal-panel{border-radius:24px;width:min(100%,540px);box-shadow:0 24px 70px #0004}
-.toast{background:var(--navy);border:1px solid #ffffff22}
-@media(min-width:640px){.card{padding:22px}#ticket{font-size:34px!important}}
-
-
-/* SISTEMA VISUAL PRO: jerarquía, contraste, zonas táctiles y tarjetas */
-:root{--ink:#172b43;--navy:#122b46;--navy2:#1d4163;--green:#13865d;--mint:#e8f6ef;--paper:#f4f7fb;--line:#dce5ee;--muted:#718096;--gold:#e5a83b}
-html{scroll-behavior:smooth} body{background:radial-gradient(ellipse at 50% -10%,#e0eaf4 0,#f4f7fb 52%,#eef3f8 100%);color:var(--ink)}
-header.sticky{background:linear-gradient(110deg,#102943f5,#1e4263f5)!important;box-shadow:0 10px 28px #10294330!important}
-header .font-black{font-size:21px;letter-spacing:-.7px} header .text-emerald-600{color:#8ce0b8!important}
-main{max-width:760px!important;padding-top:24px!important}
-nav.grid{padding:5px!important;background:#e4ebf2!important;border:1px solid #d5e0ea!important;border-radius:18px!important;box-shadow:inset 0 1px 2px #122b4608}
-.tab{min-height:48px;font-size:14px;border-radius:14px!important;color:#607286!important;transition:.18s}
-.tab.active{background:linear-gradient(135deg,#142f4b,#244d70)!important;color:white!important;box-shadow:0 5px 14px #142f4b30!important}
-.card{padding:21px!important;border:1px solid #dfe7ef!important;border-radius:23px!important;background:linear-gradient(150deg,#fff,#fbfdff)!important;box-shadow:0 10px 26px #1836510b,0 2px 5px #18365107!important}
-#billPanel>.card:first-child{background:linear-gradient(145deg,#fff 0%,#f2f7fc 100%)!important;border:1px solid #cbd9e7!important;box-shadow:0 16px 36px #142b4515!important}
-#billPanel>.card:first-child h2{font-size:20px!important;color:var(--navy)!important;letter-spacing:-.35px}
-.field-label{color:#607286!important;font-size:11px!important;letter-spacing:.07em;text-transform:uppercase;font-weight:800!important}
-input[type=text],input[type=number],select,textarea{border:1.5px solid #d7e1eb!important;border-radius:15px!important;background:#fff!important;color:#172b43!important;min-height:48px;box-shadow:0 1px 2px #10294308}
-input:focus,select:focus,textarea:focus{outline:3px solid #16865d20!important;border-color:#16865d!important}
-#ticket{font-size:clamp(30px,7vw,40px)!important;font-weight:900!important;letter-spacing:-1.6px!important;padding:17px 15px!important;background:#f7fbff!important;border:2px solid #c8d8e6!important;color:#142f4b!important;min-height:72px}
-#tipPct{font-size:25px!important;font-weight:850!important;padding:15px!important;background:#f7fbff!important;min-height:72px}
-#place{min-height:50px}
-#grandTotal,#tipTotal{font-size:clamp(25px,5vw,33px)!important;letter-spacing:-1px!important;font-weight:900!important}
-#billPanel>.card:first-child .grid.grid-cols-2>div{border:1px solid #dce6ef!important;background:#edf3f8!important;border-radius:18px!important;padding:15px!important}
-#billPanel>.card:first-child .grid.grid-cols-2>div:last-child{background:linear-gradient(145deg,#e7f7ef,#f1fbf5)!important;border-color:#cce9d9!important}
-#photoArea{background:#f1f6fb!important;border:2px dashed #b9cad9!important;border-radius:20px!important;padding:14px!important;min-height:100px}
-#photoArea img{max-height:430px!important;border-radius:15px!important}
-#billPanel>.card:has(#camera){background:linear-gradient(145deg,#fff,#f2f7fc)!important}
-label:has(#camera),label:has(#gallery){min-height:58px!important;padding:15px 19px!important;border-radius:15px!important;background:#e9eff5!important;color:#24425e!important;font-weight:800!important}
-.btn{min-height:44px;border-radius:14px!important;padding:11px 15px!important;font-weight:800!important;transition:transform .15s,box-shadow .15s,background .15s!important}
-.btn:active{transform:scale(.98)} .btn-green{background:linear-gradient(135deg,#153652,#285477)!important;box-shadow:0 6px 15px #1536522c!important}.btn-soft{background:#e5f5ec!important;color:#126346!important}.btn-muted{background:#edf2f7!important;color:#40566d!important}
-#breakdown{gap:12px!important}#breakdown>div{padding:17px!important;border:1px solid #dce5ee!important;border-radius:19px!important;background:linear-gradient(120deg,#fff,#f7fafd)!important;box-shadow:0 5px 15px #18365108}
-#breakdown>div .font-bold{font-size:16px;color:#213b56}#breakdown>div .font-black{font-size:clamp(23px,5vw,28px)!important;color:#142f4b!important;letter-spacing:-.7px}
-#breakdown [data-paid]{min-height:36px;border-radius:11px!important;padding:7px 12px!important}
-#peopleList>div{padding:16px!important;border:1px solid #dce5ee!important;border-radius:19px!important;background:linear-gradient(145deg,#fff,#f7fafd)!important;box-shadow:0 7px 18px #1836510b!important}
-#peopleList input[data-person-name]{font-size:17px!important;font-weight:800!important;background:#f6f9fc!important}
-#extrasList>div{border:1px solid #dce5ee!important;border-radius:16px!important;background:#f6f9fc!important;padding:14px!important}
-.modal{align-items:flex-end!important;padding:12px!important;background:#0d2036c9!important;backdrop-filter:blur(7px)}.modal-panel{border-radius:26px!important;width:min(100%,560px)!important;box-shadow:0 25px 80px #06172955!important;padding:22px!important}
-.toast{background:#142f4b!important;border:1px solid #ffffff24!important;padding:13px 18px!important}
-details.card{background:#fbfdff!important}details summary{color:#28445f!important;padding:3px 0}
-.choice-grid{display:flex;flex-wrap:wrap;gap:9px}.choice-chip{display:inline-flex;align-items:center;gap:8px;min-height:45px;padding:10px 14px;border:1.5px solid #d7e1eb;border-radius:14px;background:#fff;color:#40566d;font-weight:750;font-size:14px;transition:.16s;box-shadow:0 2px 5px #18365108}.choice-chip:before{content:'+';display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#edf2f7;color:#607286;font-weight:900}.choice-chip.selected{background:#e5f5ec;border-color:#69bd91;color:#116344;box-shadow:0 4px 12px #16865d18}.choice-chip.selected:before{content:'✓';background:#16865d;color:#fff}.choice-chip:focus-visible{outline:3px solid #16865d30;outline-offset:2px}
-.selection-summary{background:#f0f5f9;border:1px solid #dce5ee;border-radius:14px;padding:11px 13px;color:#4c6278;font-size:13px}
-#sharedBanner{background:#edf6ff!important;border-color:#c8dced!important;color:#24445f!important;border-radius:18px!important;padding:16px!important}
-#sharedBanner button{display:inline-flex;align-items:center;margin-top:12px;background:#142f4b;color:#fff;padding:10px 14px;border-radius:12px;font-weight:800}
-@media(min-width:640px){.card{padding:24px!important}#ticket{font-size:38px!important}}
-
-body.booting #app,body.booting header{visibility:hidden}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuentas Claras</title>
+    <meta name="theme-color" content="#059669">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Cuentas Claras">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-512.png">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f5;
+            background-image: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.12), transparent 36%),
+                              radial-gradient(circle at 88% 8%, rgba(251, 191, 36, 0.08), transparent 32%);
+        }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .surface-card {
+            background: #ffffff;
+            border: 1px solid rgba(24, 24, 27, 0.07);
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.14);
+        }
+        .hero-card {
+            background: linear-gradient(145deg, #064e3b 0%, #059669 58%, #10b981 100%);
+            border-radius: 1.75rem;
+            box-shadow: 0 18px 36px -18px rgba(5, 150, 105, 0.55);
+        }
+        .tab-active {
+            background: #ffffff;
+            color: #064e3b;
+            box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.14);
+        }
+        .tab-inactive {
+            background: transparent;
+            color: #52525b;
+        }
+    </style>
 </head>
-<body class="booting">
-<div id="bootScreen" class="fixed inset-0 z-[100] grid place-items-center bg-slate-50 p-6"><div class="text-center"><div class="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-2xl bg-slate-900 text-white text-2xl shadow-xl"><i class="fa-solid fa-receipt"></i></div><div class="text-xl font-black text-slate-900">Cuentas Claras</div><div id="bootMessage" class="mt-2 text-sm text-slate-500">Preparando tu cuenta…</div><div class="mx-auto mt-5 h-1.5 w-36 overflow-hidden rounded-full bg-slate-200"><div class="h-full w-1/2 animate-pulse rounded-full bg-emerald-600"></div></div></div></div>
-<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-zinc-200">
- <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-  <div><div class="font-black tracking-tight text-xl">Cuentas <span class="text-emerald-600">Claras</span></div><div class="text-[11px] text-zinc-500">Repartir bien. Sin líos.</div></div>
-  <div class="flex gap-2"><button id="whatsappBtn" class="btn btn-soft text-sm"><i class="fa-brands fa-whatsapp"></i><span class="hidden sm:inline">WhatsApp</span></button><button id="newBtn" class="btn btn-green text-sm"><i class="fa-regular fa-file-lines"></i><i class="fa-solid fa-plus text-xs"></i><span class="hidden sm:inline">Cuenta nueva</span></button></div>
- </div>
-</header>
-<main id="app" class="max-w-3xl mx-auto px-4 pt-4 pb-24">
- <div id="sharedBanner" class="hidden mb-4 rounded-2xl bg-amber-50 border border-amber-200 p-3 text-sm text-amber-950"></div>
- <nav class="grid grid-cols-2 gap-2 bg-zinc-100 p-1 rounded-2xl mb-4"><button class="tab active" data-tab="bill">1. Cuenta</button><button class="tab" data-tab="people" id="peopleTab">2. Personas (0)</button></nav>
- <section id="billPanel" class="space-y-4">
-  <div class="card border-emerald-200">
-   <div class="flex items-center justify-between mb-3"><h2 class="font-extrabold text-lg"><i class="fa-solid fa-receipt text-emerald-600 mr-2"></i>La cuenta del camarero</h2><span class="text-[10px] uppercase tracking-wider font-bold text-emerald-700 bg-emerald-50 rounded-full px-2 py-1">Principal</span></div>
-   <div class="grid grid-cols-2 gap-3">
-    <label><span class="field-label">Total del ticket (€)</span><input id="ticket" type="text" inputmode="decimal" placeholder="0,00"></label>
-    <label><span class="field-label">Propina (%)</span><input id="tipPct" type="text" inputmode="decimal" value="0"></label>
-   </div>
-   <label class="block mt-3"><span class="field-label">Restaurante o sitio (opcional)</span><input id="place" type="text" placeholder="Nombre del restaurante"></label>
-   <label class="flex items-center gap-2 mt-3 text-sm font-semibold"><input id="roundUp" type="checkbox" class="accent-emerald-600 w-4 h-4"> Redondear al alza <span class="font-normal text-zinc-500">(la diferencia se suma a la propina)</span></label>
-   <div class="border-t border-zinc-100 mt-4 pt-3">
-    <label class="flex items-center gap-2 font-bold text-sm"><input id="singlePayer" type="checkbox" class="accent-emerald-600 w-4 h-4"> Único pagador de la cuenta</label>
-    <div id="payerFields" class="hidden mt-3"><label><span class="field-label">Quién pagó y datos de cobro (Bizum / ingreso)</span><textarea id="payerInfo" rows="2" class="w-full border border-zinc-300 rounded-xl p-3 text-sm" placeholder="Nombre, teléfono Bizum o IBAN..."></textarea></label><p class="text-xs text-zinc-500 mt-1">Al activarlo aparecerá el control de pago en cada persona.</p></div>
-   </div>
-   <div class="grid grid-cols-2 gap-3 mt-4"><div class="rounded-2xl bg-zinc-50 p-3"><div class="text-xs text-zinc-500 font-semibold">Total a repartir</div><div id="grandTotal" class="text-2xl font-black num mt-1">0,00 €</div></div><div class="rounded-2xl bg-emerald-50 p-3"><div class="text-xs text-emerald-800 font-semibold">Propina total</div><div id="tipTotal" class="text-2xl font-black text-emerald-700 num mt-1">0,00 €</div></div></div>
-  </div>
-  <div class="card">
-   <div class="flex justify-between items-center gap-2"><h2 class="font-extrabold">Por platos / extras</h2><button id="addExtra" class="btn btn-soft text-sm edit-only"><i class="fa-solid fa-plus"></i>Añadir extra</button></div>
-   <p class="text-xs text-zinc-500 mt-1">Los extras se descuentan del bote común y se reparten solo entre quienes los comparten.</p>
-   <div id="extrasList" class="mt-3 space-y-2"></div>
-  </div>
-  <div class="card">
-   <h2 class="font-extrabold mb-2">Foto del ticket</h2>
-   <div class="flex gap-2 flex-wrap edit-only"><label class="btn btn-muted text-sm cursor-pointer"><i class="fa-solid fa-camera"></i>Hacer foto<input id="camera" type="file" accept="image/*" capture="environment" class="hidden"></label><label class="btn btn-muted text-sm cursor-pointer"><i class="fa-regular fa-images"></i>Galería<input id="gallery" type="file" accept="image/*" class="hidden"></label></div>
-   <div id="photoArea" class="hidden mt-3"><img id="ticketPhoto" class="w-full max-h-64 object-contain rounded-xl bg-zinc-100"><div class="flex gap-2 mt-2"><button id="viewPhoto" class="btn btn-soft text-sm">Ver grande</button><button id="removePhoto" class="btn btn-danger text-sm edit-only">Quitar foto</button></div></div>
-  </div>
-  <div class="card">
-   <h2 class="font-extrabold text-lg mb-3"><i class="fa-solid fa-hand-holding-dollar text-emerald-600 mr-2"></i>Toca pagar</h2><div id="breakdown" class="space-y-2"></div>
-  </div>
-  <details class="card"><summary>Guía rápida de uso</summary><div class="text-sm text-zinc-600 mt-3 space-y-2"><p><b>Cuenta:</b> introduce el total del ticket y el porcentaje de propina. El redondeo añade la diferencia hasta el siguiente euro a la propina.</p><p><b>Extras:</b> añade platos o consumiciones y selecciona quién los comparte. Puedes editarlos o eliminarlos.</p><p><b>Personas:</b> crea comensales, añade hijos con su propio tramo y configura invitaciones.</p><p><b>Foto:</b> haz una foto o elige una imagen de la galería. Se comprime en el dispositivo.</p><p><b>WhatsApp:</b> comparte un enlace de solo lectura. Si no hay conexión, se genera un enlace autocontenido.</p></div></details>
- </section>
- <section id="peoplePanel" class="hidden space-y-4">
-  <div class="card"><div class="flex justify-between items-center"><h2 class="font-extrabold text-lg">Personas</h2><button id="addPerson" class="btn btn-green text-sm edit-only"><i class="fa-solid fa-user-plus"></i>Añadir</button></div><div id="peopleList" class="mt-3 space-y-3"></div></div>
-  <details class="card"><summary>¿Cómo funcionan los hijos y las invitaciones?</summary><p class="text-sm text-zinc-600 mt-3">Cada hijo tiene un peso independiente: adulto (1), mitad (0,5) o gratis (0). Una invitación asigna a una persona el coste de otra, con la opción de incluir también a sus hijos. El reparto se calcula automáticamente.</p></details>
- </section>
- <footer class="text-center text-xs text-zinc-400 mt-8">App creada por Rubén Blasco</footer>
-</main>
-<div id="modalRoot"></div><div id="toast" class="toast hidden"></div>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id), euro=n=>(Number(n)||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'}), uid=()=>Math.random().toString(36).slice(2,10);
-const parse=v=>{if(typeof v==='number')return v;let s=String(v??'').trim().replace(/\s/g,'');if(!s)return 0;if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');let n=Number(s);return Number.isFinite(n)?Math.max(0,n):0};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank=()=>({ticket:'',tipPct:'0',place:'',roundUp:false,singlePayer:false,payerInfo:'',people:[],extras:[],photo:'',paid:{},invites:[]});
-let state=blank(),readOnly=false,tab='bill',editingExtra=null,toastTimer;
-function notify(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2600)}
-function save(){if(!readOnly)localStorage.setItem('cuentas-claras-v1',JSON.stringify(state))}
-function load(){try{const x=JSON.parse(localStorage.getItem('cuentas-claras-v1'));if(x&&Array.isArray(x.people))state={...blank(),...x}}catch{}}
-function person(name=''){return{id:uid(),name,children:[]}}
-function weight(p){return 1+p.children.reduce((s,c)=>s+Number(c.weight),0)}
-function allUnits(){return state.people.reduce((s,p)=>s+weight(p),0)}
-function calculate(){
- const ticket=parse(state.ticket),pct=parse(state.tipPct),baseTip=ticket*pct/100;let tip=baseTip;
- if(state.roundUp)tip=Math.ceil(ticket+baseTip)-ticket;
- const total=ticket+tip,extras=state.extras.reduce((s,e)=>s+parse(e.price),0),common=Math.max(0,total-extras);
- const unitCount=allUnits();let results=state.people.map(p=>({p,amount:unitCount?common*weight(p)/unitCount:0,detail:[]}));
- state.extras.forEach(e=>{let ids=e.people||[];let selected=results.filter(r=>ids.includes(r.p.id));let units=selected.reduce((s,r)=>s+weight(r.p),0);if(units)selected.forEach(r=>{let v=parse(e.price)*weight(r.p)/units;r.amount+=v;r.detail.push(`${e.name}: ${euro(v)}`)})});
- // Invitations transfer the selected guest's share to the inviter, optionally including children.
- state.invites.forEach(iv=>{let guest=results.find(r=>r.p.id===iv.guest),host=results.find(r=>r.p.id===iv.host);if(guest&&host){let amount=guest.amount;if(!iv.children){let childUnits=guest.p.children.reduce((s,c)=>s+Number(c.weight),0);amount=unitCount?common/unitCount:0;amount*=1;}host.amount+=amount;guest.amount-=amount;host.detail.push(`Invita a ${guest.p.name}`);guest.detail.push(`Invitado por ${host.p.name}`)}});
- return{tip,total,results};
-}
-function setTab(t){tab=t;$('billPanel').classList.toggle('hidden',t!=='bill');$('peoplePanel').classList.toggle('hidden',t!=='people');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t))}
-function render(){
- document.body.classList.toggle('readonly',readOnly);
- ['ticket','tipPct','place','roundUp','singlePayer','payerInfo'].forEach(id=>{let el=$(id);if(id==='roundUp'||id==='singlePayer')el.checked=!!state[id];else el.value=state[id]??'';el.disabled=readOnly});
- $('payerFields').classList.toggle('hidden',!state.singlePayer);$('peopleTab').textContent=`2. Personas (${state.people.length})`;
- const c=calculate();$('grandTotal').textContent=euro(c.total);$('tipTotal').textContent=euro(c.tip);
- $('extrasList').innerHTML=state.extras.length?state.extras.map(e=>`<div class="flex items-center justify-between gap-2 bg-zinc-50 rounded-xl p-3"><div class="min-w-0"><div class="font-bold text-sm">${esc(e.name)}</div><div class="text-xs text-zinc-500">${(e.people||[]).map(id=>esc(state.people.find(p=>p.id===id)?.name||'')).filter(Boolean).join(', ')||'Sin personas seleccionadas'}</div></div><div class="flex items-center gap-2"><b class="num text-sm">${euro(parse(e.price))}</b><button class="edit-only btn btn-muted !p-2" data-edit-extra="${e.id}" aria-label="Editar"><i class="fa-solid fa-pen"></i></button><button class="edit-only btn btn-danger !p-2" data-del-extra="${e.id}" aria-label="Borrar"><i class="fa-solid fa-trash"></i></button></div></div>`).join(''):'<p class="text-sm text-zinc-400 py-3 text-center">Todavía no hay extras.</p>';
- $('breakdown').innerHTML=c.results.length?c.results.map(r=>`<div class="rounded-xl border border-zinc-200 p-3"><div class="flex justify-between gap-3"><div class="min-w-0"><div class="font-bold">${esc(r.p.name||'Sin nombre')}</div><div class="text-xs text-zinc-500">${r.p.children.length?`${r.p.children.length} hijo/a(s) · `:''}${r.detail.join(' · ')||'Parte proporcional del ticket'} </div></div><div class="text-right shrink-0"><div class="font-black num">${euro(r.amount)}</div>${state.singlePayer?`<button data-paid="${r.p.id}" class="edit-only mt-1 text-xs font-bold rounded-lg px-2 py-1 ${state.paid[r.p.id]?'bg-emerald-100 text-emerald-800':'bg-zinc-100 text-zinc-600'}">${state.paid[r.p.id]?'✓ Pagado':'Marcar pagado'}</button>`:''}</div></div></div>`).join(''):'<p class="text-sm text-zinc-400 text-center py-4">Añade personas para ver el desglose.</p>';
- $('peopleList').innerHTML=state.people.length?state.people.map(p=>`<div class="border border-zinc-200 rounded-2xl p-3"><div class="flex gap-2 items-center"><input data-person-name="${p.id}" type="text" value="${esc(p.name)}" placeholder="Nombre de la persona" ${readOnly?'disabled':''}><button class="edit-only btn btn-danger !p-2" data-del-person="${p.id}" aria-label="Eliminar persona"><i class="fa-solid fa-trash"></i></button></div><div class="mt-2 space-y-2">${p.children.map(ch=>`<div class="flex gap-2 items-center pl-3"><input data-child-name="${p.id}:${ch.id}" value="${esc(ch.name)}" placeholder="Nombre o edad" class="!py-2 text-sm" ${readOnly?'disabled':''}><select data-child-weight="${p.id}:${ch.id}" class="!py-2 text-sm w-32" ${readOnly?'disabled':''}><option value="1" ${ch.weight===1?'selected':''}>1x adulto</option><option value="0.5" ${ch.weight===0.5?'selected':''}>0,5x mitad</option><option value="0" ${ch.weight===0?'selected':''}>0x gratis</option></select><button class="edit-only text-rose-600 px-2" data-del-child="${p.id}:${ch.id}"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}</div><div class="flex gap-2 mt-3 edit-only"><button class="btn btn-soft text-xs" data-add-child="${p.id}">+ Hijo/a</button><button class="btn btn-muted text-xs" data-invite="${p.id}"><i class="fa-solid fa-gift"></i>Invitar a alguien</button></div></div>`).join(''):'<p class="text-sm text-zinc-400 text-center py-5">Añade a quienes se sientan a la mesa.</p>';
- $('sharedBanner').classList.toggle('hidden',!readOnly);
- $('sharedBanner').innerHTML=readOnly?'<b><i class="fa-solid fa-eye mr-1"></i> Vista de solo lectura compartida</b><div class="mt-1">Esta cuenta no modifica los datos guardados en tu dispositivo.</div><button id="createMine" class="underline font-bold mt-2">Crear mi cuenta</button>':'';
- $('photoArea').classList.toggle('hidden',!state.photo);if(state.photo)$('ticketPhoto').src=state.photo;
- document.querySelectorAll('.edit-only').forEach(el=>el.classList.toggle('hidden',readOnly));
-}
-function modal(html){$('modalRoot').innerHTML=`<div class="modal" id="modal"><div class="modal-panel">${html}</div></div>`;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()})}
-function closeModal(){$('modalRoot').innerHTML=''}
-function extraForm(e){
- editingExtra=e?.id||null;const selected=new Set(e?.people||[]);
- modal(`<div class="flex justify-between items-center mb-4"><div><div class="text-xs uppercase tracking-widest font-black text-emerald-700">Consumos</div><h3 class="font-black text-xl text-slate-900">${e?'Editar extra':'Añadir extra'}</h3></div><button id="closeModal" class="text-slate-500 text-xl" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div><label class="field-label">Nombre del plato o extra</label><input id="exName" type="text" value="${esc(e?.name||'')}" placeholder="Ej. Botella de vino"><label class="field-label mt-4">Precio (€)</label><input id="exPrice" type="text" inputmode="decimal" value="${e?.price??''}" placeholder="0,00"><div class="field-label mt-5">Toca los nombres de quienes lo comparten</div><div id="extraChoices" class="choice-grid mt-2">${state.people.map(p=>`<button type="button" class="choice-chip ${selected.has(p.id)?'selected':''}" data-choice="${p.id}" aria-pressed="${selected.has(p.id)}">${esc(p.name||'Sin nombre')}</button>`).join('')||'<p class="text-sm text-slate-500">Primero añade personas.</p>'}</div><div id="extraSelection" class="selection-summary mt-3">${selected.size?selected.size+' persona(s) seleccionada(s)':'Nadie seleccionado todavía'}</div><div class="flex gap-2 mt-5"><button id="saveExtra" class="btn btn-green flex-1">Guardar extra</button><button id="cancelExtra" class="btn btn-muted">Cancelar</button></div>`);
- $('closeModal').onclick=closeModal;$('cancelExtra').onclick=closeModal;
- document.querySelectorAll('#extraChoices [data-choice]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.choice;if(selected.has(id))selected.delete(id);else selected.add(id);btn.classList.toggle('selected',selected.has(id));btn.setAttribute('aria-pressed',String(selected.has(id)));$('extraSelection').textContent=selected.size?selected.size+' persona(s) seleccionada(s)':'Nadie seleccionado todavía'});
- $('saveExtra').onclick=()=>{let name=$('exName').value.trim(),price=parse($('exPrice').value),people=[...selected];if(!name||!price||!people.length){notify('Indica nombre, precio y toca al menos un nombre.');return}if(editingExtra){let x=state.extras.find(x=>x.id===editingExtra);Object.assign(x,{name,price,people})}else state.extras.push({id:uid(),name,price,people});save();closeModal();render()};
-}
-function inviteForm(hostId){
- const opts=state.people.filter(p=>p.id!==hostId),already=state.invites.filter(i=>i.host===hostId).map(i=>i.guest),taken=state.invites.filter(i=>i.host!==hostId).map(i=>i.guest),available=opts.filter(p=>!taken.includes(p.id)||already.includes(p.id));
- const selected=new Set(already),host=state.people.find(p=>p.id===hostId);
- modal(`<div class="flex justify-between items-center mb-2"><div><div class="text-xs uppercase tracking-widest font-black text-emerald-700">Invitaciones</div><h3 class="font-black text-xl text-slate-900">¿A quién invita ${esc(host?.name||'esta persona')}?</h3></div><button id="closeInvite" class="text-slate-500 text-xl" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button></div><p class="text-sm text-slate-600 mb-4">Toca uno o varios nombres. Todos los seleccionados pasarán a cargo de esta persona.</p><div class="choice-grid" id="inviteChoices">${available.map(p=>`<button type="button" class="choice-chip ${selected.has(p.id)?'selected':''}" data-choice="${p.id}" aria-pressed="${selected.has(p.id)}">${esc(p.name||'Sin nombre')}${p.children.length?` · ${p.children.length} hijo(s)`:''}</button>`).join('')||'<p class="text-sm text-slate-500">No hay otras personas disponibles.</p>'}</div><div id="inviteSelection" class="selection-summary mt-3">${selected.size?selected.size+' persona(s) seleccionada(s)':'Toca los nombres para seleccionar invitados'}</div><label class="flex gap-3 items-center rounded-2xl bg-emerald-50 border border-emerald-100 p-4 mt-4 text-sm"><input id="includeKids" type="checkbox" checked class="w-5 h-5 accent-emerald-600"> <span><b>Incluir también a sus hijos/as</b><span class="block text-xs text-slate-500 mt-1">Desactívalo si solo quieres asumir la parte del adulto.</span></span></label><div class="flex gap-2 mt-5"><button id="saveInvite" class="btn btn-green flex-1">Guardar selección</button><button id="cancelInvite" class="btn btn-muted">Cancelar</button></div>`);
- $('closeInvite').onclick=closeModal;$('cancelInvite').onclick=closeModal;
- document.querySelectorAll('#inviteChoices [data-choice]').forEach(btn=>btn.onclick=()=>{const id=btn.dataset.choice;if(selected.has(id))selected.delete(id);else selected.add(id);btn.classList.toggle('selected',selected.has(id));btn.setAttribute('aria-pressed',String(selected.has(id)));$('inviteSelection').textContent=selected.size?selected.size+' persona(s) seleccionada(s)':'Toca los nombres para seleccionar invitados'});
- $('saveInvite').onclick=()=>{const guests=[...selected];state.invites=state.invites.filter(i=>i.host!==hostId);guests.forEach(guest=>state.invites.push({host:hostId,guest,children:$('includeKids').checked}));save();closeModal();render();notify(guests.length?`${guests.length} invitación(es) guardada(s).`:'Invitaciones eliminadas.')};
-}
-function addChild(pid){let p=state.people.find(x=>x.id===pid);p.children.push({id:uid(),name:'',weight:0.5});save();render()}
-function summary(){let c=calculate();let lines=[`CUENTAS CLARAS${state.place?' · '+state.place:''}`,`Total ticket: ${euro(parse(state.ticket))}`,`Propina: ${euro(c.tip)}`,`TOTAL: ${euro(c.total)}`,'','DESGLOSE',...c.results.map(r=>`${r.p.name||'Sin nombre'}: ${euro(r.amount)}${state.singlePayer?(state.paid[r.p.id]?' · PAGADO':' · pendiente'):''}`)];if(state.singlePayer&&state.payerInfo)lines.push('','Datos de cobro: '+state.payerInfo);return lines.join('\n')}
-async function share(){
- const payload={...state};let link=location.origin+location.pathname,shareUrl='';
- try{let res=await fetch('/.netlify/functions/share',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!res.ok)throw Error();let j=await res.json();shareUrl=link+'?s='+encodeURIComponent(j.id)+'&view=1'}catch{try{let raw=JSON.stringify(payload),bytes=new TextEncoder().encode(raw);let stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));let compressed=new Uint8Array(await new Response(stream).arrayBuffer());let bin='';compressed.forEach(b=>bin+=String.fromCharCode(b));shareUrl=link+'?c='+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'&view=1'}catch{let b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));shareUrl=link+'?c='+b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')+'&view=1'}}
- let text=summary()+'\n\nVer cuenta: '+shareUrl;try{await navigator.clipboard.writeText(text);notify('Resumen y enlace copiados.')}catch{notify('Abriendo WhatsApp para compartir.')}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
-}
-async function loadShared(){
- const q=new URLSearchParams(location.search);if(q.get('view')!=='1')return false;
- try{
-  let data;
-  if(q.has('s')){
-   const id=q.get('s');let response=null,lastError=null;
-   for(let attempt=0;attempt<3;attempt++){
-    try{response=await fetch('/.netlify/functions/share?id='+encodeURIComponent(id)+'&_='+Date.now()+'-'+attempt,{cache:'no-store',headers:{'Cache-Control':'no-cache'}});if(response.ok)break;throw new Error('HTTP '+response.status)}catch(err){lastError=err;if(attempt<2)await new Promise(r=>setTimeout(r,700*(attempt+1)))}
-   }
-   if(!response||!response.ok)throw lastError||new Error('Enlace no disponible');data=await response.json();
-  }else if(q.has('c')){
-   let b=q.get('c').replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);let bytes=Uint8Array.from(atob(b),x=>x.charCodeAt(0));try{let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=JSON.parse(await new Response(stream).text())}catch{data=JSON.parse(decodeURIComponent(escape(atob(b))))}
-  }else throw new Error('Enlace incompleto');
-  if(!data||!Array.isArray(data.people))throw new Error('Datos compartidos no válidos');state={...blank(),...data,paid:{...(data.paid||{})}};readOnly=true;return true;
- }catch(e){console.warn('No se pudo cargar el enlace compartido:',e);return 'error'}
-}
-async function photo(file){if(!file)return;try{let bmp=await createImageBitmap(file),scale=Math.min(1,1800/Math.max(bmp.width,bmp.height)),canvas=document.createElement('canvas');canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);let ctx=canvas.getContext('2d');ctx.drawImage(bmp,0,0,canvas.width,canvas.height);state.photo=canvas.toDataURL('image/jpeg',.78);save();render();notify('Foto optimizada en el dispositivo.')}catch{notify('No se pudo procesar la imagen.')}}
-$('ticket').oninput=e=>{state.ticket=e.target.value;save();renderTotalsOnly()};$('tipPct').oninput=e=>{state.tipPct=e.target.value;save();renderTotalsOnly()};$('place').oninput=e=>{state.place=e.target.value;save()};$('roundUp').onchange=e=>{state.roundUp=e.target.checked;save();render()};$('singlePayer').onchange=e=>{state.singlePayer=e.target.checked;save();render()};$('payerInfo').oninput=e=>{state.payerInfo=e.target.value;save()};
-function renderTotalsOnly(){let c=calculate();$('grandTotal').textContent=euro(c.total);$('tipTotal').textContent=euro(c.tip);$('breakdown').innerHTML=c.results.map(r=>`<div class="rounded-xl border p-3 flex justify-between"><b>${esc(r.p.name||'Sin nombre')}</b><b class="num">${euro(r.amount)}</b></div>`).join('')||'<p class="text-sm text-zinc-400 text-center">Añade personas para ver el desglose.</p>'}
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;
- if(readOnly && !b.dataset.tab && !['createMine','viewPhoto','retryShared'].includes(b.id))return;
- if(b.dataset.tab)setTab(b.dataset.tab);
- if(b.id==='newBtn'){if(readOnly){notify('Estás viendo una cuenta compartida. Pulsa Crear mi cuenta.');return}state=blank();save();render();setTab('bill');notify('Cuenta nueva creada.')}
- if(b.id==='whatsappBtn'){share()}
- if(b.id==='addExtra')extraForm();
- if(b.dataset.editExtra)extraForm(state.extras.find(x=>x.id===b.dataset.editExtra));
- if(b.dataset.delExtra){state.extras=state.extras.filter(x=>x.id!==b.dataset.delExtra);save();render()}
- if(b.id==='addPerson'){state.people.push(person());save();render()}
- if(b.dataset.delPerson){state.people=state.people.filter(p=>p.id!==b.dataset.delPerson);state.extras.forEach(x=>x.people=x.people.filter(id=>id!==b.dataset.delPerson));state.invites=state.invites.filter(i=>i.host!==b.dataset.delPerson&&i.guest!==b.dataset.delPerson);save();render()}
- if(b.dataset.addChild)addChild(b.dataset.addChild);
- if(b.dataset.delChild){let [pid,cid]=b.dataset.delChild.split(':');let p=state.people.find(x=>x.id===pid);p.children=p.children.filter(x=>x.id!==cid);save();render()}
- if(b.dataset.invite)inviteForm(b.dataset.invite);
- if(b.dataset.paid){state.paid[b.dataset.paid]=!state.paid[b.dataset.paid];save();render()}
- if(b.id==='viewPhoto'&&state.photo)modal(`<button id="closeModal" class="float-right text-xl"><i class="fa-solid fa-xmark"></i></button><img src="${state.photo}" class="w-full max-h-[80dvh] object-contain rounded-xl">`),$('closeModal').onclick=closeModal;
- if(b.id==='removePhoto'){state.photo='';save();render()}
- if(b.id==='createMine'){history.replaceState({},'',location.pathname);state=blank();readOnly=false;save();render();notify('Ya puedes crear tu cuenta.')}
- if(b.id==='retryShared'){b.disabled=true;b.textContent='Cargando…';loadShared().then(ok=>{if(ok===true){render();notify('Cuenta compartida cargada.')}else{b.disabled=false;b.textContent='Reintentar carga';notify('Todavía no se ha podido recuperar el enlace.')}})}
-});
-document.addEventListener('input',e=>{if(e.target.dataset.personName){let p=state.people.find(x=>x.id===e.target.dataset.personName);if(p){p.name=e.target.value;save();$('peopleTab').textContent=`2. Personas (${state.people.length})`}}if(e.target.dataset.childName){let [pid,cid]=e.target.dataset.childName.split(':');let ch=state.people.find(p=>p.id===pid)?.children.find(c=>c.id===cid);if(ch){ch.name=e.target.value;save()}}});
-document.addEventListener('change',e=>{if(e.target.dataset.childWeight){let [pid,cid]=e.target.dataset.childWeight.split(':');let ch=state.people.find(p=>p.id===pid)?.children.find(c=>c.id===cid);if(ch){ch.weight=Number(e.target.value);save();render()}}});
-$('camera').onchange=e=>photo(e.target.files[0]);$('gallery').onchange=e=>photo(e.target.files[0]);
-(async()=>{
- const isShared=new URLSearchParams(location.search).get('view')==='1';
- if(isShared){
-  $('bootMessage').textContent='Cargando la cuenta compartida…';
-  const shared=await loadShared();
-  if(shared===true){render();notify('Cuenta compartida cargada en modo lectura.');}
-  else{state=blank();readOnly=true;render();$('sharedBanner').classList.remove('hidden');$('sharedBanner').innerHTML='<b><i class="fa-solid fa-triangle-exclamation mr-1"></i>No se ha podido cargar la cuenta todavía</b><div class="mt-1">No mostraremos una cuenta vacía. Comprueba tu conexión y vuelve a intentarlo.</div><button id="retryShared">Reintentar carga</button>';}
- }else{load();if(!localStorage.getItem('cuentas-claras-v1'))save();render();}
- document.body.classList.remove('booting');$('bootScreen')?.remove();
- if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
-})();
-})();
-</script>
-</body></html>
+<body class="text-zinc-900 min-h-screen flex flex-col">
+    <!-- Cabecera moderna y compacta -->
+    <header class="sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-zinc-200/70">
+        <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i class="fa-solid fa-utensils text-sm"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base font-black tracking-tight text-zinc-900 truncate leading-tight">Cuentas Claras</h1>
+                    <p id="headerSubtitle" class="text-[11px] font-medium text-zinc-500 truncate">Divide sin líos ni calculadora</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="btnShareWa" class="px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>WhatsApp</span>
+                </button>
+                <button type="button" id="btnReset" class="w-10 h-10 rounded-2xl bg-zinc-100 hover:bg-rose-50 hover:text-rose-600 text-zinc-600 flex items-center justify-center transition active:scale-95" title="Cuenta nueva" aria-label="Cuenta nueva">
+                    <i class="fa-solid fa-file-circle-plus text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner limpio de solo lectura (fotografía del reparto) -->
+    <div id="readOnlyBanner" class="hidden bg-emerald-950 text-emerald-50">
+        <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-center gap-2 text-xs font-bold">
+            <i class="fa-solid fa-camera text-emerald-400"></i>
+            <span>Fotografía del reparto · Solo lectura</span>
+        </div>
+    </div>
+
+    <!-- Pantalla de carga para enlaces compartidos (?s=...) -->
+    <div id="loadingOverlay" class="hidden fixed inset-0 z-40 bg-[#f4f7f5]/95 backdrop-blur-sm flex items-center justify-center p-6">
+        <div class="surface-card px-8 py-7 text-center space-y-3 max-w-xs w-full">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto animate-pulse">
+                <i class="fa-solid fa-receipt text-2xl"></i>
+            </div>
+            <p class="text-base font-extrabold text-zinc-900">Cargando cuenta…</p>
+            <p class="text-xs text-zinc-500">Recuperando el reparto actualizado</p>
+        </div>
+    </div>
+
+    <!-- Toast no bloqueante -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+        <div class="bg-zinc-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl"></div>
+    </div>
+
+    <main class="max-w-xl w-full mx-auto px-4 py-4 space-y-4 flex-1">
+        <!-- Selector tipo píldora de 2 pestañas -->
+        <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-zinc-200/75 gap-1.5">
+            <button type="button" id="tabAccount" class="py-2.5 rounded-xl text-xs font-extrabold tab-active transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-receipt text-[11px]"></i>
+                <span>1. Cuenta</span>
+            </button>
+            <button type="button" id="tabPeople" class="py-2.5 rounded-xl text-xs font-extrabold tab-inactive transition flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-users text-[11px]"></i>
+                <span>2. Personas <span id="peopleBadge" class="opacity-75"></span></span>
+            </button>
+        </div>
+
+        <!-- PESTAÑA 1: CUENTA -->
+        <section id="viewAccount" class="space-y-4">
+            <!-- Tarjeta principal tipo ticket / hero -->
+            <div class="hero-card p-5 text-white space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider text-emerald-50">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        La cuenta
+                    </span>
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-100/80">Total a repartir</p>
+                        <p id="grandTotalText" class="text-2xl font-black tabular-nums leading-none mt-0.5">0,00 €</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label for="totalInput" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-100 mb-1.5">Total del ticket (€)</label>
+                        <input id="totalInput" type="text" inputmode="decimal" placeholder="0,00" class="w-full bg-white text-zinc-900 rounded-2xl px-4 py-3 text-2xl font-black tabular-nums outline-none shadow-inner focus:ring-4 focus:ring-white/30">
+                    </div>
+                    <div>
+                        <label for="tipInput" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-100 mb-1.5">Propina (%)</label>
+                        <input id="tipInput" type="text" inputmode="decimal" placeholder="0" class="w-full bg-white/95 text-zinc-900 rounded-2xl px-3.5 py-3 text-2xl font-black tabular-nums outline-none shadow-inner focus:ring-4 focus:ring-white/30">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                    <label class="inline-flex items-center gap-2 font-semibold text-emerald-50 cursor-pointer">
+                        <input id="roundUpTip" type="checkbox" class="w-4 h-4 rounded accent-amber-400">
+                        <span>Redondear al alza</span>
+                    </label>
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/20">
+                        <span class="text-emerald-100/85 font-semibold">Propina:</span>
+                        <span id="tipTotalText" class="font-extrabold text-white tabular-nums">0,00 €</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalles del sitio y único pagador -->
+            <div class="surface-card p-4 space-y-3.5">
+                <div>
+                    <label for="restaurantInput" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">
+                        <i class="fa-solid fa-location-dot mr-1 text-emerald-600"></i>Restaurante o sitio (opcional)
+                    </label>
+                    <input id="restaurantInput" type="text" placeholder="Ej. La Tasca, Pizzería Napoli..." class="w-full bg-zinc-50 border border-zinc-200 rounded-2xl px-4 py-2.5 text-sm font-medium outline-none focus:border-emerald-600 focus:bg-white transition">
+                </div>
+
+                <div class="pt-3 border-t border-zinc-100 space-y-2.5">
+                    <label class="inline-flex items-center gap-2.5 text-xs font-bold text-zinc-800 cursor-pointer">
+                        <input id="singlePayerCheck" type="checkbox" class="w-4 h-4 rounded accent-emerald-600">
+                        <span>Único pagador de la cuenta (Bizum / ingreso)</span>
+                    </label>
+                    <div id="paymentBox" class="hidden">
+                        <label for="paymentInput" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Quién pagó y datos de cobro</label>
+                        <input id="paymentInput" type="text" placeholder="Ej. Rubén · Bizum 600123456" class="w-full bg-emerald-50/60 border border-emerald-200 rounded-2xl px-4 py-2.5 text-sm font-medium outline-none focus:border-emerald-600 focus:bg-white transition">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desglose protagonista: Toca pagar -->
+            <div class="surface-card p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-coins text-amber-500"></i>
+                        Toca pagar
+                    </h2>
+                    <span id="paidHintText" class="text-[11px] font-medium text-zinc-400 hidden">Marca pagado en tu móvil</span>
+                </div>
+                <div id="breakdownList" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Por platos / extras (editables) -->
+            <div class="surface-card p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-wine-glass text-rose-500"></i>
+                            Extras / platos
+                        </h2>
+                        <span id="dishesSummaryText" class="text-[11px] font-bold text-zinc-400"></span>
+                    </div>
+                    <button type="button" id="btnToggleDishes" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition">
+                        + Añadir
+                    </button>
+                </div>
+
+                <div id="dishForm" class="hidden space-y-3 pt-3 border-t border-zinc-100">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input id="dishNameInput" type="text" placeholder="Ej. Vino, Chuletón, Café..." class="sm:col-span-2 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none focus:border-emerald-600 focus:bg-white">
+                        <input id="dishPriceInput" type="text" inputmode="decimal" placeholder="Precio €" class="bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-sm font-bold tabular-nums outline-none focus:border-emerald-600 focus:bg-white">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <p class="text-[11px] font-bold text-zinc-500">¿Quién/es lo comparten?</p>
+                            <button type="button" id="btnSelectAllDishOwners" class="text-[11px] font-extrabold text-emerald-700 hover:underline">Todos</button>
+                        </div>
+                        <div id="dishOwnersBox" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" id="btnCancelDish" class="px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-bold">Cerrar</button>
+                        <button type="button" id="btnSaveDish" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Añadir extra</button>
+                    </div>
+                </div>
+
+                <div id="dishesList" class="space-y-2"></div>
+            </div>
+
+            <!-- Foto del ticket -->
+            <div class="surface-card p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
+                        <i class="fa-solid fa-camera text-sky-600"></i>
+                        Foto del ticket
+                    </h2>
+                    <div class="flex items-center gap-2 flex-wrap justify-end">
+                        <label class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold cursor-pointer transition">
+                            <i class="fa-solid fa-camera mr-1"></i>Hacer foto
+                            <input id="ticketPhotoInput" type="file" accept="image/*" capture="environment" class="hidden">
+                        </label>
+                        <label class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold cursor-pointer transition">
+                            <i class="fa-solid fa-image mr-1"></i>Galería
+                            <input id="ticketGalleryInput" type="file" accept="image/*" class="hidden">
+                        </label>
+                        <button type="button" id="btnRemovePhoto" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Quitar</button>
+                    </div>
+                </div>
+                <div id="ticketPreviewWrap" class="hidden space-y-2">
+                    <img id="ticketPreviewImg" src="" alt="Foto del ticket" class="w-full max-h-72 object-contain rounded-2xl border border-zinc-200 bg-zinc-50">
+                    <div class="flex justify-end">
+                        <button type="button" id="btnZoomPhoto" class="px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver grande
+                        </button>
+                    </div>
+                </div>
+                <p id="ticketShareHint" class="text-[11px] text-zinc-400">Se guarda en tu móvil comprimida en alta nitidez.</p>
+            </div>
+
+            <!-- Guía rápida plegable -->
+            <details class="surface-card p-4">
+                <summary class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 cursor-pointer select-none">
+                    Cómo funciona Cuentas Claras
+                </summary>
+                <div class="mt-3 space-y-2 text-xs text-zinc-600 leading-relaxed">
+                    <p><strong class="text-zinc-900">A medias:</strong> introduce el total del ticket (con coma o punto). Todo lo que no sea un extra se divide entre los comensales respetando <strong>Hijos/as</strong> e <strong>Invitaciones</strong>.</p>
+                    <p><strong class="text-zinc-900">Extras / platos:</strong> añade vino, chuletón, cafés... y elige si lo comparten uno, varios o todos. Puedes editarlos con el lápiz.</p>
+                    <p><strong class="text-zinc-900">Hijos/as e Invitar:</strong> en <strong>2. Personas</strong> añade cada hijo/a con su tramo (<code>1x</code>, <code>0,5x</code> o <code>0x</code>) y usa <strong>Invitar</strong> para cubrir a otra persona.</p>
+                    <p><strong class="text-zinc-900">WhatsApp:</strong> genera un enlace corto y abre WhatsApp con el desglose y los datos de pago.</p>
+                </div>
+            </details>
+        </section>
+
+        <!-- PESTAÑA 2: PERSONAS -->
+        <section id="viewPeople" class="hidden space-y-4">
+            <div class="surface-card p-4 space-y-4">
+                <form id="addPersonForm" class="flex gap-2">
+                    <input id="personNameInput" type="text" placeholder="Nombre del comensal..." class="flex-1 bg-zinc-50 border border-zinc-200 rounded-2xl px-4 py-3 text-sm font-semibold outline-none focus:border-emerald-600 focus:bg-white transition">
+                    <button type="submit" class="px-5 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-white text-sm font-extrabold shrink-0 transition">
+                        Añadir
+                    </button>
+                </form>
+                <div id="peopleList" class="space-y-3"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para invitar -->
+    <div id="inviteModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] p-4 flex items-center justify-center">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h2 id="inviteModalTitle" class="text-base font-extrabold text-zinc-900">Invitar</h2>
+                <button type="button" id="btnCloseInvite" class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="inviteOptionsList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+            <div class="flex justify-end gap-2">
+                <button type="button" id="btnSaveInvite" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visor de ticket a pantalla completa -->
+    <div id="photoModal" class="fixed inset-0 z-50 hidden bg-black/90 p-4 flex flex-col items-center justify-center gap-3">
+        <button type="button" id="btnClosePhotoModal" class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-extrabold shadow-lg">
+            <i class="fa-solid fa-xmark mr-1.5"></i>Cerrar ticket
+        </button>
+        <img id="photoModalImg" src="" alt="Ticket ampliado" class="max-w-full max-h-[82vh] object-contain rounded-2xl bg-white p-2">
+    </div>
+
+    <footer class="max-w-xl w-full mx-auto px-4 py-5 text-center text-[11px] font-medium text-zinc-400">
+        App creada por Rubén Blasco
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'cuentas_claras_state_v2';
+            const SHARE_FALLBACK_URL = 'https://cuentasclaras-rubenblasco.netlify.app/';
+            const SHARE_API_PATH = '/.netlify/functions/share';
+
+            const uid = () => `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+
+            function parseNum(value) {
+                if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+                const clean = String(value ?? '')
+                    .trim()
+                    .replace(/\s+/g, '')
+                    .replace(',', '.')
+                    .replace(/[^0-9.-]/g, '');
+                const n = parseFloat(clean);
+                return Number.isFinite(n) ? n : 0;
+            }
+
+            const money = (n) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(Number.isFinite(n) ? n : 0);
+            const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+            const AVATAR_COLORS = [
+                'bg-emerald-100 text-emerald-800',
+                'bg-sky-100 text-sky-800',
+                'bg-amber-100 text-amber-800',
+                'bg-rose-100 text-rose-800',
+                'bg-violet-100 text-violet-800',
+                'bg-teal-100 text-teal-800',
+                'bg-orange-100 text-orange-800'
+            ];
+            function avatarHtml(name, sizeClass = 'w-10 h-10 text-xs') {
+                const clean = String(name || '?').trim();
+                const parts = clean.split(/\s+/).filter(Boolean);
+                const initials = parts.length >= 2
+                    ? (parts[0][0] + parts[1][0]).toUpperCase()
+                    : clean.slice(0, 2).toUpperCase();
+                let hash = 0;
+                for (let i = 0; i < clean.length; i++) hash = (hash * 31 + clean.charCodeAt(i)) >>> 0;
+                const tone = AVATAR_COLORS[hash % AVATAR_COLORS.length];
+                return `<div class="${sizeClass} rounded-full ${tone} font-extrabold flex items-center justify-center shrink-0 select-none">${esc(initials || '?')}</div>`;
+            }
+
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                if (!el) return;
+                el.querySelector('div').textContent = msg;
+                el.classList.remove('opacity-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2400);
+            }
+
+            function copyText(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+                } else {
+                    fallbackCopy(text);
+                }
+            }
+            function fallbackCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (_) {}
+                document.body.removeChild(ta);
+            }
+
+            const normalizeChild = (c, idx = 0) => {
+                const w = Number(c?.weight);
+                const safeWeight = (w === 0 || w === 0.5 || w === 1) ? w : 0.5;
+                return {
+                    id: String(c?.id || uid()),
+                    label: String(c?.label || `Hijo/a ${idx + 1}`).trim() || `Hijo/a ${idx + 1}`,
+                    weight: safeWeight
+                };
+            };
+
+            const normalizePerson = (p) => {
+                let children = [];
+                if (Array.isArray(p?.children)) {
+                    children = p.children.map((c, i) => normalizeChild(c, i));
+                } else if (Math.max(0, parseInt(p?.kids, 10) || 0) > 0) {
+                    const legacyCount = Math.max(0, parseInt(p.kids, 10) || 0);
+                    const legacyWeight = (Number(p?.kidWeight) === 0 || Number(p?.kidWeight) === 0.5 || Number(p?.kidWeight) === 1)
+                        ? Number(p.kidWeight)
+                        : 0.5;
+                    children = Array.from({ length: legacyCount }, (_, i) => normalizeChild({ weight: legacyWeight }, i));
+                }
+                return {
+                    id: String(p?.id || uid()),
+                    name: String(p?.name || 'Persona'),
+                    children,
+                    paid: Boolean(p?.paid),
+                    coversIds: Array.isArray(p?.coversIds) ? [...new Set(p.coversIds.map(String))] : [],
+                    coverKids: p && typeof p.coverKids === 'object' && p.coverKids !== null ? { ...p.coverKids } : {}
+                };
+            };
+
+            const normalizeDish = (d) => ({
+                id: String(d?.id || uid()),
+                name: String(d?.name || 'Plato').trim() || 'Plato',
+                price: Math.max(0, parseNum(d?.price)),
+                ownerIds: Array.isArray(d?.ownerIds) ? [...new Set(d.ownerIds.map(String))] : []
+            });
+
+            const defaultState = () => ({
+                restaurant: '',
+                total: '',
+                tipPct: '',
+                roundUpTip: false,
+                hasSinglePayer: false,
+                paymentInfo: '',
+                ticketPhoto: '',
+                people: [
+                    { id: uid(), name: 'Ana', children: [], paid: false, coversIds: [], coverKids: {} },
+                    { id: uid(), name: 'Luis', children: [], paid: false, coversIds: [], coverKids: {} },
+                    { id: uid(), name: 'Marta', children: [], paid: false, coversIds: [], coverKids: {} }
+                ],
+                dishes: []
+            });
+
+            function compressReceiptImage(img) {
+                const tries = [
+                    { maxDim: 960, quality: 0.62 },
+                    { maxDim: 780, quality: 0.54 },
+                    { maxDim: 640, quality: 0.46 }
+                ];
+                for (const cfg of tries) {
+                    const scale = Math.min(1, cfg.maxDim / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                    canvas.height = Math.max(1, Math.round(img.height * scale));
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) continue;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const d = frame.data;
+                    const contrast = 1.18;
+                    for (let i = 0; i < d.length; i += 4) {
+                        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                        const adj = Math.min(255, Math.max(0, (lum - 128) * contrast + 128));
+                        d[i] = adj; d[i + 1] = adj; d[i + 2] = adj;
+                    }
+                    ctx.putImageData(frame, 0, 0);
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', cfg.quality);
+                    if (dataUrl.length <= 42000) return { dataUrl, fitsInUrl: true };
+                }
+                const scale = Math.min(1, 1100 / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, Math.round(img.width * scale));
+                canvas.height = Math.max(1, Math.round(img.height * scale));
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return { dataUrl: '', fitsInUrl: false };
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                return { dataUrl: canvas.toDataURL('image/jpeg', 0.68), fitsInUrl: false };
+            }
+
+            function compactPayload(st) {
+                const people = Array.isArray(st.people) ? st.people : [];
+                const idxById = new Map(people.map((p, i) => [p.id, i]));
+                const mapIds = (ids) => (Array.isArray(ids) ? ids.map(id => idxById.get(id)).filter(i => i !== undefined) : []);
+
+                const pCompact = people.map(p => {
+                    const item = [p.name];
+                    const kids = Array.isArray(p.children) ? p.children : [];
+                    item.push(kids.length ? kids.map(c => [c.label, Number(c.weight) === 1 ? 1 : Number(c.weight) === 0 ? 0 : 0.5]) : 0);
+                    const cov = mapIds(p.coversIds);
+                    const covKids = [];
+                    if (p.coverKids && typeof p.coverKids === 'object') {
+                        Object.entries(p.coverKids).forEach(([k, v]) => {
+                            if (v && idxById.has(k)) covKids.push(idxById.get(k));
+                        });
+                    }
+                    if (cov.length || covKids.length) item.push([cov, covKids]);
+                    if (p.paid) item.push(1);
+                    return item;
+                });
+
+                const dCompact = (Array.isArray(st.dishes) ? st.dishes : []).map(d => [
+                    d.name,
+                    Math.max(0, parseNum(d.price)),
+                    mapIds(d.ownerIds)
+                ]);
+
+                const flags = (st.roundUpTip ? 1 : 0) | (st.hasSinglePayer ? 2 : 0);
+                return {
+                    r: String(st.restaurant || '').trim(),
+                    t: String(st.total ?? '').trim(),
+                    p: String(st.tipPct ?? '').trim(),
+                    f: flags,
+                    pay: String(st.paymentInfo || '').trim(),
+                    u: pCompact,
+                    d: dCompact
+                };
+            }
+
+            function expandPayload(data) {
+                if (!data || !Array.isArray(data.u)) return null;
+                const people = data.u.map((item, i) => {
+                    const name = String(item?.[0] || `Persona ${i + 1}`);
+                    const rawKids = item?.[1];
+                    let children = [];
+                    if (Array.isArray(rawKids)) {
+                        children = rawKids.map((kc, ci) => normalizeChild({
+                            label: Array.isArray(kc) ? kc[0] : `Hijo/a ${ci + 1}`,
+                            weight: Array.isArray(kc) ? kc[1] : 0.5
+                        }, ci));
+                    }
+                    return { id: `p_${i}`, name, children, paid: Boolean(item?.[3]), coversIds: [], coverKids: {} };
+                });
+
+                people.forEach((person, i) => {
+                    const inv = Array.isArray(data.u[i]?.[2]) ? data.u[i][2] : [[], []];
+                    const coversIds = [];
+                    const coverKids = {};
+                    (inv[0] || []).forEach(targetIdx => {
+                        if (people[targetIdx] && targetIdx !== i) coversIds.push(people[targetIdx].id);
+                    });
+                    (inv[1] || []).forEach(targetIdx => {
+                        if (people[targetIdx] && targetIdx !== i) coverKids[people[targetIdx].id] = true;
+                    });
+                    person.coversIds = [...new Set(coversIds)];
+                    person.coverKids = coverKids;
+                });
+
+                const dishes = (Array.isArray(data.d) ? data.d : []).map((d, i) => normalizeDish({
+                    id: `d_${i}`,
+                    name: d?.[0],
+                    price: d?.[1],
+                    ownerIds: (Array.isArray(d?.[2]) ? d[2] : []).map(idx => people[idx]?.id).filter(Boolean)
+                }));
+
+                const flags = Number(data.f) || 0;
+                const paymentInfo = String(data.pay || '');
+                return {
+                    restaurant: String(data.r || ''),
+                    total: String(data.t ?? ''),
+                    tipPct: String(data.p ?? ''),
+                    roundUpTip: Boolean(flags & 1),
+                    hasSinglePayer: Boolean(flags & 2) || Boolean(paymentInfo),
+                    paymentInfo,
+                    ticketPhoto: '',
+                    people: people.length ? people : defaultState().people,
+                    dishes
+                };
+            }
+
+            function bytesToB64Url(bytes) {
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+                return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            }
+
+            function b64UrlToBytes(raw) {
+                let b64 = decodeURIComponent(raw).trim().replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
+                while (b64.length % 4) b64 += '=';
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                return bytes;
+            }
+
+            async function compressBytes(bytes) {
+                if (typeof CompressionStream === 'undefined') return null;
+                const cs = new CompressionStream('deflate-raw');
+                const writer = cs.writable.getWriter();
+                writer.write(bytes);
+                writer.close();
+                return new Uint8Array(await new Response(cs.readable).arrayBuffer());
+            }
+
+            async function decompressBytes(bytes) {
+                if (typeof DecompressionStream === 'undefined') return null;
+                const ds = new DecompressionStream('deflate-raw');
+                const writer = ds.writable.getWriter();
+                writer.write(bytes);
+                writer.close();
+                return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+            }
+
+            async function encodeStateForUrlAsync(st) {
+                try {
+                    const rawBytes = new TextEncoder().encode(JSON.stringify(compactPayload(st)));
+                    const fallback = `j${bytesToB64Url(rawBytes)}`;
+                    const compressed = await compressBytes(rawBytes);
+                    if (compressed && compressed.byteLength > 0 && compressed.byteLength < rawBytes.byteLength) {
+                        return `z${bytesToB64Url(compressed)}`;
+                    }
+                    return fallback;
+                } catch (_) {
+                    return encodeStateForUrl(st);
+                }
+            }
+
+            function encodeStateForUrl(st) {
+                try {
+                    return `j${bytesToB64Url(new TextEncoder().encode(JSON.stringify(compactPayload(st))))}`;
+                } catch (_) {
+                    return '';
+                }
+            }
+
+            function extractShareParam() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    let raw = params.get('c');
+                    if (!raw && window.location.hash) {
+                        const hashStr = window.location.hash.replace(/^#/, '');
+                        const hashParams = new URLSearchParams(hashStr.startsWith('?') ? hashStr.slice(1) : hashStr);
+                        raw = hashParams.get('c');
+                    }
+                    return raw ? String(raw) : '';
+                } catch (_) {
+                    return '';
+                }
+            }
+
+            function extractShortIdParam() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const id = (params.get('s') || '').trim().toLowerCase();
+                    return /^[a-z0-9_-]{3,24}$/.test(id) ? id : '';
+                } catch (_) {
+                    return '';
+                }
+            }
+
+            function decodeStateFromUrl() {
+                const raw = extractShareParam();
+                if (!raw || raw.startsWith('z')) return null;
+                try {
+                    const payload = raw.startsWith('j') ? raw.slice(1) : raw;
+                    const json = new TextDecoder().decode(b64UrlToBytes(payload));
+                    return expandPayload(JSON.parse(json));
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            async function decodeStateFromUrlAsync() {
+                const raw = extractShareParam();
+                if (!raw) return null;
+                try {
+                    if (raw.startsWith('z')) {
+                        const bytes = await decompressBytes(b64UrlToBytes(raw.slice(1)));
+                        if (!bytes) return null;
+                        return expandPayload(JSON.parse(new TextDecoder().decode(bytes)));
+                    }
+                    const payload = raw.startsWith('j') ? raw.slice(1) : raw;
+                    return expandPayload(JSON.parse(new TextDecoder().decode(b64UrlToBytes(payload))));
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            async function createShortShareUrl(st) {
+                try {
+                    const res = await fetch(SHARE_API_PATH, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(compactPayload(st))
+                    });
+                    if (!res.ok) return '';
+                    const data = await res.json();
+                    if (!data || !data.id) return '';
+                    const u = new URL(getBaseAppUrl());
+                    u.searchParams.set('s', String(data.id));
+                    u.searchParams.set('view', '1');
+                    return u.toString();
+                } catch (_) {
+                    return '';
+                }
+            }
+
+            async function decodeStateFromShortIdAsync(shortId) {
+                if (!shortId) return null;
+                try {
+                    const res = await fetch(`${SHARE_API_PATH}?id=${encodeURIComponent(shortId)}`, { cache: 'no-store' });
+                    if (!res.ok) return null;
+                    return expandPayload(await res.json());
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function loadLocalState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return null;
+                    const data = JSON.parse(raw);
+                    if (!data || typeof data !== 'object') return null;
+                    const paymentInfo = String(data.paymentInfo || '');
+                    return {
+                        restaurant: String(data.restaurant || ''),
+                        total: String(data.total ?? ''),
+                        tipPct: String(data.tipPct ?? ''),
+                        roundUpTip: Boolean(data.roundUpTip),
+                        hasSinglePayer: Boolean(data.hasSinglePayer || paymentInfo),
+                        paymentInfo,
+                        ticketPhoto: String(data.ticketPhoto || ''),
+                        people: Array.isArray(data.people) && data.people.length ? data.people.map(normalizePerson) : defaultState().people,
+                        dishes: Array.isArray(data.dishes) ? data.dishes.map(normalizeDish) : []
+                    };
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function saveLocalState() {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const shortShareId = extractShortIdParam();
+            const rawShareParam = extractShareParam();
+            const hasShareParam = Boolean(shortShareId || rawShareParam);
+            let isReadOnly = urlParams.get('view') === '1' && hasShareParam;
+            let state = decodeStateFromUrl() || loadLocalState() || defaultState();
+            let activeTab = 'account';
+            let inviteHostId = null;
+            let selectedDishOwners = new Set();
+            let editingDishId = null;
+            let cachedShareUrl = SHARE_FALLBACK_URL;
+
+            const getBaseAppUrl = () => {
+                const isLocalPreview = window.location.protocol === 'blob:' || !/^https?:$/.test(window.location.protocol);
+                return isLocalPreview ? SHARE_FALLBACK_URL : `${window.location.origin}${window.location.pathname}`;
+            };
+
+            const getShareUrl = async () => {
+                try {
+                    const encoded = (await encodeStateForUrlAsync(state)) || encodeStateForUrl(state);
+                    const u = new URL(getBaseAppUrl());
+                    if (encoded) u.searchParams.set('c', encoded);
+                    u.searchParams.set('view', '1');
+                    u.searchParams.set('v', String(Date.now()).slice(-6));
+                    cachedShareUrl = u.toString();
+                    return cachedShareUrl;
+                } catch (_) {
+                    return cachedShareUrl || SHARE_FALLBACK_URL;
+                }
+            };
+
+            function buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, shareUrl) {
+                const restaurantName = String(state.restaurant || '').trim();
+                const payerText = String(state.paymentInfo || '').trim();
+                const paymentLine = (state.hasSinglePayer && payerText)
+                    ? `\nPagó la cuenta / hacer Bizum o ingreso a: ${payerText}`
+                    : '';
+                const linkLine = shareUrl && shareUrl !== SHARE_FALLBACK_URL
+                    ? `\nVer desglose:\n${shareUrl}`
+                    : '';
+
+                return [
+                    (restaurantName ? `*${restaurantName}* · ` : '') + `*Cuenta: ${money(grandTotal)}*` + (tipTotal > 0 ? ` (propina ${money(tipTotal)})` : ''),
+                    ...state.people.map(p => {
+                        const extras = [];
+                        const kidsCount = (p.children || []).length;
+                        if (kidsCount > 0) extras.push(`${kidsCount} hijo/a${kidsCount > 1 ? 's' : ''}`);
+                        if ((dishMap[p.id] || 0) > 0) extras.push(`extras ${money(dishMap[p.id])}`);
+                        if ((inviteNotes[p.id] || []).length) extras.push(`invita a ${inviteNotes[p.id].join(', ')}`);
+                        return `• ${p.name}${extras.length ? ` (${extras.join(', ')})` : ''}: *${money(finalShares[p.id] || 0)}*`;
+                    }),
+                    paymentLine,
+                    linkLine
+                ].filter(Boolean).join('\n');
+            }
+
+            function compute() {
+                const baseTotal = Math.max(0, parseNum(state.total));
+                const tipPct = Math.max(0, parseNum(state.tipPct));
+                const beforeRound = baseTotal + baseTotal * (tipPct / 100);
+                const grandTotal = state.roundUpTip && beforeRound > 0 ? Math.ceil(beforeRound) : beforeRound;
+                const tipTotal = Math.max(0, grandTotal - baseTotal);
+
+                const validIds = new Set(state.people.map(p => p.id));
+                const dishMap = {};
+                let dishesSum = 0;
+                (state.dishes || []).forEach(d => {
+                    const price = Math.max(0, parseNum(d.price));
+                    const owners = (Array.isArray(d.ownerIds) ? d.ownerIds : []).filter(id => validIds.has(id));
+                    if (price <= 0 || !owners.length) return;
+                    dishesSum += price;
+                    const each = price / owners.length;
+                    owners.forEach(id => { dishMap[id] = (dishMap[id] || 0) + each; });
+                });
+
+                const poolTotal = Math.max(0, grandTotal - dishesSum);
+                let totalWeight = 0;
+                const personChildWeight = {};
+                state.people.forEach(p => {
+                    const cWeight = (Array.isArray(p.children) ? p.children : []).reduce((acc, c) => acc + (Number.isFinite(Number(c.weight)) ? Number(c.weight) : 0.5), 0);
+                    personChildWeight[p.id] = cWeight;
+                    totalWeight += 1 + cWeight;
+                });
+
+                const unit = totalWeight > 0 ? poolTotal / totalWeight : 0;
+                const baseShares = {};
+                const adultPart = {};
+                const kidPart = {};
+                state.people.forEach(p => {
+                    adultPart[p.id] = unit;
+                    kidPart[p.id] = (personChildWeight[p.id] || 0) * unit;
+                    baseShares[p.id] = (dishMap[p.id] || 0) + adultPart[p.id] + kidPart[p.id];
+                });
+
+                const coveredBySomeone = new Set();
+                const finalShares = { ...baseShares };
+                const inviteNotes = {};
+                state.people.forEach(host => {
+                    const labels = [];
+                    (host.coversIds || []).forEach(targetId => {
+                        if (targetId === host.id || !validIds.has(targetId) || coveredBySomeone.has(targetId)) return;
+                        const guest = state.people.find(x => x.id === targetId);
+                        if (!guest) return;
+                        coveredBySomeone.add(targetId);
+
+                        const guestKidsCount = (guest.children || []).length;
+                        const includeKids = Boolean(host.coverKids && host.coverKids[targetId]);
+                        const guestAdult = adultPart[targetId] || 0;
+                        const guestKids = includeKids ? (kidPart[targetId] || 0) : 0;
+
+                        finalShares[host.id] += guestAdult + guestKids;
+                        finalShares[targetId] = Math.max(0, finalShares[targetId] - guestAdult - guestKids);
+                        labels.push(includeKids && guestKidsCount > 0 ? `${guest.name} (y sus hijos)` : guest.name);
+                    });
+                    inviteNotes[host.id] = labels;
+                });
+
+                return { grandTotal, tipTotal, finalShares, inviteNotes, dishMap, msg: buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, cachedShareUrl) };
+            }
+
+            function syncInputsFromState() {
+                const restEl = document.getElementById('restaurantInput');
+                if (restEl && document.activeElement !== restEl) restEl.value = state.restaurant || '';
+                const totalEl = document.getElementById('totalInput');
+                if (totalEl && document.activeElement !== totalEl) totalEl.value = state.total;
+                const tipEl = document.getElementById('tipInput');
+                if (tipEl && document.activeElement !== tipEl) tipEl.value = state.tipPct;
+                const roundEl = document.getElementById('roundUpTip');
+                if (roundEl) roundEl.checked = Boolean(state.roundUpTip);
+
+                const hasPayer = Boolean(state.hasSinglePayer);
+                const payerCheck = document.getElementById('singlePayerCheck');
+                if (payerCheck) payerCheck.checked = hasPayer;
+                document.getElementById('paymentBox')?.classList.toggle('hidden', !hasPayer);
+
+                const payEl = document.getElementById('paymentInput');
+                if (payEl && document.activeElement !== payEl) payEl.value = state.paymentInfo || '';
+            }
+
+            function applyReadOnlyMode() {
+                if (!isReadOnly) return;
+                document.getElementById('readOnlyBanner')?.classList.remove('hidden');
+                const subtitle = document.getElementById('headerSubtitle');
+                if (subtitle) subtitle.textContent = 'Fotografía del reparto';
+                ['btnReset', 'btnShareWa', 'btnToggleDishes', 'addPersonForm', 'btnRemovePhoto'].forEach(id => {
+                    document.getElementById(id)?.classList.add('hidden');
+                });
+                document.getElementById('ticketPhotoInput')?.closest('label')?.classList.add('hidden');
+                document.getElementById('ticketGalleryInput')?.closest('label')?.classList.add('hidden');
+
+                ['restaurantInput', 'totalInput', 'tipInput', 'roundUpTip', 'singlePayerCheck', 'paymentInput'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) { el.disabled = true; el.classList.add('opacity-85', 'cursor-not-allowed'); }
+                });
+            }
+
+            function render() {
+                document.getElementById('peopleBadge').textContent = `(${state.people.length})`;
+                document.getElementById('viewAccount').classList.toggle('hidden', activeTab !== 'account');
+                document.getElementById('viewPeople').classList.toggle('hidden', activeTab !== 'people');
+                document.getElementById('tabAccount').className = `py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${activeTab === 'account' ? 'tab-active' : 'tab-inactive'}`;
+                document.getElementById('tabPeople').className = `py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${activeTab === 'people' ? 'tab-active' : 'tab-inactive'}`;
+
+                const hasPhoto = Boolean(state.ticketPhoto);
+                document.getElementById('ticketPreviewWrap').classList.toggle('hidden', !hasPhoto);
+                document.getElementById('btnRemovePhoto').classList.toggle('hidden', !hasPhoto || isReadOnly);
+                if (hasPhoto) document.getElementById('ticketPreviewImg').src = state.ticketPhoto;
+
+                const { grandTotal, tipTotal, finalShares, inviteNotes, dishMap } = compute();
+                document.getElementById('grandTotalText').textContent = money(grandTotal);
+                document.getElementById('tipTotalText').textContent = money(tipTotal);
+
+                const nameById = Object.fromEntries(state.people.map(p => [p.id, p.name]));
+
+                const dishes = Array.isArray(state.dishes) ? state.dishes : [];
+                const dishesSum = dishes.reduce((a, d) => a + Math.max(0, parseNum(d.price)), 0);
+                document.getElementById('dishesSummaryText').textContent = dishes.length ? `${dishes.length} · ${money(dishesSum)}` : '';
+                const dishesList = document.getElementById('dishesList');
+                dishesList.innerHTML = !dishes.length
+                    ? `<p class="text-[11px] text-zinc-400">Sin extras. Todo se reparte en el bote común.</p>`
+                    : dishes.map(d => {
+                        const owners = (d.ownerIds || []).map(id => nameById[id]).filter(Boolean).join(', ') || 'Sin asignar';
+                        return `
+                            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                                <div class="min-w-0">
+                                    <p class="text-xs font-extrabold text-zinc-900 truncate">${esc(d.name)}</p>
+                                    <p class="text-[11px] text-zinc-500 truncate">${esc(owners)}</p>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="text-xs font-black text-zinc-900 tabular-nums">${money(d.price)}</span>
+                                    ${!isReadOnly ? `
+                                        <button type="button" data-edit-dish="${esc(d.id)}" class="w-8 h-8 rounded-xl bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-700 flex items-center justify-center" aria-label="Editar plato">
+                                            <i class="fa-solid fa-pen text-[11px]"></i>
+                                        </button>
+                                        <button type="button" data-del-dish="${esc(d.id)}" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" aria-label="Borrar plato">
+                                            <i class="fa-solid fa-trash text-[11px]"></i>
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                const hasPayer = Boolean(state.hasSinglePayer && String(state.paymentInfo || '').trim());
+                const paidHint = document.getElementById('paidHintText');
+                if (paidHint) {
+                    paidHint.textContent = isReadOnly ? 'Estado enviado' : 'Marca pagado en tu móvil';
+                    paidHint.classList.toggle('hidden', !hasPayer);
+                }
+
+                const breakdown = document.getElementById('breakdownList');
+                breakdown.innerHTML = !state.people.length
+                    ? `<p class="text-xs text-zinc-400">Añade personas en la pestaña 2. Personas.</p>`
+                    : state.people.map(p => {
+                        const paid = hasPayer && Boolean(p.paid);
+                        const notes = inviteNotes[p.id] || [];
+                        const kidsCount = (p.children || []).length;
+                        const sub = [
+                            kidsCount ? `${kidsCount} hijo/a${kidsCount > 1 ? 's' : ''}` : '',
+                            (dishMap[p.id] || 0) > 0 ? `extras ${money(dishMap[p.id])}` : '',
+                            notes.length ? `invita a ${notes.join(', ')}` : ''
+                        ].filter(Boolean).join(' · ');
+
+                        return `
+                            <div class="flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl border transition ${paid ? 'bg-emerald-50/80 border-emerald-200' : 'bg-zinc-50/70 border-zinc-200/70'}">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    ${avatarHtml(p.name, 'w-10 h-10 text-xs')}
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-extrabold text-zinc-900 truncate">${esc(p.name)}</p>
+                                        ${sub ? `<p class="text-[11px] text-zinc-500 truncate">${esc(sub)}</p>` : ''}
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2.5 shrink-0">
+                                    <span class="text-base font-black tabular-nums ${paid ? 'line-through text-zinc-400' : 'text-zinc-900'}">${money(finalShares[p.id] || 0)}</span>
+                                    ${hasPayer ? (
+                                        isReadOnly
+                                            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${paid ? 'bg-emerald-100 text-emerald-800' : 'bg-zinc-200/80 text-zinc-600'}">${paid ? 'Pagado' : 'Pendiente'}</span>`
+                                            : `<button type="button" data-toggle-paid="${esc(p.id)}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${paid ? 'bg-emerald-600 text-white' : 'bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-800'}">${paid ? 'Pagado' : 'Marcar'}</button>`
+                                    ) : ''}
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                const peopleList = document.getElementById('peopleList');
+                peopleList.innerHTML = state.people.map(p => {
+                    const notes = inviteNotes[p.id] || [];
+                    const kids = Array.isArray(p.children) ? p.children : [];
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-zinc-50/80 border border-zinc-200/70 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    ${avatarHtml(p.name, 'w-10 h-10 text-xs')}
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-extrabold text-zinc-900 truncate">${esc(p.name)}</p>
+                                        ${notes.length ? `<p class="text-[11px] text-emerald-700 font-semibold truncate">Invita a ${esc(notes.join(', '))}</p>` : ''}
+                                    </div>
+                                </div>
+                                ${!isReadOnly ? `
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button type="button" data-add-child="${esc(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">+ Hijo/a</button>
+                                        <button type="button" data-open-invite="${esc(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-white border border-zinc-200 text-xs font-bold text-zinc-800">Invitar</button>
+                                        <button type="button" data-del-person="${esc(p.id)}" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" aria-label="Eliminar persona">
+                                            <i class="fa-solid fa-trash text-xs"></i>
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            ${kids.length ? `
+                                <div class="space-y-1.5 pt-2 border-t border-zinc-200/70">
+                                    ${kids.map((c, idx) => `
+                                        <div class="flex items-center justify-between gap-2 bg-white border border-zinc-200/80 rounded-xl px-3 py-1.5">
+                                            <input type="text" data-child-label="${esc(p.id)}:${esc(c.id)}" value="${esc(c.label || `Hijo/a ${idx + 1}`)}" ${isReadOnly ? 'disabled' : ''} class="min-w-0 flex-1 text-xs font-semibold text-zinc-800 bg-transparent outline-none">
+                                            <select data-child-weight="${esc(p.id)}:${esc(c.id)}" ${isReadOnly ? 'disabled' : ''} class="bg-zinc-100 border border-zinc-200 rounded-lg px-2 py-1 text-[11px] font-bold text-zinc-800 outline-none">
+                                                <option value="1" ${Number(c.weight) === 1 ? 'selected' : ''}>1x adulto</option>
+                                                <option value="0.5" ${Number(c.weight) === 0.5 ? 'selected' : ''}>0,5x mitad</option>
+                                                <option value="0" ${Number(c.weight) === 0 ? 'selected' : ''}>0x gratis</option>
+                                            </select>
+                                            ${!isReadOnly ? `
+                                                <button type="button" data-del-child="${esc(p.id)}:${esc(c.id)}" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0" aria-label="Quitar hijo">
+                                                    <i class="fa-solid fa-xmark text-xs"></i>
+                                                </button>
+                                            ` : ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Eventos UI
+            document.getElementById('tabAccount').addEventListener('click', () => { activeTab = 'account'; render(); });
+            document.getElementById('tabPeople').addEventListener('click', () => { activeTab = 'people'; render(); });
+
+            document.getElementById('breakdownList').addEventListener('click', (e) => {
+                if (isReadOnly) return;
+                const btn = e.target.closest('[data-toggle-paid]');
+                if (!btn) return;
+                const person = state.people.find(p => p.id === btn.dataset.togglePaid);
+                if (!person) return;
+                person.paid = !person.paid;
+                render(); saveLocalState();
+            });
+
+            document.getElementById('restaurantInput').addEventListener('input', (e) => { state.restaurant = e.target.value; saveLocalState(); });
+            document.getElementById('totalInput').addEventListener('input', (e) => { state.total = e.target.value; render(); saveLocalState(); });
+            document.getElementById('tipInput').addEventListener('input', (e) => { state.tipPct = e.target.value; render(); saveLocalState(); });
+            document.getElementById('roundUpTip').addEventListener('change', (e) => { state.roundUpTip = e.target.checked; render(); saveLocalState(); });
+            document.getElementById('singlePayerCheck').addEventListener('change', (e) => {
+                state.hasSinglePayer = e.target.checked;
+                if (!state.hasSinglePayer) { state.paymentInfo = ''; state.people.forEach(p => { p.paid = false; }); }
+                syncInputsFromState(); render(); saveLocalState();
+            });
+            document.getElementById('paymentInput').addEventListener('input', (e) => { state.paymentInfo = e.target.value; render(); saveLocalState(); });
+
+            document.getElementById('btnShareWa').addEventListener('click', async () => {
+                const { grandTotal, tipTotal, finalShares, inviteNotes, dishMap } = compute();
+                let shareUrl = await createShortShareUrl(state);
+                if (!shareUrl) shareUrl = await getShareUrl();
+                const finalMsg = buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, shareUrl);
+                copyText(finalMsg);
+                window.open(`https://wa.me/?text=${encodeURIComponent(finalMsg)}`, '_blank', 'noopener,noreferrer');
+                showToast(shareUrl.includes('?s=') ? 'Enlace corto listo para WhatsApp' : 'Resumen listo para WhatsApp');
+            });
+
+            document.getElementById('btnReset').addEventListener('click', () => {
+                state = defaultState();
+                syncInputsFromState(); render(); saveLocalState();
+                if (window.location.search) { try { window.history.replaceState({}, '', getBaseAppUrl()); } catch (_) {} }
+                showToast('Cuenta nueva lista');
+            });
+
+            function handleTicketFile(e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const { dataUrl } = compressReceiptImage(img);
+                        if (!dataUrl || dataUrl.length > 850000) return showToast('La foto es muy grande, prueba con otra');
+                        state.ticketPhoto = dataUrl;
+                        render(); saveLocalState();
+                        showToast('Foto guardada en tu móvil');
+                    };
+                    img.src = String(reader.result || '');
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            }
+            document.getElementById('ticketPhotoInput').addEventListener('change', handleTicketFile);
+            document.getElementById('ticketGalleryInput').addEventListener('change', handleTicketFile);
+            document.getElementById('btnRemovePhoto').addEventListener('click', () => {
+                state.ticketPhoto = ''; render(); saveLocalState(); showToast('Foto eliminada');
+            });
+
+            const photoModal = document.getElementById('photoModal');
+            document.getElementById('btnZoomPhoto').addEventListener('click', () => {
+                if (!state.ticketPhoto) return;
+                document.getElementById('photoModalImg').src = state.ticketPhoto;
+                photoModal.classList.remove('hidden');
+            });
+            document.getElementById('btnClosePhotoModal').addEventListener('click', () => photoModal.classList.add('hidden'));
+            photoModal.addEventListener('click', (e) => { if (e.target === photoModal) photoModal.classList.add('hidden'); });
+
+            const dishForm = document.getElementById('dishForm');
+            const btnSaveDish = document.getElementById('btnSaveDish');
+            function resetDishForm() {
+                editingDishId = null;
+                document.getElementById('dishNameInput').value = '';
+                document.getElementById('dishPriceInput').value = '';
+                selectedDishOwners = new Set(state.people.slice(0, 1).map(p => p.id));
+                if (btnSaveDish) btnSaveDish.textContent = 'Añadir extra';
+                renderDishOwners();
+            }
+            function renderDishOwners() {
+                document.getElementById('dishOwnersBox').innerHTML = state.people.map(p => {
+                    const active = selectedDishOwners.has(p.id);
+                    return `<button type="button" data-dish-owner="${esc(p.id)}" class="px-3 py-1 rounded-full text-xs font-bold border transition ${active ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-zinc-50 text-zinc-700 border-zinc-200'}">${esc(p.name)}</button>`;
+                }).join('');
+            }
+            document.getElementById('btnToggleDishes').addEventListener('click', () => {
+                const open = dishForm.classList.contains('hidden');
+                dishForm.classList.toggle('hidden', !open);
+                if (open) { resetDishForm(); document.getElementById('dishNameInput').focus(); }
+            });
+            document.getElementById('btnSelectAllDishOwners').addEventListener('click', () => {
+                if (selectedDishOwners.size === state.people.length) selectedDishOwners.clear();
+                else selectedDishOwners = new Set(state.people.map(p => p.id));
+                renderDishOwners();
+            });
+            document.getElementById('btnCancelDish').addEventListener('click', () => {
+                editingDishId = null; btnSaveDish.textContent = 'Añadir extra'; dishForm.classList.add('hidden');
+            });
+            document.getElementById('dishOwnersBox').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-dish-owner]');
+                if (!btn) return;
+                const id = btn.dataset.dishOwner;
+                if (selectedDishOwners.has(id)) selectedDishOwners.delete(id); else selectedDishOwners.add(id);
+                renderDishOwners();
+            });
+            btnSaveDish.addEventListener('click', () => {
+                const nameEl = document.getElementById('dishNameInput');
+                const priceEl = document.getElementById('dishPriceInput');
+                const price = Math.max(0, parseNum(priceEl.value));
+                const ownerIds = [...selectedDishOwners];
+                if (price <= 0 || !ownerIds.length) return showToast('Pon precio y quién lo comparte');
+                const name = nameEl.value.trim() || 'Extra';
+                if (editingDishId) {
+                    state.dishes = state.dishes.map(d => d.id === editingDishId ? normalizeDish({ ...d, name, price, ownerIds }) : d);
+                    editingDishId = null; btnSaveDish.textContent = 'Añadir extra'; dishForm.classList.add('hidden');
+                    showToast('Extra actualizado');
+                } else {
+                    state.dishes.push(normalizeDish({ id: uid(), name, price, ownerIds }));
+                    showToast('Extra añadido');
+                }
+                nameEl.value = ''; priceEl.value = '';
+                render(); saveLocalState();
+            });
+            document.getElementById('dishesList').addEventListener('click', (e) => {
+                if (isReadOnly) return;
+                const editBtn = e.target.closest('[data-edit-dish]');
+                if (editBtn) {
+                    const dish = state.dishes.find(d => d.id === editBtn.dataset.editDish);
+                    if (!dish) return;
+                    editingDishId = dish.id;
+                    document.getElementById('dishNameInput').value = dish.name;
+                    document.getElementById('dishPriceInput').value = String(dish.price).replace('.', ',');
+                    selectedDishOwners = new Set(dish.ownerIds || []);
+                    btnSaveDish.textContent = 'Guardar cambios';
+                    dishForm.classList.remove('hidden');
+                    renderDishOwners();
+                    document.getElementById('dishNameInput').focus();
+                    return;
+                }
+                const delBtn = e.target.closest('[data-del-dish]');
+                if (!delBtn) return;
+                if (editingDishId === delBtn.dataset.delDish) { editingDishId = null; btnSaveDish.textContent = 'Añadir extra'; dishForm.classList.add('hidden'); }
+                state.dishes = state.dishes.filter(d => d.id !== delBtn.dataset.delDish);
+                render(); saveLocalState();
+            });
+
+            document.getElementById('addPersonForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (isReadOnly) return;
+                const inp = document.getElementById('personNameInput');
+                const name = inp.value.trim();
+                if (!name) return;
+                state.people.push(normalizePerson({ id: uid(), name }));
+                inp.value = '';
+                render(); saveLocalState();
+            });
+            document.getElementById('peopleList').addEventListener('click', (e) => {
+                if (isReadOnly) return;
+                const delBtn = e.target.closest('[data-del-person]');
+                if (delBtn) {
+                    const id = delBtn.dataset.delPerson;
+                    state.people = state.people.filter(p => p.id !== id);
+                    state.people.forEach(p => { p.coversIds = (p.coversIds || []).filter(x => x !== id); if (p.coverKids) delete p.coverKids[id]; });
+                    state.dishes = (state.dishes || []).map(d => ({ ...d, ownerIds: (d.ownerIds || []).filter(x => x !== id) }));
+                    render(); saveLocalState(); return;
+                }
+                const addChildBtn = e.target.closest('[data-add-child]');
+                if (addChildBtn) {
+                    const person = state.people.find(p => p.id === addChildBtn.dataset.addChild);
+                    if (!person) return;
+                    person.children = Array.isArray(person.children) ? person.children : [];
+                    const n = person.children.length + 1;
+                    person.children.push(normalizeChild({ label: `Hijo/a ${n}`, weight: 0.5 }, n - 1));
+                    render(); saveLocalState(); return;
+                }
+                const delChildBtn = e.target.closest('[data-del-child]');
+                if (delChildBtn) {
+                    const [pId, cId] = delChildBtn.dataset.delChild.split(':');
+                    const person = state.people.find(p => p.id === pId);
+                    if (!person) return;
+                    person.children = (person.children || []).filter(c => c.id !== cId);
+                    render(); saveLocalState(); return;
+                }
+                const invBtn = e.target.closest('[data-open-invite]');
+                if (invBtn) openInviteModal(invBtn.dataset.openInvite);
+            });
+            document.getElementById('peopleList').addEventListener('change', (e) => {
+                if (isReadOnly) return;
+                const sel = e.target.closest('[data-child-weight]');
+                if (!sel) return;
+                const [pId, cId] = sel.dataset.childWeight.split(':');
+                const child = state.people.find(p => p.id === pId)?.children?.find(c => c.id === cId);
+                if (!child) return;
+                child.weight = Number(sel.value);
+                render(); saveLocalState();
+            });
+            document.getElementById('peopleList').addEventListener('input', (e) => {
+                if (isReadOnly) return;
+                const inp = e.target.closest('[data-child-label]');
+                if (!inp) return;
+                const [pId, cId] = inp.dataset.childLabel.split(':');
+                const child = state.people.find(p => p.id === pId)?.children?.find(c => c.id === cId);
+                if (!child) return;
+                child.label = inp.value;
+                saveLocalState();
+            });
+
+            const inviteModal = document.getElementById('inviteModal');
+            let tempCovers = new Set();
+            let tempCoverKids = {};
+            function openInviteModal(hostId) {
+                const host = state.people.find(p => p.id === hostId);
+                if (!host) return;
+                inviteHostId = hostId;
+                tempCovers = new Set(host.coversIds || []);
+                tempCoverKids = { ...(host.coverKids || {}) };
+                document.getElementById('inviteModalTitle').textContent = `Invitar desde ${host.name}`;
+                document.getElementById('inviteOptionsList').innerHTML = state.people.filter(p => p.id !== hostId).map(p => {
+                    const checked = tempCovers.has(p.id);
+                    const kidsChecked = Boolean(tempCoverKids[p.id]);
+                    const kidsCount = (p.children || []).length;
+                    return `
+                        <div class="p-3 rounded-2xl border border-zinc-200 bg-zinc-50 space-y-2">
+                            <label class="flex items-center justify-between gap-2 cursor-pointer">
+                                <span class="text-sm font-bold text-zinc-900">${esc(p.name)}</span>
+                                <input type="checkbox" data-inv-person="${esc(p.id)}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-emerald-600">
+                            </label>
+                            ${kidsCount > 0 ? `
+                                <label class="flex items-center justify-between gap-2 pl-2 text-xs text-zinc-600 cursor-pointer">
+                                    <span>Incluir sus ${kidsCount} hijo/a${kidsCount > 1 ? 's' : ''}</span>
+                                    <input type="checkbox" data-inv-kids="${esc(p.id)}" ${kidsChecked ? 'checked' : ''} ${checked ? '' : 'disabled'} class="w-4 h-4 accent-emerald-600">
+                                </label>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+                inviteModal.classList.remove('hidden');
+            }
+            document.getElementById('inviteOptionsList').addEventListener('change', (e) => {
+                const pId = e.target.dataset.invPerson;
+                if (pId) {
+                    if (e.target.checked) tempCovers.add(pId);
+                    else { tempCovers.delete(pId); delete tempCoverKids[pId]; }
+                    const kidsCb = document.querySelector(`[data-inv-kids="${pId}"]`);
+                    if (kidsCb) { kidsCb.disabled = !e.target.checked; if (!e.target.checked) kidsCb.checked = false; }
+                }
+                const kId = e.target.dataset.invKids;
+                if (kId) tempCoverKids[kId] = e.target.checked;
+            });
+            document.getElementById('btnCloseInvite').addEventListener('click', () => inviteModal.classList.add('hidden'));
+            document.getElementById('btnSaveInvite').addEventListener('click', () => {
+                const host = state.people.find(p => p.id === inviteHostId);
+                if (host) { host.coversIds = [...tempCovers]; host.coverKids = { ...tempCoverKids }; render(); saveLocalState(); }
+                inviteModal.classList.add('hidden');
+            });
+
+            // Arranque seguro (sin flashes a 0,00 € en enlaces compartidos)
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const setLoading = (show) => loadingOverlay?.classList.toggle('hidden', !show);
+
+            if (shortShareId) {
+                setLoading(true);
+                decodeStateFromShortIdAsync(shortShareId).then((decoded) => {
+                    if (decoded) {
+                        state = decoded;
+                        isReadOnly = urlParams.get('view') === '1';
+                        if (!isReadOnly) saveLocalState();
+                    } else if (urlParams.get('view') === '1') {
+                        isReadOnly = true;
+                        state = defaultState();
+                        showToast('No se encontró esa cuenta compartida');
+                    }
+                    syncInputsFromState(); applyReadOnlyMode(); render();
+                }).finally(() => setLoading(false));
+            } else if (rawShareParam) {
+                setLoading(true);
+                decodeStateFromUrlAsync().then((decoded) => {
+                    if (decoded) {
+                        state = decoded;
+                        isReadOnly = urlParams.get('view') === '1';
+                        if (!isReadOnly) saveLocalState();
+                        getShareUrl();
+                    } else if (urlParams.get('view') === '1') {
+                        isReadOnly = true;
+                        state = defaultState();
+                        showToast('No se pudo leer el enlace; revisa si se cortó al enviar');
+                    }
+                    syncInputsFromState(); applyReadOnlyMode(); render();
+                }).finally(() => setLoading(false));
+            } else {
+                syncInputsFromState(); applyReadOnlyMode(); render();
+            }
+        })();
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
