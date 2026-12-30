@@ -1,14 +1,8 @@
-[
-  {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "REEMPLAZAR_CON_TU_ID_DE_PAQUETE",
-      "sha256_cert_fingerprints": [
-        "REEMPLAZAR_CON_SHA256_DE_FIRMA"
-      ]
-    }
-  }
-]
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.cuentas_claras_app_lvb7.twa",
+        "sha256_cert_fingerprints": ["93:03:A6:BC:F7:62:30:50:FD:81:56:53:F9:2E:7C:23:7E:8E:A4:93:88:70:E4:1F:36:80:35:B0:52:1E:1F:54"]
+      }
+    }]
