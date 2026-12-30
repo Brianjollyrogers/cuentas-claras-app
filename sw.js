@@ -1,11 +1,18 @@
-const CACHE = 'cuentas-claras-v12';
-const CORE = ['/', '/index.html', '/manifest.json', '/icon-512.png'];
+const CACHE_VERSION = 'cuentas-claras-v1';
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-512.png'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const c = await caches.open(CACHE);
     try {
-      await c.addAll(CORE);
+      const cache = await caches.open(CACHE_VERSION);
+      await Promise.allSettled(
+        CORE_ASSETS.map((asset) => cache.add(asset).catch(() => null))
+      );
     } catch (_) {}
     await self.skipWaiting();
   })());
@@ -13,30 +20,62 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    for (const key of await caches.keys()) {
-      if (key !== CACHE) await caches.delete(key);
-    }
+    try {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))
+      );
+    } catch (_) {}
     await self.clients.claim();
   })());
 });
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.startsWith('/.netlify/functions/')) return;
+  if (req.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(req.url);
+  } catch (_) {
+    return;
+  }
+
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate' || req.destination === 'document') {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req, { cache: 'no-store' });
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_VERSION);
+          cache.put(req, fresh.clone()).catch(() => null);
+        }
+        return fresh;
+      } catch (_) {
+        const cached = await caches.match(req);
+        return cached || caches.match('./index.html');
+      }
+    })());
+    return;
+  }
 
   event.respondWith((async () => {
-    try {
-      const fresh = await fetch(req, { cache: 'no-store' });
-      if (fresh.ok && req.destination !== 'document') {
-        const c = await caches.open(CACHE);
-        c.put(req, fresh.clone());
-      }
-      return fresh;
-    } catch (_) {
-      const cached = await caches.match(req);
-      return cached || caches.match('/index.html');
+    const cached = await caches.match(req);
+    const networkFetch = fetch(req)
+      .then(async (fresh) => {
+        if (fresh && fresh.ok) {
+          const cache = await caches.open(CACHE_VERSION);
+          cache.put(req, fresh.clone()).catch(() => null);
+        }
+        return fresh;
+      })
+      .catch(() => null);
+
+    if (cached) {
+      event.waitUntil(networkFetch);
+      return cached;
     }
+    return (await networkFetch) || Response.error();
   })());
 });

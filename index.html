@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuentas Claras</title>
-    <meta name="theme-color" content="#059669">
+    <meta name="theme-color" content="#047857">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Cuentas Claras">
@@ -14,204 +14,223 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-canvas: #f3f6f4;
+            --surface: #ffffff;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --emerald: #047857;
+            --emerald-dark: #064e3b;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background: #f4f7f5;
-            background-image: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.12), transparent 36%),
-                              radial-gradient(circle at 88% 8%, rgba(251, 191, 36, 0.08), transparent 32%);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-canvas);
+            background-image:
+                radial-gradient(at 10% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
+                radial-gradient(at 92% 4%, rgba(245, 158, 11, 0.10) 0px, transparent 42%);
+            color: var(--ink);
         }
+
         .tabular-nums { font-variant-numeric: tabular-nums; }
-        .surface-card {
-            background: #ffffff;
-            border: 1px solid rgba(24, 24, 27, 0.07);
-            border-radius: 1.5rem;
-            box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.14);
-        }
-        .hero-card {
-            background: linear-gradient(145deg, #064e3b 0%, #059669 58%, #10b981 100%);
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 23, 42, 0.07);
             border-radius: 1.75rem;
-            box-shadow: 0 18px 36px -18px rgba(5, 150, 105, 0.55);
+            box-shadow: 0 12px 30px -22px rgba(15, 23, 42, 0.35);
         }
-        .tab-active {
+
+        .hero-banner {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 52%, #0d9488 100%);
+            border-radius: 1.85rem;
+            box-shadow: 0 22px 40px -22px rgba(4, 120, 87, 0.65);
+        }
+
+        .seg-active {
             background: #ffffff;
             color: #064e3b;
-            box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.22);
         }
-        .tab-inactive {
+
+        .seg-idle {
             background: transparent;
-            color: #52525b;
+            color: #475569;
+        }
+
+        .input-clean {
+            width: 100%;
+            border-radius: 1rem;
+            border: 1.5px solid #e2e8f0;
+            background: #f8fafc;
+            padding: 0.72rem 0.95rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+        }
+
+        .input-clean:focus {
+            background: #ffffff;
+            border-color: #059669;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
         }
     </style>
 </head>
-<body class="text-zinc-900 min-h-screen flex flex-col">
-    <!-- Cabecera fija -->
-    <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-zinc-200/70">
+<body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
+
+    <!-- Cabecera superior -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-slate-200/70">
         <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <i class="fa-solid fa-utensils text-sm"></i>
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i class="fa-solid fa-receipt text-sm"></i>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-base font-black tracking-tight text-zinc-900 truncate leading-tight">Cuentas Claras</h1>
-                    <p id="headerSubtitle" class="text-[11px] font-medium text-zinc-500 truncate">Divide sin líos ni calculadora</p>
+                    <h1 class="text-base font-extrabold tracking-tight text-slate-900 truncate leading-tight">Cuentas Claras</h1>
+                    <p class="text-[11px] font-medium text-slate-500 truncate">Reparto visual · Copia + imagen</p>
                 </div>
             </div>
+
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="btnShareWa" class="px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition">
-                    <i class="fa-brands fa-whatsapp text-sm"></i>
-                    <span>WhatsApp</span>
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span>Compartir</span>
                 </button>
-                <button type="button" id="btnReset" class="w-10 h-10 rounded-2xl bg-zinc-100 hover:bg-rose-50 hover:text-rose-600 text-zinc-600 flex items-center justify-center transition active:scale-95" title="Cuenta nueva" aria-label="Cuenta nueva">
+                <button type="button" id="btnReset" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center transition active:scale-95" title="Cuenta nueva" aria-label="Cuenta nueva">
                     <i class="fa-solid fa-file-circle-plus text-sm"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Banner limpio de solo lectura -->
-    <div id="readOnlyBanner" class="hidden bg-emerald-950 text-emerald-50">
-        <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-center gap-2 text-xs font-bold">
-            <i class="fa-solid fa-camera text-emerald-400"></i>
-            <span>Fotografía del reparto · Solo lectura</span>
-        </div>
-    </div>
+    <!-- Contenido principal -->
+    <main class="flex-1 max-w-xl w-full mx-auto px-4 pt-4 pb-12 space-y-4">
 
-    <!-- Pantalla de carga para enlaces compartidos -->
-    <div id="loadingOverlay" class="hidden fixed inset-0 z-40 bg-[#f4f7f5]/95 backdrop-blur-sm flex items-center justify-center p-6">
-        <div class="surface-card px-8 py-7 text-center space-y-3 max-w-xs w-full">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto animate-pulse">
-                <i class="fa-solid fa-receipt text-2xl"></i>
-            </div>
-            <p class="text-base font-extrabold text-zinc-900">Cargando cuenta…</p>
-            <p class="text-xs text-zinc-500">Recuperando el reparto actualizado</p>
-        </div>
-    </div>
-
-    <!-- Toast no bloqueante -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
-        <div class="bg-zinc-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl"></div>
-    </div>
-
-    <main class="max-w-xl w-full mx-auto px-4 py-4 space-y-4 flex-1">
-        <!-- Selector de 2 pestañas -->
-        <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-zinc-200/75 gap-1.5">
-            <button type="button" id="tabAccount" class="py-2.5 rounded-xl text-xs font-extrabold tab-active transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-receipt text-[11px]"></i>
+        <!-- Selector de pestañas -->
+        <div class="p-1.5 rounded-2xl bg-slate-200/80 grid grid-cols-2 gap-1.5">
+            <button type="button" id="tabAccount" class="py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 seg-active">
+                <i class="fa-solid fa-coins"></i>
                 <span>1. Cuenta</span>
             </button>
-            <button type="button" id="tabPeople" class="py-2.5 rounded-xl text-xs font-extrabold tab-inactive transition flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-users text-[11px]"></i>
-                <span>2. Personas <span id="peopleBadge" class="opacity-75"></span></span>
+            <button type="button" id="tabPeople" class="py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 seg-idle">
+                <i class="fa-solid fa-users"></i>
+                <span>2. Personas</span>
+                <span id="peopleBadge" class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] tabular-nums">3</span>
             </button>
         </div>
 
         <!-- PESTAÑA 1: CUENTA -->
         <section id="viewAccount" class="space-y-4">
-            <!-- Tarjeta principal: propina en € arriba y % debajo -->
-            <div class="hero-card p-5 text-white space-y-4">
+
+            <!-- Tarjeta principal del ticket -->
+            <div class="hero-banner p-5 text-white space-y-4">
+                <div class="rounded-2xl bg-white/15 border border-white/25 p-4 text-center shadow-inner">
+                    <label for="totalInput" class="block text-xs font-extrabold uppercase tracking-wider text-emerald-100 mb-1.5">Importe del ticket (€)</label>
+                    <input type="text" id="totalInput" inputmode="decimal" placeholder="0,00" class="w-full max-w-xs mx-auto block rounded-2xl bg-white text-slate-950 placeholder:text-slate-400 px-4 py-3 text-center text-3xl font-black tabular-nums outline-none focus:ring-4 focus:ring-amber-300/80 shadow-sm">
+                </div>
+
+                <!-- Propina y redondeo -->
+                <div class="bg-black/15 rounded-2xl p-3 space-y-2 border border-white/10">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-[11px] font-bold text-emerald-100/90">Propina</span>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-tip-preset="0" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-emerald-50">0%</button>
+                            <button type="button" data-tip-preset="5" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-emerald-50">5%</button>
+                            <button type="button" data-tip-preset="10" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-emerald-50">10%</button>
+                            <button type="button" data-tip-preset="15" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[10px] font-semibold text-emerald-50">15%</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="relative">
+                            <input type="text" id="tipPctInput" inputmode="decimal" placeholder="%" class="w-full rounded-lg bg-white/85 text-slate-800 px-2.5 py-1.5 text-[11px] font-semibold tabular-nums outline-none">
+                            <span class="absolute right-2.5 top-1.5 text-[10px] font-semibold text-slate-400">%</span>
+                        </div>
+                        <div class="relative">
+                            <input type="text" id="tipInput" inputmode="decimal" placeholder="Propina €" class="w-full rounded-lg bg-white/85 text-slate-800 px-2.5 py-1.5 text-[11px] font-semibold tabular-nums outline-none">
+                            <span class="absolute right-2.5 top-1.5 text-[10px] font-semibold text-slate-400">€</span>
+                        </div>
+                    </div>
+                    <label class="flex items-center gap-2 text-[11px] font-medium text-emerald-50/95 cursor-pointer pt-0.5">
+                        <input type="checkbox" id="roundUpTip" class="w-3.5 h-3.5 rounded accent-amber-400">
+                        <span>Redondear total al alza (la diferencia suma a propina)</span>
+                    </label>
+                    <div class="pt-2 mt-1 border-t border-white/10 space-y-2">
+                        <label class="flex items-center justify-between gap-3 cursor-pointer">
+                            <div>
+                                <p class="text-[11px] font-extrabold text-white">Alguien pagó la cuenta entera</p>
+                                <p class="text-[10px] text-emerald-100/80">Activa Pagado / Falta pagar y datos de cobro</p>
+                            </div>
+                            <input type="checkbox" id="singlePayerCheck" class="w-4 h-4 accent-amber-400 rounded shrink-0">
+                        </label>
+                        <div id="paymentBox" class="hidden">
+                            <input type="text" id="paymentInput" placeholder="Ej. Laura · Bizum 600123456 o efectivo" class="w-full rounded-xl bg-white text-slate-900 placeholder:text-slate-400 px-3 py-2 text-xs font-semibold outline-none">
+                        </div>
+                    </div>
+                    <p id="splitNoteText" class="text-[11px] text-emerald-100/95 leading-snug pt-1 border-t border-white/10 tabular-nums">
+                        El total a medias toca a 0,00 € (propinas incluidas); si cada uno paga lo suyo, ver desglose abajo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sitio o restaurante -->
+            <div class="card-glass px-4 py-3 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-utensils text-sm"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <label for="restaurantInput" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Sitio o restaurante (opcional)</label>
+                    <input type="text" id="restaurantInput" placeholder="Ej. Casa Lola" class="w-full bg-transparent text-sm font-bold text-slate-900 placeholder:text-slate-400 outline-none">
+                </div>
+            </div>
+
+            <!-- Toca pagar -->
+            <div class="card-glass p-5 space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider text-emerald-50">
-                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                        La cuenta
-                    </span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="sm:col-span-2">
-                        <label for="totalInput" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-100 mb-1.5">Total del ticket (€)</label>
-                        <input id="totalInput" type="text" inputmode="decimal" placeholder="0,00" class="w-full bg-white text-zinc-900 rounded-2xl px-4 py-3 text-2xl font-black tabular-nums outline-none shadow-inner focus:ring-4 focus:ring-white/30">
-                    </div>
                     <div>
-                        <label for="tipInput" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-100 mb-1.5">Propina (€)</label>
-                        <input id="tipInput" type="text" inputmode="decimal" placeholder="0,00" class="w-full bg-white/95 text-zinc-900 rounded-2xl px-3.5 py-3 text-2xl font-black tabular-nums outline-none shadow-inner focus:ring-4 focus:ring-white/30">
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/15 text-xs">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="text-emerald-100/85 font-semibold">Equivale a %:</span>
-                        <input id="tipPctInput" type="text" inputmode="decimal" placeholder="0" class="w-14 bg-white/95 text-zinc-900 rounded-lg px-2 py-1 text-xs font-extrabold tabular-nums outline-none">
-                        <button type="button" data-tip-preset="5" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white">5%</button>
-                        <button type="button" data-tip-preset="10" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white">10%</button>
-                        <button type="button" data-tip-preset="15" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold text-white">15%</button>
-                    </div>
-                    <label class="inline-flex items-center gap-2 font-semibold text-emerald-50 cursor-pointer">
-                        <input id="roundUpTip" type="checkbox" class="w-4 h-4 rounded accent-amber-400">
-                        <span>Redondear al alza</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Sitio y único pagador -->
-            <div class="surface-card p-4 space-y-3.5">
-                <div>
-                    <label for="restaurantInput" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1.5">
-                        <i class="fa-solid fa-location-dot mr-1 text-emerald-600"></i>Restaurante o sitio (opcional)
-                    </label>
-                    <input id="restaurantInput" type="text" placeholder="Ej. La Tasca, Pizzería Napoli..." class="w-full bg-zinc-50 border border-zinc-200 rounded-2xl px-4 py-2.5 text-sm font-medium outline-none focus:border-emerald-600 focus:bg-white transition">
-                </div>
-
-                <div class="pt-3 border-t border-zinc-100 space-y-2.5">
-                    <label class="inline-flex items-center gap-2.5 text-xs font-bold text-zinc-800 cursor-pointer">
-                        <input id="singlePayerCheck" type="checkbox" class="w-4 h-4 rounded accent-emerald-600">
-                        <span>Único pagador de la cuenta (Bizum / ingreso)</span>
-                    </label>
-                    <div id="paymentBox" class="hidden">
-                        <label for="paymentInput" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Quién pagó y datos de cobro</label>
-                        <input id="paymentInput" type="text" placeholder="Ej. Rubén · Bizum 600123456" class="w-full bg-emerald-50/60 border border-emerald-200 rounded-2xl px-4 py-2.5 text-sm font-medium outline-none focus:border-emerald-600 focus:bg-white transition">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Franja suave antes de Toca pagar -->
-            <div class="surface-card p-4 space-y-3">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <div>
-                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
-                            <i class="fa-solid fa-coins text-amber-500"></i>
-                            Toca pagar
+                        <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-wallet text-emerald-600"></i>
+                            <span>Toca pagar</span>
                         </h2>
-                        <p class="text-[11px] font-medium text-zinc-500">Desglose individual/equitativo</p>
+                        <p id="paidHintText" class="hidden text-[11px] font-semibold text-emerald-700 mt-0.5">Solo tú (anfitrión) marcas quién ha pagado</p>
                     </div>
-                    <span id="paidHintText" class="text-[11px] font-medium text-zinc-400 hidden">Marca pagado en tu móvil</span>
+                    <span id="paidCounterBadge" class="hidden px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold tabular-nums"></span>
                 </div>
-                <div id="perHeadSummary" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-emerald-50/80 border border-emerald-200/70 text-xs">
-                    <span class="font-semibold text-emerald-950">A medias sale a <strong id="perHeadText" class="font-black tabular-nums">0,00 €</strong> por cabeza</span>
-                    <span id="summaryTotalText" class="font-bold text-emerald-800/80 tabular-nums">Total: 0,00 €</span>
-                </div>
+
                 <div id="breakdownList" class="space-y-2.5"></div>
             </div>
 
             <!-- Extras / platos editables -->
-            <div class="surface-card p-4 space-y-3">
+            <div class="card-glass p-5 space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
-                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
-                            <i class="fa-solid fa-wine-glass text-rose-500"></i>
-                            Extras / platos
-                        </h2>
-                        <span id="dishesSummaryText" class="text-[11px] font-bold text-zinc-400"></span>
+                        <h2 class="text-sm font-extrabold text-slate-900">Extras o platos compartidos</h2>
+                        <span id="dishesSummaryText" class="text-[11px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-full tabular-nums"></span>
                     </div>
-                    <button type="button" id="btnToggleDishes" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold transition">
-                        + Añadir
+                    <button type="button" id="btnToggleDishes" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-plus text-[11px]"></i>
+                        <span>Añadir</span>
                     </button>
                 </div>
 
-                <div id="dishForm" class="hidden space-y-3 pt-3 border-t border-zinc-100">
+                <div id="dishForm" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <input id="dishNameInput" type="text" placeholder="Ej. Vino, Chuletón, Café..." class="sm:col-span-2 bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-sm font-medium outline-none focus:border-emerald-600 focus:bg-white">
-                        <input id="dishPriceInput" type="text" inputmode="decimal" placeholder="Precio €" class="bg-zinc-50 border border-zinc-200 rounded-xl px-3.5 py-2.5 text-sm font-bold tabular-nums outline-none focus:border-emerald-600 focus:bg-white">
+                        <input type="text" id="dishNameInput" placeholder="Ej. Botella vino" class="input-clean sm:col-span-2 py-2.5 text-sm">
+                        <input type="text" id="dishPriceInput" inputmode="decimal" placeholder="Precio €" class="input-clean py-2.5 text-sm tabular-nums">
                     </div>
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <p class="text-[11px] font-bold text-zinc-500">¿Quién/es lo comparten?</p>
-                            <button type="button" id="btnSelectAllDishOwners" class="text-[11px] font-extrabold text-emerald-700 hover:underline">Todos</button>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold text-slate-600">¿Quién lo comparte?</span>
+                            <button type="button" id="btnSelectAllDishOwners" class="text-[11px] font-extrabold text-emerald-700 hover:underline">Todos / Ninguno</button>
                         </div>
                         <div id="dishOwnersBox" class="flex flex-wrap gap-1.5"></div>
                     </div>
-                    <div class="flex justify-end gap-2">
-                        <button type="button" id="btnCancelDish" class="px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-700 text-xs font-bold">Cerrar</button>
+                    <div class="flex items-center justify-end gap-2 pt-1">
+                        <button type="button" id="btnCancelDish" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700">Cancelar</button>
                         <button type="button" id="btnSaveDish" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Añadir extra</button>
                     </div>
                 </div>
@@ -220,129 +239,136 @@
             </div>
 
             <!-- Foto del ticket -->
-            <div class="surface-card p-4 space-y-3">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700 flex items-center gap-1.5">
+            <div class="card-glass p-5 space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                         <i class="fa-solid fa-camera text-sky-600"></i>
-                        Foto del ticket
+                        <span>Foto del ticket</span>
                     </h2>
-                    <div class="flex items-center gap-2 flex-wrap justify-end">
-                        <label class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold cursor-pointer transition">
-                            <i class="fa-solid fa-camera mr-1"></i>Hacer foto
-                            <input id="ticketPhotoInput" type="file" accept="image/*" capture="environment" class="hidden">
-                        </label>
-                        <label class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold cursor-pointer transition">
-                            <i class="fa-solid fa-image mr-1"></i>Galería
-                            <input id="ticketGalleryInput" type="file" accept="image/*" class="hidden">
-                        </label>
-                        <button type="button" id="btnRemovePhoto" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">Quitar</button>
-                    </div>
+                    <button type="button" id="btnRemovePhoto" class="hidden text-xs font-bold text-rose-600 hover:underline">Quitar</button>
                 </div>
-                <div id="ticketPreviewWrap" class="hidden space-y-2">
-                    <img id="ticketPreviewImg" src="" alt="Foto del ticket" class="w-full max-h-72 object-contain rounded-2xl border border-zinc-200 bg-zinc-50">
-                    <div class="flex justify-end">
-                        <button type="button" id="btnZoomPhoto" class="px-3.5 py-2 rounded-xl bg-zinc-900 text-white text-xs font-bold">
-                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver grande
-                        </button>
-                    </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer transition">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Hacer foto</span>
+                        <input type="file" id="ticketPhotoInput" accept="image/*" capture="environment" class="hidden">
+                    </label>
+                    <label class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer transition">
+                        <i class="fa-solid fa-image"></i>
+                        <span>Galería</span>
+                        <input type="file" id="ticketGalleryInput" accept="image/*" class="hidden">
+                    </label>
                 </div>
-                <p id="ticketShareHint" class="text-[11px] text-zinc-400">Se guarda en tu móvil comprimida en alta nitidez.</p>
+
+                <div id="ticketPreviewWrap" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-950">
+                    <img id="ticketPreviewImg" alt="Ticket" class="w-full max-h-60 object-contain mx-auto">
+                    <button type="button" id="btnZoomPhoto" class="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-black/75 text-white text-xs font-bold backdrop-blur-sm">
+                        <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>Ver grande
+                    </button>
+                </div>
             </div>
         </section>
 
         <!-- PESTAÑA 2: PERSONAS -->
         <section id="viewPeople" class="hidden space-y-4">
-            <div class="surface-card p-4 space-y-4">
+            <div class="card-glass p-5 space-y-3.5">
+                <h2 class="text-sm font-extrabold text-slate-900">Añadir comensal</h2>
                 <form id="addPersonForm" class="flex gap-2">
-                    <input id="personNameInput" type="text" placeholder="Nombre del comensal..." class="flex-1 bg-zinc-50 border border-zinc-200 rounded-2xl px-4 py-3 text-sm font-semibold outline-none focus:border-emerald-600 focus:bg-white transition">
-                    <button type="submit" class="px-5 py-3 rounded-2xl bg-zinc-900 hover:bg-zinc-800 active:scale-95 text-white text-sm font-extrabold shrink-0 transition">
+                    <input type="text" id="personNameInput" placeholder="Nombre (ej. Sofía)" class="input-clean flex-1">
+                    <button type="submit" class="px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shrink-0 transition">
                         Añadir
                     </button>
                 </form>
-                <div id="peopleList" class="space-y-3"></div>
+                <p class="text-[11px] text-slate-500">Puedes añadir hijos/as con su tramo (<span class="font-bold">1x</span>, <span class="font-bold">0,5x</span> o <span class="font-bold">0x</span>) e invitar a otras personas.</p>
             </div>
+
+            <div id="peopleList" class="space-y-3"></div>
+        </section>
+
+        <!-- Instrucciones de uso -->
+        <section class="card-glass p-5 space-y-2.5">
+            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-emerald-600"></i>
+                <span>Cómo usar Cuentas Claras</span>
+            </h2>
+            <ul class="space-y-1.5 text-xs text-slate-600 leading-relaxed list-disc pl-4">
+                <li><strong class="text-slate-800">1. Cuenta:</strong> anota el sitio, el importe del ticket y la propina (o redondea al alza). Sirve para calcular el bote común y ver el reparto final.</li>
+                <li><strong class="text-slate-800">2. Personas:</strong> añade a los comensales, sus <strong class="text-slate-800">hijos/as</strong> (con tramo 1x, 0,5x o 0x) y las <strong class="text-slate-800">invitaciones</strong> (con o sin hijos).</li>
+                <li><strong class="text-slate-800">Extras o platos compartidos:</strong> descuenta del bote común lo que hayan pedido solo unas personas y repártelo entre ellas.</li>
+                <li><strong class="text-slate-800">Pagador único y Pagado:</strong> si alguien adelantó toda la cuenta, actívalo para indicar datos de Bizum/ingreso/efectivo y marcar quién ha pagado (solo el anfitrión gestiona ese estado).</li>
+                <li><strong class="text-slate-800">Foto del ticket:</strong> guarda una foto en tu móvil para consultarla o incluirla en el resumen.</li>
+                <li><strong class="text-slate-800">Compartir:</strong> genera una imagen resumen + texto con todo el desglose para enviar por WhatsApp o cualquier app sin enlaces largos.</li>
+            </ul>
         </section>
     </main>
 
-    <!-- Modal Invitar -->
-    <div id="inviteModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-[2px] p-4 flex items-center justify-center">
-        <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <h2 id="inviteModalTitle" class="text-base font-extrabold text-zinc-900">Invitar</h2>
-                <button type="button" id="btnCloseInvite" class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-600 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div id="inviteOptionsList" class="space-y-2 max-h-72 overflow-y-auto"></div>
-            <div class="flex justify-end gap-2">
-                <button type="button" id="btnSaveInvite" class="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Guardar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Visor de ticket -->
-    <div id="photoModal" class="fixed inset-0 z-50 hidden bg-black/90 p-4 flex flex-col items-center justify-center gap-3">
-        <button type="button" id="btnClosePhotoModal" class="px-4 py-2 rounded-full bg-white text-zinc-900 text-xs font-extrabold shadow-lg">
-            <i class="fa-solid fa-xmark mr-1.5"></i>Cerrar ticket
-        </button>
-        <img id="photoModalImg" src="" alt="Ticket ampliado" class="max-w-full max-h-[82vh] object-contain rounded-2xl bg-white p-2">
-    </div>
-
-    <footer class="max-w-xl w-full mx-auto px-4 py-5 text-center text-[11px] font-medium text-zinc-400">
+    <!-- Pie discreto -->
+    <footer class="max-w-xl w-full mx-auto px-4 pb-8 text-center text-[11px] font-medium text-slate-400">
         App creada por Rubén Blasco
     </footer>
 
-    <script>
-        (function () {
-            'use strict';
+    <!-- Modal Invitar -->
+    <div id="inviteModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="inviteModalTitle" class="text-base font-extrabold text-slate-900">Invitar</h3>
+                <button type="button" id="btnCloseInvite" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="inviteOptionsList" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+            <button type="button" id="btnSaveInvite" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">
+                Guardar invitaciones
+            </button>
+        </div>
+    </div>
 
+    <!-- Modal Foto Grande -->
+    <div id="photoModal" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4">
+        <button type="button" id="btnClosePhotoModal" class="mb-3 px-4 py-2 rounded-full bg-white/15 text-white text-xs font-extrabold">
+            Cerrar vista
+        </button>
+        <img id="photoModalImg" alt="Ticket ampliado" class="max-w-full max-h-[82vh] rounded-2xl object-contain">
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-opacity duration-200">
+        <div class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-lg">Listo</div>
+    </div>
+
+    <script>
+        (() => {
             const STORAGE_KEY = 'cuentas_claras_state_v2';
             const SHARE_FALLBACK_URL = 'https://cuentasclaras-rubenblasco.netlify.app/';
-            const SHARE_API_PATH = '/.netlify/functions/share';
 
-            const uid = () => `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-
-            function parseNum(value) {
-                if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
-                const clean = String(value ?? '')
-                    .trim()
-                    .replace(/\s+/g, '')
-                    .replace(',', '.')
-                    .replace(/[^0-9.-]/g, '');
-                const n = parseFloat(clean);
+            const uid = () => Math.random().toString(36).slice(2, 9);
+            const parseNum = (v) => {
+                const n = parseFloat(String(v ?? '').replace(/\s+/g, '').replace(',', '.'));
                 return Number.isFinite(n) ? n : 0;
-            }
-
+            };
             const money = (n) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(Number.isFinite(n) ? n : 0);
             const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
             const AVATAR_COLORS = [
-                'bg-emerald-100 text-emerald-800',
-                'bg-sky-100 text-sky-800',
-                'bg-amber-100 text-amber-800',
-                'bg-rose-100 text-rose-800',
-                'bg-violet-100 text-violet-800',
-                'bg-teal-100 text-teal-800',
-                'bg-orange-100 text-orange-800'
+                'bg-emerald-100 text-emerald-900', 'bg-sky-100 text-sky-900', 'bg-amber-100 text-amber-900',
+                'bg-rose-100 text-rose-900', 'bg-violet-100 text-violet-900', 'bg-teal-100 text-teal-900', 'bg-orange-100 text-orange-900'
             ];
 
             function avatarHtml(name, sizeClass = 'w-10 h-10 text-xs') {
                 const clean = String(name || '?').trim();
                 const parts = clean.split(/\s+/).filter(Boolean);
-                const initials = parts.length >= 2
-                    ? (parts[0][0] + parts[1][0]).toUpperCase()
-                    : clean.slice(0, 2).toUpperCase();
+                const initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : clean.slice(0, 2).toUpperCase();
                 let hash = 0;
                 for (let i = 0; i < clean.length; i++) hash = (hash * 31 + clean.charCodeAt(i)) >>> 0;
-                const tone = AVATAR_COLORS[hash % AVATAR_COLORS.length];
-                return `<div class="${sizeClass} rounded-full ${tone} font-extrabold flex items-center justify-center shrink-0 select-none">${esc(initials || '?')}</div>`;
+                return `<div class="${sizeClass} rounded-full ${AVATAR_COLORS[hash % AVATAR_COLORS.length]} font-extrabold flex items-center justify-center shrink-0 select-none">${esc(initials || '?')}</div>`;
             }
 
             let toastTimer = null;
             function showToast(msg) {
                 const el = document.getElementById('toast');
                 if (!el) return;
-                el.querySelector('div').textContent = msg;
+                el.firstElementChild.textContent = msg;
                 el.classList.remove('opacity-0');
                 clearTimeout(toastTimer);
                 toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2400);
@@ -368,34 +394,21 @@
 
             const normalizeChild = (c, idx = 0) => {
                 const w = Number(c?.weight);
-                const safeWeight = (w === 0 || w === 0.5 || w === 1) ? w : 0.5;
                 return {
                     id: String(c?.id || uid()),
                     label: String(c?.label || `Hijo/a ${idx + 1}`).trim() || `Hijo/a ${idx + 1}`,
-                    weight: safeWeight
+                    weight: (w === 0 || w === 0.5 || w === 1) ? w : 0.5
                 };
             };
 
-            const normalizePerson = (p) => {
-                let children = [];
-                if (Array.isArray(p?.children)) {
-                    children = p.children.map((c, i) => normalizeChild(c, i));
-                } else if (Math.max(0, parseInt(p?.kids, 10) || 0) > 0) {
-                    const legacyCount = Math.max(0, parseInt(p.kids, 10) || 0);
-                    const legacyWeight = (Number(p?.kidWeight) === 0 || Number(p?.kidWeight) === 0.5 || Number(p?.kidWeight) === 1)
-                        ? Number(p.kidWeight)
-                        : 0.5;
-                    children = Array.from({ length: legacyCount }, (_, i) => normalizeChild({ weight: legacyWeight }, i));
-                }
-                return {
-                    id: String(p?.id || uid()),
-                    name: String(p?.name || 'Persona'),
-                    children,
-                    paid: Boolean(p?.paid),
-                    coversIds: Array.isArray(p?.coversIds) ? [...new Set(p.coversIds.map(String))] : [],
-                    coverKids: p && typeof p.coverKids === 'object' && p.coverKids !== null ? { ...p.coverKids } : {}
-                };
-            };
+            const normalizePerson = (p) => ({
+                id: String(p?.id || uid()),
+                name: String(p?.name || 'Persona'),
+                children: Array.isArray(p?.children) ? p.children.map((c, i) => normalizeChild(c, i)) : [],
+                paid: Boolean(p?.paid),
+                coversIds: Array.isArray(p?.coversIds) ? [...new Set(p.coversIds.map(String))] : [],
+                coverKids: p && typeof p.coverKids === 'object' && p.coverKids !== null ? { ...p.coverKids } : {}
+            });
 
             const normalizeDish = (d) => ({
                 id: String(d?.id || uid()),
@@ -420,182 +433,6 @@
                 ],
                 dishes: []
             });
-
-            function compactPayload(st) {
-                const people = Array.isArray(st.people) ? st.people : [];
-                const idxById = new Map(people.map((p, i) => [p.id, i]));
-                const mapIds = (ids) => (Array.isArray(ids) ? ids.map(id => idxById.get(id)).filter(i => i !== undefined) : []);
-
-                const pCompact = people.map(p => {
-                    const item = [p.name];
-                    const kids = Array.isArray(p.children) ? p.children : [];
-                    item.push(kids.length ? kids.map(c => [c.label, Number(c.weight) === 1 ? 1 : Number(c.weight) === 0 ? 0 : 0.5]) : 0);
-                    const cov = mapIds(p.coversIds);
-                    const covKids = [];
-                    if (p.coverKids && typeof p.coverKids === 'object') {
-                        Object.entries(p.coverKids).forEach(([k, v]) => {
-                            if (v && idxById.has(k)) covKids.push(idxById.get(k));
-                        });
-                    }
-                    if (cov.length || covKids.length) item.push([cov, covKids]);
-                    if (p.paid) item.push(1);
-                    return item;
-                });
-
-                const dCompact = (Array.isArray(st.dishes) ? st.dishes : []).map(d => [
-                    d.name,
-                    Math.max(0, parseNum(d.price)),
-                    mapIds(d.ownerIds)
-                ]);
-
-                const flags = (st.roundUpTip ? 1 : 0) | (st.hasSinglePayer ? 2 : 0);
-                return {
-                    r: String(st.restaurant || '').trim(),
-                    t: String(st.total ?? '').trim(),
-                    tip: String(st.tipAmount ?? '').trim(),
-                    p: String(st.tipPct ?? '').trim(),
-                    f: flags,
-                    pay: String(st.paymentInfo || '').trim(),
-                    u: pCompact,
-                    d: dCompact
-                };
-            }
-
-            function expandPayload(data) {
-                if (!data || !Array.isArray(data.u)) return null;
-                const people = data.u.map((item, i) => {
-                    const name = String(item?.[0] || `Persona ${i + 1}`);
-                    const rawKids = item?.[1];
-                    let children = [];
-                    if (Array.isArray(rawKids)) {
-                        children = rawKids.map((kc, ci) => normalizeChild({
-                            label: Array.isArray(kc) ? kc[0] : `Hijo/a ${ci + 1}`,
-                            weight: Array.isArray(kc) ? kc[1] : 0.5
-                        }, ci));
-                    }
-                    return { id: `p_${i}`, name, children, paid: Boolean(item?.[3]), coversIds: [], coverKids: {} };
-                });
-
-                people.forEach((person, i) => {
-                    const inv = Array.isArray(data.u[i]?.[2]) ? data.u[i][2] : [[], []];
-                    const coversIds = [];
-                    const coverKids = {};
-                    (inv[0] || []).forEach(targetIdx => {
-                        if (people[targetIdx] && targetIdx !== i) coversIds.push(people[targetIdx].id);
-                    });
-                    (inv[1] || []).forEach(targetIdx => {
-                        if (people[targetIdx] && targetIdx !== i) coverKids[people[targetIdx].id] = true;
-                    });
-                    person.coversIds = [...new Set(coversIds)];
-                    person.coverKids = coverKids;
-                });
-
-                const dishes = (Array.isArray(data.d) ? data.d : []).map((d, i) => normalizeDish({
-                    id: `d_${i}`,
-                    name: d?.[0],
-                    price: d?.[1],
-                    ownerIds: (Array.isArray(d?.[2]) ? d[2] : []).map(idx => people[idx]?.id).filter(Boolean)
-                }));
-
-                const flags = Number(data.f) || 0;
-                const paymentInfo = String(data.pay || '');
-                return {
-                    restaurant: String(data.r || ''),
-                    total: String(data.t ?? ''),
-                    tipAmount: String(data.tip ?? ''),
-                    tipPct: String(data.p ?? ''),
-                    roundUpTip: Boolean(flags & 1),
-                    hasSinglePayer: Boolean(flags & 2) || Boolean(paymentInfo),
-                    paymentInfo,
-                    ticketPhoto: '',
-                    people: people.length ? people : defaultState().people,
-                    dishes
-                };
-            }
-
-            function bytesToB64Url(bytes) {
-                let bin = '';
-                for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-                return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-            }
-
-            function b64UrlToBytes(raw) {
-                let b64 = decodeURIComponent(raw).trim().replace(/-/g, '+').replace(/_/g, '/').replace(/\s+/g, '');
-                while (b64.length % 4) b64 += '=';
-                const bin = atob(b64);
-                const bytes = new Uint8Array(bin.length);
-                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-                return bytes;
-            }
-
-            function encodeStateForUrl(st) {
-                try {
-                    return `j${bytesToB64Url(new TextEncoder().encode(JSON.stringify(compactPayload(st))))}`;
-                } catch (_) {
-                    return '';
-                }
-            }
-
-            function extractShareParam() {
-                try {
-                    const params = new URLSearchParams(window.location.search);
-                    return String(params.get('c') || '');
-                } catch (_) {
-                    return '';
-                }
-            }
-
-            function extractShortIdParam() {
-                try {
-                    const params = new URLSearchParams(window.location.search);
-                    const id = (params.get('s') || '').trim().toLowerCase();
-                    return /^[a-z0-9_-]{3,24}$/.test(id) ? id : '';
-                } catch (_) {
-                    return '';
-                }
-            }
-
-            function decodeStateFromUrl() {
-                const raw = extractShareParam();
-                if (!raw) return null;
-                try {
-                    const payload = raw.startsWith('j') ? raw.slice(1) : raw;
-                    const json = new TextDecoder().decode(b64UrlToBytes(payload));
-                    return expandPayload(JSON.parse(json));
-                } catch (_) {
-                    return null;
-                }
-            }
-
-            async function createShortShareUrl(st) {
-                try {
-                    const res = await fetch(SHARE_API_PATH, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(compactPayload(st))
-                    });
-                    if (!res.ok) return '';
-                    const data = await res.json();
-                    if (!data || !data.id) return '';
-                    const u = new URL(getBaseAppUrl());
-                    u.searchParams.set('s', String(data.id));
-                    u.searchParams.set('view', '1');
-                    return u.toString();
-                } catch (_) {
-                    return '';
-                }
-            }
-
-            async function decodeStateFromShortIdAsync(shortId) {
-                if (!shortId) return null;
-                try {
-                    const res = await fetch(`${SHARE_API_PATH}?id=${encodeURIComponent(shortId)}`, { cache: 'no-store' });
-                    if (!res.ok) return null;
-                    return expandPayload(await res.json());
-                } catch (_) {
-                    return null;
-                }
-            }
 
             function loadLocalState() {
                 try {
@@ -625,47 +462,16 @@
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
             }
 
-            const urlParams = new URLSearchParams(window.location.search);
-            const shortShareId = extractShortIdParam();
-            const rawShareParam = extractShareParam();
-            const hasShareParam = Boolean(shortShareId || rawShareParam);
-            let isReadOnly = urlParams.get('view') === '1' && hasShareParam;
-            let state = decodeStateFromUrl() || loadLocalState() || defaultState();
+            let state = loadLocalState() || defaultState();
             let activeTab = 'account';
             let inviteHostId = null;
             let selectedDishOwners = new Set();
             let editingDishId = null;
-            let cachedShareUrl = SHARE_FALLBACK_URL;
 
             const getBaseAppUrl = () => {
                 const isLocalPreview = window.location.protocol === 'blob:' || !/^https?:$/.test(window.location.protocol);
                 return isLocalPreview ? SHARE_FALLBACK_URL : `${window.location.origin}${window.location.pathname}`;
             };
-
-            function buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, shareUrl) {
-                const restaurantName = String(state.restaurant || '').trim();
-                const payerText = String(state.paymentInfo || '').trim();
-                const paymentLine = (state.hasSinglePayer && payerText)
-                    ? `\nPagó la cuenta / hacer Bizum o ingreso a: ${payerText}`
-                    : '';
-                const linkLine = shareUrl && shareUrl !== SHARE_FALLBACK_URL
-                    ? `\nVer desglose:\n${shareUrl}`
-                    : '';
-
-                return [
-                    (restaurantName ? `*${restaurantName}* · ` : '') + `*Cuenta: ${money(grandTotal)}*` + (tipTotal > 0 ? ` (propina ${money(tipTotal)})` : ''),
-                    ...state.people.map(p => {
-                        const extras = [];
-                        const kidsCount = (p.children || []).length;
-                        if (kidsCount > 0) extras.push(`${kidsCount} hijo/a${kidsCount > 1 ? 's' : ''}`);
-                        if ((dishMap[p.id] || 0) > 0) extras.push(`extras ${money(dishMap[p.id])}`);
-                        if ((inviteNotes[p.id] || []).length) extras.push(`invita a ${inviteNotes[p.id].join(', ')}`);
-                        return `• ${p.name}${extras.length ? ` (${extras.join(', ')})` : ''}: *${money(finalShares[p.id] || 0)}*`;
-                    }),
-                    paymentLine,
-                    linkLine
-                ].filter(Boolean).join('\n');
-            }
 
             function compute() {
                 const baseTotal = Math.max(0, parseNum(state.total));
@@ -698,17 +504,16 @@
                 });
 
                 const unit = totalWeight > 0 ? poolTotal / totalWeight : 0;
-                const baseShares = {};
                 const adultPart = {};
                 const kidPart = {};
+                const finalShares = {};
                 state.people.forEach(p => {
                     adultPart[p.id] = unit;
                     kidPart[p.id] = (personChildWeight[p.id] || 0) * unit;
-                    baseShares[p.id] = (dishMap[p.id] || 0) + adultPart[p.id] + kidPart[p.id];
+                    finalShares[p.id] = (dishMap[p.id] || 0) + adultPart[p.id] + kidPart[p.id];
                 });
 
                 const coveredBySomeone = new Set();
-                const finalShares = { ...baseShares };
                 const inviteNotes = {};
                 state.people.forEach(host => {
                     const labels = [];
@@ -733,6 +538,303 @@
                 return { grandTotal, tipTotal, finalShares, inviteNotes, dishMap, totalWeight };
             }
 
+            function buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap) {
+                const restaurantName = String(state.restaurant || '').trim();
+                const payerText = String(state.paymentInfo || '').trim();
+                const baseTotal = Math.max(0, parseNum(state.total));
+                const dishes = Array.isArray(state.dishes) ? state.dishes : [];
+                const dishesSum = dishes.reduce((acc, d) => acc + Math.max(0, parseNum(d.price)), 0);
+                const nameById = Object.fromEntries(state.people.map(p => [p.id, p.name]));
+
+                const lines = [];
+                lines.push(`🧾 *${restaurantName ? `${restaurantName} · ` : ''}Cuentas Claras*`);
+                lines.push(`Total: *${money(grandTotal)}*` + (baseTotal > 0 ? ` (ticket ${money(baseTotal)})` : '') + (tipTotal > 0 ? ` · propina/redondeo ${money(tipTotal)}` : ''));
+
+                if (dishes.length > 0) {
+                    lines.push('');
+                    lines.push(`🍷 *Extras / platos (${money(dishesSum)}):*`);
+                    dishes.forEach(d => {
+                        const owners = (d.ownerIds || []).map(id => nameById[id]).filter(Boolean);
+                        const who = owners.length ? owners.join(', ') : 'sin asignar';
+                        lines.push(`  - ${d.name}: ${money(d.price)} (${who})`);
+                    });
+                }
+
+                lines.push('');
+                lines.push('👥 *Reparto por persona:*');
+                state.people.forEach(p => {
+                    const details = [];
+                    const kids = Array.isArray(p.children) ? p.children : [];
+                    if (kids.length > 0) {
+                        const kidsDesc = kids.map(c => {
+                            const w = Number(c.weight);
+                            const tag = w === 1 ? '1x adulto' : w === 0 ? '0x gratis' : '0,5x mitad';
+                            return `${c.label || 'Hijo/a'} (${tag})`;
+                        }).join(', ');
+                        details.push(`hijos: ${kidsDesc}`);
+                    }
+                    if ((dishMap[p.id] || 0) > 0) details.push(`extras ${money(dishMap[p.id])}`);
+                    if ((inviteNotes[p.id] || []).length) details.push(`invita a ${inviteNotes[p.id].join(', ')}`);
+                    const paidTag = (state.hasSinglePayer && p.paid) ? ' [PAGADO]' : (state.hasSinglePayer ? ' [FALTA PAGAR]' : '');
+                    lines.push(`• *${p.name}*: *${money(finalShares[p.id] || 0)}*${paidTag}`);
+                    if (details.length) lines.push(`   _${details.join(' · ')}_`);
+                });
+
+                if (state.hasSinglePayer && payerText) {
+                    lines.push('');
+                    lines.push(`💳 *Pagó la cuenta total:* ${payerText} (Bizum / ingreso / cash)`);
+                }
+                return lines.join('\n');
+            }
+
+            async function buildShareImageFile() {
+                const captureScrollDom = async () => {
+                    const target = document.getElementById('viewAccount');
+                    if (!target || typeof XMLSerializer === 'undefined') return null;
+
+                    const clone = target.cloneNode(true);
+                    clone.querySelectorAll('button, input[type="file"], label[for], #dishForm').forEach((el) => {
+                        if (el.tagName === 'INPUT' && el.type === 'file') el.remove();
+                    });
+                    clone.querySelectorAll('button').forEach((btn) => {
+                        if (btn.id !== 'btnZoomPhoto') btn.remove();
+                    });
+
+                    const rect = target.getBoundingClientRect();
+                    const width = Math.max(480, Math.round(rect.width || 600));
+                    const height = Math.max(320, Math.round(target.scrollHeight || rect.height || 900));
+                    if (height > 6500) return null;
+
+                    const styles = [...document.querySelectorAll('style')].map((s) => s.textContent).join('\n');
+                    const xhtml = `
+                        <div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;background:#f3f6f4;padding:16px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;">
+                            <style>${styles}</style>
+                            ${clone.outerHTML}
+                        </div>
+                    `;
+
+                    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+                        <foreignObject width="100%" height="100%">${xhtml}</foreignObject>
+                    </svg>`;
+
+                    const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+                    const url = URL.createObjectURL(svgBlob);
+
+                    try {
+                        const img = await new Promise((resolve, reject) => {
+                            const im = new Image();
+                            im.onload = () => resolve(im);
+                            im.onerror = reject;
+                            im.src = url;
+                        });
+
+                        const canvas = document.createElement('canvas');
+                        const scale = Math.min(2, window.devicePixelRatio || 1.5);
+                        canvas.width = Math.round(width * scale);
+                        canvas.height = Math.round(height * scale);
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) return null;
+                        ctx.scale(scale, scale);
+                        ctx.drawImage(img, 0, 0);
+
+                        return await new Promise((resolve) => {
+                            canvas.toBlob((blob) => {
+                                if (!blob) return resolve(null);
+                                resolve(new File([blob], 'cuentas-claras-scroll.png', { type: 'image/png' }));
+                            }, 'image/png');
+                        });
+                    } catch (_) {
+                        return null;
+                    } finally {
+                        URL.revokeObjectURL(url);
+                    }
+                };
+
+                try {
+                    const scrollFile = await captureScrollDom();
+                    if (scrollFile && scrollFile.size > 2000) return scrollFile;
+                } catch (_) {}
+
+                const { grandTotal, finalShares, inviteNotes, dishMap } = compute();
+                const restaurantName = String(state.restaurant || '').trim();
+                const payerText = String(state.paymentInfo || '').trim();
+                const hasPayer = Boolean(state.hasSinglePayer && payerText);
+                const dishes = Array.isArray(state.dishes) ? state.dishes : [];
+                const paidCount = state.people.filter(p => p.paid).length;
+                const pendingCount = Math.max(0, state.people.length - paidCount);
+
+                let ticketImg = null;
+                if (state.ticketPhoto) {
+                    ticketImg = await new Promise((resolve) => {
+                        const im = new Image();
+                        im.onload = () => resolve(im);
+                        im.onerror = () => resolve(null);
+                        im.src = state.ticketPhoto;
+                    });
+                }
+
+                const width = 900;
+                const pad = 36;
+                const rowH = 68;
+                const peopleH = Math.max(1, state.people.length) * rowH;
+                const dishesH = dishes.length ? (56 + dishes.length * 42) : 0;
+                const ticketH = ticketImg ? Math.min(540, Math.round((width - pad * 2) * (ticketImg.height / Math.max(1, ticketImg.width)))) + 62 : 0;
+                const payerH = hasPayer ? 82 : 0;
+                const headerH = 166;
+                const height = headerH + peopleH + dishesH + payerH + ticketH + 88;
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return null;
+
+                ctx.fillStyle = '#f3f6f4';
+                ctx.fillRect(0, 0, width, height);
+
+                const grad = ctx.createLinearGradient(0, 0, width, 130);
+                grad.addColorStop(0, '#064e3b');
+                grad.addColorStop(1, '#0d9488');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.roundRect(pad, 26, width - pad * 2, 118, 26);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 32px "Plus Jakarta Sans", system-ui, sans-serif';
+                ctx.fillText(restaurantName ? `Cuentas Claras · ${restaurantName}` : 'Cuentas Claras', pad + 26, 74);
+                ctx.font = '600 22px "Plus Jakarta Sans", system-ui, sans-serif';
+                ctx.fillStyle = '#ccfbf1';
+                const statusLine = hasPayer ? `Pagados: ${paidCount} · Falta pagar: ${pendingCount}` : 'Reparto detallado';
+                ctx.fillText(`Total: ${money(grandTotal)}  ·  ${statusLine}`, pad + 26, 116);
+
+                let y = 172;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(pad, y, width - pad * 2, peopleH + 48, 24);
+                ctx.fill();
+
+                ctx.fillStyle = '#064e3b';
+                ctx.font = '800 20px "Plus Jakarta Sans", system-ui, sans-serif';
+                ctx.fillText('TOCA PAGAR', pad + 24, y + 34);
+                y += 52;
+
+                state.people.forEach((p) => {
+                    const isPaid = hasPayer && Boolean(p.paid);
+                    const notes = inviteNotes[p.id] || [];
+                    const kidsCount = (p.children || []).length;
+                    const extraTxt = (dishMap[p.id] || 0) > 0 ? `extras ${money(dishMap[p.id])}` : '';
+                    const invTxt = notes.length ? `invita a ${notes.join(', ')}` : '';
+                    const kidsTxt = kidsCount ? `${kidsCount} hijo/a${kidsCount > 1 ? 's' : ''}` : '';
+                    const sub = [kidsTxt, extraTxt, invTxt].filter(Boolean).join(' · ');
+
+                    ctx.fillStyle = isPaid ? '#ecfdf5' : '#f8fafc';
+                    ctx.beginPath();
+                    ctx.roundRect(pad + 18, y, width - pad * 2 - 36, rowH - 8, 16);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '700 22px "Plus Jakarta Sans", system-ui, sans-serif';
+                    ctx.fillText(p.name, pad + 34, y + 29);
+
+                    if (sub) {
+                        ctx.fillStyle = '#64748b';
+                        ctx.font = '500 15px "Plus Jakarta Sans", system-ui, sans-serif';
+                        ctx.fillText(sub.slice(0, 56), pad + 34, y + 51);
+                    }
+
+                    if (hasPayer) {
+                        ctx.fillStyle = isPaid ? '#047857' : '#fef3c7';
+                        ctx.beginPath();
+                        ctx.roundRect(width - pad - 332, y + 14, 154, 30, 10);
+                        ctx.fill();
+                        ctx.fillStyle = isPaid ? '#ffffff' : '#92400e';
+                        ctx.font = '800 13px "Plus Jakarta Sans", system-ui, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(isPaid ? 'PAGADO' : 'FALTA PAGAR', width - pad - 255, y + 34);
+                        ctx.textAlign = 'left';
+                    }
+
+                    ctx.fillStyle = isPaid ? '#047857' : '#0f172a';
+                    ctx.font = '800 23px "Plus Jakarta Sans", system-ui, sans-serif';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(money(finalShares[p.id] || 0), width - pad - 34, y + 38);
+                    ctx.textAlign = 'left';
+
+                    y += rowH;
+                });
+
+                y += 26;
+
+                if (dishes.length) {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.roundRect(pad, y, width - pad * 2, dishes.length * 42 + 56, 24);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#9f1239';
+                    ctx.font = '800 20px "Plus Jakarta Sans", system-ui, sans-serif';
+                    ctx.fillText('EXTRAS / PLATOS', pad + 24, y + 34);
+                    let dy = y + 64;
+                    dishes.forEach((d) => {
+                        ctx.fillStyle = '#1e293b';
+                        ctx.font = '600 19px "Plus Jakarta Sans", system-ui, sans-serif';
+                        ctx.fillText(`• ${d.name}`, pad + 26, dy);
+                        ctx.textAlign = 'right';
+                        ctx.font = '700 19px "Plus Jakarta Sans", system-ui, sans-serif';
+                        ctx.fillText(money(d.price), width - pad - 26, dy);
+                        ctx.textAlign = 'left';
+                        dy += 42;
+                    });
+                    y = dy + 18;
+                }
+
+                if (hasPayer) {
+                    ctx.fillStyle = '#ecfdf5';
+                    ctx.beginPath();
+                    ctx.roundRect(pad, y, width - pad * 2, 62, 20);
+                    ctx.fill();
+                    ctx.fillStyle = '#065f46';
+                    ctx.font = '700 19px "Plus Jakarta Sans", system-ui, sans-serif';
+                    ctx.fillText(`Pagó la cuenta total: ${payerText}`.slice(0, 74), pad + 24, y + 38);
+                    y += 82;
+                }
+
+                if (ticketImg) {
+                    const imgBoxH = ticketH - 62;
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.roundRect(pad, y, width - pad * 2, ticketH + 16, 24);
+                    ctx.fill();
+                    ctx.fillStyle = '#0369a1';
+                    ctx.font = '800 20px "Plus Jakarta Sans", system-ui, sans-serif';
+                    ctx.fillText('FOTO DEL TICKET', pad + 24, y + 34);
+                    ctx.drawImage(ticketImg, pad + 24, y + 52, width - pad * 2 - 48, imgBoxH - 10);
+                    y += ticketH + 30;
+                }
+
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+                ctx.fillText('App creada por Rubén Blasco', pad, height - 24);
+
+                return new Promise((resolve) => {
+                    canvas.toBlob((blob) => {
+                        if (!blob) return resolve(null);
+                        resolve(new File([blob], 'cuentas-claras-resumen.png', { type: 'image/png' }));
+                    }, 'image/png');
+                });
+            }
+
+            function triggerDownload(file) {
+                const url = URL.createObjectURL(file);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = file.name;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+            }
+
             function syncInputsFromState() {
                 const restEl = document.getElementById('restaurantInput');
                 if (restEl && document.activeElement !== restEl) restEl.value = state.restaurant || '';
@@ -754,85 +856,71 @@
                 if (payEl && document.activeElement !== payEl) payEl.value = state.paymentInfo || '';
             }
 
-            function applyReadOnlyMode() {
-                if (!isReadOnly) return;
-                document.getElementById('readOnlyBanner')?.classList.remove('hidden');
-                const subtitle = document.getElementById('headerSubtitle');
-                if (subtitle) subtitle.textContent = 'Fotografía del reparto';
-                ['btnReset', 'btnShareWa', 'btnToggleDishes', 'addPersonForm', 'btnRemovePhoto'].forEach(id => {
-                    document.getElementById(id)?.classList.add('hidden');
-                });
-                document.getElementById('ticketPhotoInput')?.closest('label')?.classList.add('hidden');
-                document.getElementById('ticketGalleryInput')?.closest('label')?.classList.add('hidden');
-
-                ['restaurantInput', 'totalInput', 'tipInput', 'tipPctInput', 'roundUpTip', 'singlePayerCheck', 'paymentInput'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) { el.disabled = true; el.classList.add('opacity-85', 'cursor-not-allowed'); }
-                });
-            }
-
             function render() {
-                document.getElementById('peopleBadge').textContent = `(${state.people.length})`;
+                document.getElementById('peopleBadge').textContent = String(state.people.length);
                 document.getElementById('viewAccount').classList.toggle('hidden', activeTab !== 'account');
                 document.getElementById('viewPeople').classList.toggle('hidden', activeTab !== 'people');
-                document.getElementById('tabAccount').className = `py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${activeTab === 'account' ? 'tab-active' : 'tab-inactive'}`;
-                document.getElementById('tabPeople').className = `py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 ${activeTab === 'people' ? 'tab-active' : 'tab-inactive'}`;
+                document.getElementById('tabAccount').className = `py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 ${activeTab === 'account' ? 'seg-active' : 'seg-idle'}`;
+                document.getElementById('tabPeople').className = `py-2.5 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-2 ${activeTab === 'people' ? 'seg-active' : 'seg-idle'}`;
 
                 const hasPhoto = Boolean(state.ticketPhoto);
                 document.getElementById('ticketPreviewWrap').classList.toggle('hidden', !hasPhoto);
-                document.getElementById('btnRemovePhoto').classList.toggle('hidden', !hasPhoto || isReadOnly);
+                document.getElementById('btnRemovePhoto').classList.toggle('hidden', !hasPhoto);
                 if (hasPhoto) document.getElementById('ticketPreviewImg').src = state.ticketPhoto;
 
                 const { grandTotal, finalShares, inviteNotes, dishMap, totalWeight } = compute();
-                const summaryTotalEl = document.getElementById('summaryTotalText');
-                if (summaryTotalEl) summaryTotalEl.textContent = `Total: ${money(grandTotal)}`;
-                const perHeadEl = document.getElementById('perHeadText');
-                if (perHeadEl) {
-                    const approx = totalWeight > 0 ? grandTotal / totalWeight : 0;
-                    perHeadEl.textContent = money(approx);
+                const evenSplit = state.people.length > 0 ? grandTotal / state.people.length : 0;
+                const splitNoteEl = document.getElementById('splitNoteText');
+                if (splitNoteEl) {
+                    const extraWeightNote = (totalWeight > 0 && Math.abs(totalWeight - state.people.length) > 0.001)
+                        ? ` · Con tramos de hijos/as (base/peso: ${money(grandTotal / totalWeight)})`
+                        : '';
+                    splitNoteEl.textContent = `El total a medias toca a ${money(evenSplit)} (propinas incluidas); si cada uno paga lo suyo, ver desglose abajo.${extraWeightNote}`;
                 }
 
                 const nameById = Object.fromEntries(state.people.map(p => [p.id, p.name]));
-
                 const dishes = Array.isArray(state.dishes) ? state.dishes : [];
                 const dishesSum = dishes.reduce((a, d) => a + Math.max(0, parseNum(d.price)), 0);
                 document.getElementById('dishesSummaryText').textContent = dishes.length ? `${dishes.length} · ${money(dishesSum)}` : '';
-                const dishesList = document.getElementById('dishesList');
-                dishesList.innerHTML = !dishes.length
-                    ? `<p class="text-[11px] text-zinc-400">Sin extras. Todo se reparte en el bote común.</p>`
+                document.getElementById('dishesList').innerHTML = !dishes.length
+                    ? `<p class="text-xs text-slate-400">Sin extras. Todo se reparte en el bote común.</p>`
                     : dishes.map(d => {
                         const owners = (d.ownerIds || []).map(id => nameById[id]).filter(Boolean).join(', ') || 'Sin asignar';
                         return `
-                            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-zinc-50 border border-zinc-200/70">
+                            <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200/70">
                                 <div class="min-w-0">
-                                    <p class="text-xs font-extrabold text-zinc-900 truncate">${esc(d.name)}</p>
-                                    <p class="text-[11px] text-zinc-500 truncate">${esc(owners)}</p>
+                                    <p class="text-xs font-extrabold text-slate-900 truncate">${esc(d.name)}</p>
+                                    <p class="text-[11px] text-slate-500 truncate">${esc(owners)}</p>
                                 </div>
-                                <div class="flex items-center gap-2 shrink-0">
-                                    <span class="text-xs font-black text-zinc-900 tabular-nums">${money(d.price)}</span>
-                                    ${!isReadOnly ? `
-                                        <button type="button" data-edit-dish="${esc(d.id)}" class="w-8 h-8 rounded-xl bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-700 flex items-center justify-center" aria-label="Editar plato">
-                                            <i class="fa-solid fa-pen text-[11px]"></i>
-                                        </button>
-                                        <button type="button" data-del-dish="${esc(d.id)}" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" aria-label="Borrar plato">
-                                            <i class="fa-solid fa-trash text-[11px]"></i>
-                                        </button>
-                                    ` : ''}
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <span class="text-xs font-black text-slate-900 tabular-nums mr-1">${money(d.price)}</span>
+                                    <button type="button" data-edit-dish="${esc(d.id)}" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center" aria-label="Editar plato">
+                                        <i class="fa-solid fa-pen text-[11px]"></i>
+                                    </button>
+                                    <button type="button" data-del-dish="${esc(d.id)}" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" aria-label="Borrar plato">
+                                        <i class="fa-solid fa-trash text-[11px]"></i>
+                                    </button>
                                 </div>
                             </div>
                         `;
                     }).join('');
 
                 const hasPayer = Boolean(state.hasSinglePayer && String(state.paymentInfo || '').trim());
-                const paidHint = document.getElementById('paidHintText');
-                if (paidHint) {
-                    paidHint.textContent = isReadOnly ? 'Estado enviado' : 'Marca pagado en tu móvil';
-                    paidHint.classList.toggle('hidden', !hasPayer);
+                document.getElementById('paidHintText')?.classList.toggle('hidden', !hasPayer);
+
+                const counterBadge = document.getElementById('paidCounterBadge');
+                if (counterBadge) {
+                    if (hasPayer) {
+                        const paidCount = state.people.filter(p => p.paid).length;
+                        counterBadge.textContent = `${paidCount}/${state.people.length} pagados`;
+                        counterBadge.classList.remove('hidden');
+                    } else {
+                        counterBadge.classList.add('hidden');
+                    }
                 }
 
-                const breakdown = document.getElementById('breakdownList');
-                breakdown.innerHTML = !state.people.length
-                    ? `<p class="text-xs text-zinc-400">Añade personas en la pestaña 2. Personas.</p>`
+                document.getElementById('breakdownList').innerHTML = !state.people.length
+                    ? `<p class="text-xs text-slate-400">Añade personas en la pestaña 2. Personas.</p>`
                     : state.people.map(p => {
                         const paid = hasPayer && Boolean(p.paid);
                         const notes = inviteNotes[p.id] || [];
@@ -844,65 +932,58 @@
                         ].filter(Boolean).join(' · ');
 
                         return `
-                            <div class="flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl border transition ${paid ? 'bg-emerald-50/80 border-emerald-200' : 'bg-zinc-50/70 border-zinc-200/70'}">
+                            <div class="flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl border transition ${paid ? 'bg-emerald-50/80 border-emerald-200' : 'bg-slate-50/80 border-slate-200/70'}">
                                 <div class="flex items-center gap-3 min-w-0">
                                     ${avatarHtml(p.name, 'w-10 h-10 text-xs')}
                                     <div class="min-w-0">
-                                        <p class="text-sm font-extrabold text-zinc-900 truncate">${esc(p.name)}</p>
-                                        ${sub ? `<p class="text-[11px] text-zinc-500 truncate">${esc(sub)}</p>` : ''}
+                                        <p class="text-sm font-extrabold text-slate-900 truncate">${esc(p.name)}</p>
+                                        ${sub ? `<p class="text-[11px] text-slate-500 truncate">${esc(sub)}</p>` : ''}
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2.5 shrink-0">
-                                    <span class="text-base font-black tabular-nums ${paid ? 'line-through text-zinc-400' : 'text-zinc-900'}">${money(finalShares[p.id] || 0)}</span>
-                                    ${hasPayer ? (
-                                        isReadOnly
-                                            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${paid ? 'bg-emerald-100 text-emerald-800' : 'bg-zinc-200/80 text-zinc-600'}">${paid ? 'Pagado' : 'Pendiente'}</span>`
-                                            : `<button type="button" data-toggle-paid="${esc(p.id)}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${paid ? 'bg-emerald-600 text-white' : 'bg-white border border-zinc-200 hover:bg-zinc-100 text-zinc-800'}">${paid ? 'Pagado' : 'Marcar'}</button>`
-                                    ) : ''}
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="text-base font-black tabular-nums ${paid ? 'line-through text-slate-400' : 'text-slate-900'}">${money(finalShares[p.id] || 0)}</span>
+                                    ${hasPayer
+                                        ? `<button type="button" data-toggle-paid="${esc(p.id)}" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${paid ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 hover:bg-slate-100 text-slate-800'}">${paid ? 'Pagado' : 'Marcar'}</button>`
+                                        : ''}
                                 </div>
                             </div>
                         `;
                     }).join('');
 
-                const peopleList = document.getElementById('peopleList');
-                peopleList.innerHTML = state.people.map(p => {
+                document.getElementById('peopleList').innerHTML = state.people.map(p => {
                     const notes = inviteNotes[p.id] || [];
                     const kids = Array.isArray(p.children) ? p.children : [];
                     return `
-                        <div class="p-3.5 rounded-2xl bg-zinc-50/80 border border-zinc-200/70 space-y-3">
+                        <div class="card-glass p-4 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-3 min-w-0">
                                     ${avatarHtml(p.name, 'w-10 h-10 text-xs')}
                                     <div class="min-w-0">
-                                        <p class="text-sm font-extrabold text-zinc-900 truncate">${esc(p.name)}</p>
+                                        <p class="text-sm font-extrabold text-slate-900 truncate">${esc(p.name)}</p>
                                         ${notes.length ? `<p class="text-[11px] text-emerald-700 font-semibold truncate">Invita a ${esc(notes.join(', '))}</p>` : ''}
                                     </div>
                                 </div>
-                                ${!isReadOnly ? `
-                                    <div class="flex items-center gap-1.5 shrink-0">
-                                        <button type="button" data-add-child="${esc(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">+ Hijo/a</button>
-                                        <button type="button" data-open-invite="${esc(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-white border border-zinc-200 text-xs font-bold text-zinc-800">Invitar</button>
-                                        <button type="button" data-del-person="${esc(p.id)}" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" aria-label="Eliminar persona">
-                                            <i class="fa-solid fa-trash text-xs"></i>
-                                        </button>
-                                    </div>
-                                ` : ''}
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" data-add-child="${esc(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">+ Hijo/a</button>
+                                    <button type="button" data-open-invite="${esc(p.id)}" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-800">Invitar</button>
+                                    <button type="button" data-del-person="${esc(p.id)}" class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center" aria-label="Eliminar persona">
+                                        <i class="fa-solid fa-trash text-xs"></i>
+                                    </button>
+                                </div>
                             </div>
                             ${kids.length ? `
-                                <div class="space-y-1.5 pt-2 border-t border-zinc-200/70">
+                                <div class="space-y-1.5 pt-2 border-t border-slate-100">
                                     ${kids.map((c, idx) => `
-                                        <div class="flex items-center justify-between gap-2 bg-white border border-zinc-200/80 rounded-xl px-3 py-1.5">
-                                            <input type="text" data-child-label="${esc(p.id)}:${esc(c.id)}" value="${esc(c.label || `Hijo/a ${idx + 1}`)}" ${isReadOnly ? 'disabled' : ''} class="min-w-0 flex-1 text-xs font-semibold text-zinc-800 bg-transparent outline-none">
-                                            <select data-child-weight="${esc(p.id)}:${esc(c.id)}" ${isReadOnly ? 'disabled' : ''} class="bg-zinc-100 border border-zinc-200 rounded-lg px-2 py-1 text-[11px] font-bold text-zinc-800 outline-none">
+                                        <div class="flex items-center justify-between gap-2 text-xs bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200/70">
+                                            <input type="text" data-child-label="${esc(p.id)}:${esc(c.id)}" value="${esc(c.label || `Hijo/a ${idx + 1}`)}" class="flex-1 min-w-0 bg-transparent font-semibold text-slate-800 outline-none">
+                                            <select data-child-weight="${esc(p.id)}:${esc(c.id)}" class="bg-white border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-800 outline-none">
                                                 <option value="1" ${Number(c.weight) === 1 ? 'selected' : ''}>1x adulto</option>
                                                 <option value="0.5" ${Number(c.weight) === 0.5 ? 'selected' : ''}>0,5x mitad</option>
                                                 <option value="0" ${Number(c.weight) === 0 ? 'selected' : ''}>0x gratis</option>
                                             </select>
-                                            ${!isReadOnly ? `
-                                                <button type="button" data-del-child="${esc(p.id)}:${esc(c.id)}" class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center" aria-label="Quitar hijo/a">
-                                                    <i class="fa-solid fa-xmark text-xs"></i>
-                                                </button>
-                                            ` : ''}
+                                            <button type="button" data-del-child="${esc(p.id)}:${esc(c.id)}" class="text-rose-600 font-bold px-1.5" aria-label="Quitar hijo/a">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
                                         </div>
                                     `).join('')}
                                 </div>
@@ -916,18 +997,49 @@
             document.getElementById('tabAccount').addEventListener('click', () => { activeTab = 'account'; render(); });
             document.getElementById('tabPeople').addEventListener('click', () => { activeTab = 'people'; render(); });
 
-            // Pagado
-            document.getElementById('breakdownList').addEventListener('click', (e) => {
-                if (isReadOnly) return;
-                const btn = e.target.closest('[data-toggle-paid]');
-                if (!btn) return;
-                const person = state.people.find(p => p.id === btn.dataset.togglePaid);
-                if (!person) return;
-                person.paid = !person.paid;
-                render(); saveLocalState();
+            // Compartir imagen + texto completo
+            document.getElementById('btnShareWa').addEventListener('click', async () => {
+                const { grandTotal, tipTotal, finalShares, inviteNotes, dishMap } = compute();
+                const msg = buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap);
+                copyText(msg);
+
+                const imageFile = await buildShareImageFile();
+
+                if (navigator.share) {
+                    try {
+                        if (imageFile && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+                            await navigator.share({
+                                title: state.restaurant ? `Cuentas Claras · ${state.restaurant}` : 'Cuentas Claras',
+                                text: msg,
+                                files: [imageFile]
+                            });
+                            showToast('Imagen y resumen compartidos');
+                            return;
+                        }
+                        await navigator.share({ title: state.restaurant ? `Cuentas Claras · ${state.restaurant}` : 'Cuentas Claras', text: msg });
+                        if (imageFile) triggerDownload(imageFile);
+                        showToast('Copia del reparto compartida');
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+                if (imageFile) triggerDownload(imageFile);
+                const waHref = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
+                if (!opened) window.location.href = waHref;
+                showToast('Imagen descargada y texto copiado');
             });
 
-            // Inputs principales (propina en € arriba y % sincronizado)
+            // Cuenta nueva
+            document.getElementById('btnReset').addEventListener('click', () => {
+                state = defaultState();
+                syncInputsFromState(); render(); saveLocalState();
+                if (window.location.search) { try { window.history.replaceState({}, '', getBaseAppUrl()); } catch (_) {} }
+                showToast('Cuenta nueva lista');
+            });
+
+            // Inputs principales
             document.getElementById('restaurantInput').addEventListener('input', (e) => { state.restaurant = e.target.value; saveLocalState(); });
             document.getElementById('totalInput').addEventListener('input', (e) => {
                 state.total = e.target.value;
@@ -952,7 +1064,6 @@
             });
             document.querySelectorAll('[data-tip-preset]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    if (isReadOnly) return;
                     const pct = Number(btn.dataset.tipPreset) || 0;
                     state.tipPct = String(pct);
                     const base = Math.max(0, parseNum(state.total));
@@ -966,51 +1077,16 @@
                 if (!state.hasSinglePayer) { state.paymentInfo = ''; state.people.forEach(p => { p.paid = false; }); }
                 syncInputsFromState(); render(); saveLocalState();
             });
-            document.getElementById('paymentInput').addEventListener('input', (e) => { state.paymentInfo = e.target.value; render(); saveLocalState(); });
+            document.getElementById('paymentInput').addEventListener('input', (e) => { state.paymentInfo = e.target.value; saveLocalState(); });
 
-            // Compartir WhatsApp con enlace corto + fallback directo
-            document.getElementById('btnShareWa').addEventListener('click', async () => {
-                const { grandTotal, tipTotal, finalShares, inviteNotes, dishMap } = compute();
-                const btn = document.getElementById('btnShareWa');
-                if (btn) { btn.disabled = true; btn.classList.add('opacity-70'); }
-
-                let shareUrl = '';
-                try {
-                    const shortPromise = createShortShareUrl(state);
-                    const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve(''), 2000));
-                    shareUrl = await Promise.race([shortPromise, timeoutPromise]);
-                } catch (_) {
-                    shareUrl = '';
-                }
-
-                if (!shareUrl) {
-                    const encoded = encodeStateForUrl(state);
-                    const u = new URL(getBaseAppUrl());
-                    if (encoded) u.searchParams.set('c', encoded);
-                    u.searchParams.set('view', '1');
-                    shareUrl = u.toString();
-                }
-
-                cachedShareUrl = shareUrl;
-                const finalMsg = buildShareMessage(grandTotal, tipTotal, finalShares, inviteNotes, dishMap, shareUrl);
-                copyText(finalMsg);
-                const waHref = `https://wa.me/?text=${encodeURIComponent(finalMsg)}`;
-
-                const opened = window.open(waHref, '_blank', 'noopener,noreferrer');
-                if (!opened) {
-                    window.location.href = waHref;
-                }
-
-                if (btn) { btn.disabled = false; btn.classList.remove('opacity-70'); }
-                showToast(shareUrl.includes('?s=') ? 'Enlace corto listo para WhatsApp' : 'Resumen listo para WhatsApp');
-            });
-
-            // Cuenta nueva
-            document.getElementById('btnReset').addEventListener('click', () => {
-                state = defaultState();
-                syncInputsFromState(); render(); saveLocalState();
-                if (window.location.search) { try { window.history.replaceState({}, '', getBaseAppUrl()); } catch (_) {} }
-                showToast('Cuenta nueva lista');
+            // Marcar pagado (solo anfitrión)
+            document.getElementById('breakdownList').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-toggle-paid]');
+                if (!btn) return;
+                const p = state.people.find(x => x.id === btn.dataset.togglePaid);
+                if (!p) return;
+                p.paid = !p.paid;
+                render(); saveLocalState();
             });
 
             // Foto del ticket
@@ -1025,7 +1101,6 @@
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
                 return canvas.toDataURL('image/jpeg', 0.65);
             }
-
             function handleTicketFile(e) {
                 const file = e.target.files && e.target.files[0];
                 if (!file) return;
@@ -1049,7 +1124,6 @@
             document.getElementById('btnRemovePhoto').addEventListener('click', () => {
                 state.ticketPhoto = ''; render(); saveLocalState(); showToast('Foto eliminada');
             });
-
             const photoModal = document.getElementById('photoModal');
             document.getElementById('btnZoomPhoto').addEventListener('click', () => {
                 if (!state.ticketPhoto) return;
@@ -1067,13 +1141,13 @@
                 document.getElementById('dishNameInput').value = '';
                 document.getElementById('dishPriceInput').value = '';
                 selectedDishOwners = new Set(state.people.slice(0, 1).map(p => p.id));
-                if (btnSaveDish) btnSaveDish.textContent = 'Añadir extra';
+                btnSaveDish.textContent = 'Añadir extra';
                 renderDishOwners();
             }
             function renderDishOwners() {
                 document.getElementById('dishOwnersBox').innerHTML = state.people.map(p => {
                     const active = selectedDishOwners.has(p.id);
-                    return `<button type="button" data-dish-owner="${esc(p.id)}" class="px-3 py-1 rounded-full text-xs font-bold border transition ${active ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-zinc-50 text-zinc-700 border-zinc-200'}">${esc(p.name)}</button>`;
+                    return `<button type="button" data-dish-owner="${esc(p.id)}" class="px-3 py-1 rounded-full text-xs font-bold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">${esc(p.name)}</button>`;
                 }).join('');
             }
             document.getElementById('btnToggleDishes').addEventListener('click', () => {
@@ -1115,7 +1189,6 @@
                 render(); saveLocalState();
             });
             document.getElementById('dishesList').addEventListener('click', (e) => {
-                if (isReadOnly) return;
                 const editBtn = e.target.closest('[data-edit-dish]');
                 if (editBtn) {
                     const dish = state.dishes.find(d => d.id === editBtn.dataset.editDish);
@@ -1140,7 +1213,6 @@
             // Personas e hijos/as
             document.getElementById('addPersonForm').addEventListener('submit', (e) => {
                 e.preventDefault();
-                if (isReadOnly) return;
                 const inp = document.getElementById('personNameInput');
                 const name = inp.value.trim();
                 if (!name) return;
@@ -1149,7 +1221,6 @@
                 render(); saveLocalState();
             });
             document.getElementById('peopleList').addEventListener('click', (e) => {
-                if (isReadOnly) return;
                 const delBtn = e.target.closest('[data-del-person]');
                 if (delBtn) {
                     const id = delBtn.dataset.delPerson;
@@ -1173,13 +1244,17 @@
                     const person = state.people.find(p => p.id === pId);
                     if (!person) return;
                     person.children = (person.children || []).filter(c => c.id !== cId);
+                    person.children.forEach((child, idx) => {
+                        if (/^Hijo\/a \d+$/.test(String(child.label || '').trim())) {
+                            child.label = `Hijo/a ${idx + 1}`;
+                        }
+                    });
                     render(); saveLocalState(); return;
                 }
                 const invBtn = e.target.closest('[data-open-invite]');
                 if (invBtn) openInviteModal(invBtn.dataset.openInvite);
             });
             document.getElementById('peopleList').addEventListener('change', (e) => {
-                if (isReadOnly) return;
                 const sel = e.target.closest('[data-child-weight]');
                 if (!sel) return;
                 const [pId, cId] = sel.dataset.childWeight.split(':');
@@ -1189,7 +1264,6 @@
                 render(); saveLocalState();
             });
             document.getElementById('peopleList').addEventListener('input', (e) => {
-                if (isReadOnly) return;
                 const inp = e.target.closest('[data-child-label]');
                 if (!inp) return;
                 const [pId, cId] = inp.dataset.childLabel.split(':');
@@ -1215,13 +1289,13 @@
                     const kidsChecked = Boolean(tempCoverKids[p.id]);
                     const kidsCount = (p.children || []).length;
                     return `
-                        <div class="p-3 rounded-2xl border border-zinc-200 bg-zinc-50 space-y-2">
+                        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 space-y-2">
                             <label class="flex items-center justify-between gap-2 cursor-pointer">
-                                <span class="text-sm font-bold text-zinc-900">${esc(p.name)}</span>
+                                <span class="text-sm font-bold text-slate-900">${esc(p.name)}</span>
                                 <input type="checkbox" data-inv-person="${esc(p.id)}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-emerald-600">
                             </label>
                             ${kidsCount > 0 ? `
-                                <label class="flex items-center justify-between gap-2 pl-2 text-xs text-zinc-600 cursor-pointer">
+                                <label class="flex items-center justify-between gap-2 pl-2 text-xs text-slate-600 cursor-pointer">
                                     <span>Incluir sus ${kidsCount} hijo/a${kidsCount > 1 ? 's' : ''}</span>
                                     <input type="checkbox" data-inv-kids="${esc(p.id)}" ${kidsChecked ? 'checked' : ''} ${checked ? '' : 'disabled'} class="w-4 h-4 accent-emerald-600">
                                 </label>
@@ -1249,31 +1323,12 @@
                 inviteModal.classList.add('hidden');
             });
 
-            // Arranque seguro
-            const loadingOverlay = document.getElementById('loadingOverlay');
-            const setLoading = (show) => loadingOverlay?.classList.toggle('hidden', !show);
-
-            if (shortShareId) {
-                setLoading(true);
-                decodeStateFromShortIdAsync(shortShareId).then((decoded) => {
-                    if (decoded) {
-                        state = decoded;
-                        isReadOnly = urlParams.get('view') === '1';
-                        if (!isReadOnly) saveLocalState();
-                    } else if (urlParams.get('view') === '1') {
-                        isReadOnly = true;
-                        state = defaultState();
-                        showToast('No se encontró esa cuenta compartida');
-                    }
-                    syncInputsFromState(); applyReadOnlyMode(); render();
-                }).finally(() => setLoading(false));
-            } else {
-                syncInputsFromState(); applyReadOnlyMode(); render();
-            }
+            syncInputsFromState();
+            render();
         })();
     </script>
     <script>
-        if ('serviceWorker' in navigator) {
+        if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
             });
